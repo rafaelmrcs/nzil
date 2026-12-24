@@ -1,0 +1,125 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- 01 / HERO — replace the photograph, thumbnail and temporary demo film per visa. -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/67185b5ec3a8731b3f812b51_Work%20and%20residence.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">WORK &amp; RESIDENCE / AEWV</span>
+          <h1 id="visa-title">Accredited Employer<br/> <span>Work Visa.</span></h1>
+          <p>A new opportunity. A career in New Zealand. Understand the visa pathway that connects you with an accredited employer.</p>
+        </div>
+        <!-- TODO: replace Chris's temporary preview recording and poster with the approved AEWV explainer. -->
+        <figure class="nzil-detail-hero-film" data-nzil-reveal data-video-src="https://player.vimeo.com/video/1200642102?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-video-title="Chris’s Accredited Employer Work Visa success story">
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/67185b5ec3a8731b3f812b51_Work%20and%20residence.webp"/>
+            <button aria-label="Play Chris’s Accredited Employer Work Visa success story" class="nzil-detail-video-play" hidden aria-controls="nzil-aewv-player" type="button"><span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"></path></svg></span><span>Watch Chris’s story</span></button>
+            <div class="nzil-detail-player" id="nzil-aewv-player" hidden></div>
+            <button aria-label="Close video" class="nzil-detail-video-close" hidden type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <noscript><a href="https://player.vimeo.com/video/1200642102?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0">Watch Chris’s story on Vimeo</a></noscript>
+        </figure>
+      </div>
+    </section>
+    <!-- 02 / KEY INFORMATION — retain original facts for design review; verify before publishing. -->
+    <section class="nzil-detail-facts nzil-container" aria-label="Visa at a glance" data-detail-reveal>
+      <div><span>VISA TYPE</span><strong>Work</strong>
+        <p>Temporary employment pathway</p>
+      </div>
+      <div><span>VISA DURATION</span><strong>Up to 5 years</strong>
+        <p>Depends on individual circumstances</p>
+      </div>
+      <div><span>JOB OFFER</span><strong>30+ hours</strong>
+        <p>Minimum weekly hours</p>
+      </div>
+      <div><span>FUTURE OPTIONS</span><strong>Residence</strong>
+        <p>Possible if separately eligible</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">UNDERSTANDING YOUR VISA</span>
+          <h2>Work here.<br>Build what comes next.</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>The Accredited Employer Work Visa (AEWV) is for people offered employment by an accredited New Zealand business. Your role, employer and personal circumstances shape your application.</p>
+          <p>NZIL can help you evaluate the opportunity, identify evidence gaps and decide how to approach your application.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/accredited-employer-work-visa/">Official visa requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Each film creates a single iframe, only after a visitor requests playback.
+  function setupFilm(film) {
+    const frame = film.querySelector('.nzil-detail-video-frame');
+    const play = film.querySelector('.nzil-detail-video-play');
+    const close = film.querySelector('.nzil-detail-video-close');
+    const player = film.querySelector('.nzil-detail-player');
+    if (!frame || !play || !close || !player || !film.dataset.videoSrc) return;
+
+    function closeVideo(restoreFocus = true) {
+      player.replaceChildren();
+      player.hidden = close.hidden = true;
+      play.hidden = false;
+      if (restoreFocus) play.focus({ preventScroll: true });
+    }
+
+    function openVideo() {
+      if (!player.hidden) return;
+      const url = new URL(film.dataset.videoSrc);
+      url.searchParams.set('autoplay', '1');
+      const iframe = document.createElement('iframe');
+      iframe.title = film.dataset.videoTitle || 'Visa video';
+      iframe.src = url.href;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      iframe.allowFullscreen = true;
+      player.replaceChildren(iframe);
+      player.hidden = close.hidden = false;
+      play.hidden = true;
+      close.focus({ preventScroll: true });
+    }
+
+    play.hidden = false;
+    play.addEventListener('click', openVideo);
+    close.addEventListener('click', () => closeVideo());
+    frame.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !player.hidden) {
+        event.preventDefault();
+        closeVideo();
+      }
+    });
+    window.addEventListener('pagehide', () => closeVideo(false));
+  }
+
+  root.querySelectorAll('.nzil-detail-hero-film').forEach(setupFilm);
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

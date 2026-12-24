@@ -1,0 +1,2424 @@
+/* Load Geist once in the GHL website Head Tracking Code. */
+/* NZIL NON-HOME — COMPLETE GHL CSS
+   00 Entrance, 01 Header and 03 Footer are shared across non-home pages.
+   02 contains only page-specific rules, scoped to the matching content.
+   GHL section classes: nzil-global-animation, nzil-global-header,
+   nzil-stories-page, nzil-global-footer.
+   Replace the existing NZIL page CSS. Keep unrelated styles in place. */
+
+/* ========================================================================
+   00 — GLOBAL ANIMATION / EXTERNAL WRAPPER
+   ======================================================================== */
+.nzil-global-animation,
+.nzil-global-animation > .inner,
+.nzil-global-animation .c-row,
+.nzil-global-animation .c-row > .inner,
+.nzil-global-animation .c-column,
+.nzil-global-animation .c-column > .inner,
+.nzil-global-animation .c-custom-code,
+.nzil-global-animation .c-custom-code > .inner {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+}
+
+/* Reserve the same scrollbar space before, during and after the curtain. */
+html {
+    scrollbar-gutter: stable;
+    --nzil-entrance-background:
+        radial-gradient(ellipse at 76% 28%,rgba(55,141,177,.28),transparent 47%),
+        radial-gradient(ellipse at 15% 90%,rgba(34,107,137,.22),transparent 54%),
+        linear-gradient(135deg,#071923,#102e40 58%,#081c29);
+}
+
+/* Also support a real entrance in previews without site head tracking. */
+html:has(#nzil-entrance-host[hidden]) {
+    --nzil-visitor-curtain: "";
+}
+
+html.nzil-page-entrance-running {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+/* The site head enables this before GHL inserts the first section. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    html:not([data-nzil-entrance-painted])::before {
+        content: var(--nzil-visitor-curtain, none);
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        pointer-events: none;
+        background: var(--nzil-entrance-background);
+        animation: nzil-entrance-uncover 0s 3s forwards;
+    }
+
+    @keyframes nzil-entrance-uncover {
+        to { visibility: hidden; }
+    }
+}
+
+/* Animate elements marked with data-nzil-reveal */
+
+html.nzil-page-entrance-running
+[data-nzil-reveal]:not(.nzil-page-is-revealed) {
+    opacity: 0;
+    /* Opacity-only reveal: preserve the original element geometry. */
+}
+
+[data-nzil-reveal].nzil-page-is-revealed {
+    animation: nzil-page-reveal-up
+        850ms
+        cubic-bezier(.22,1,.36,1)
+        both;
+}
+
+@keyframes nzil-page-reveal-up {
+    from {
+        opacity: 0;
+        /* Opacity-only reveal: preserve the original element geometry. */
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ====================================================
+   ACCESSIBILITY
+   ==================================================== */
+
+@media (prefers-reduced-motion: reduce), print {
+
+    [data-nzil-reveal] {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+
+/* ========================================================================
+   01 — GLOBAL STICKY HEADER
+   ======================================================================== */
+.nzil-global-header,
+.nzil-global-header > .inner,
+.nzil-global-header .c-row,
+.nzil-global-header .c-row > .inner,
+.nzil-global-header .c-column,
+.nzil-global-header .c-column > .inner,
+.nzil-global-header .c-custom-code,
+.nzil-global-header .c-custom-code > .inner {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+}
+
+.nzil-global-header .nzil-header-spacer {
+    width: 100%;
+    height: 108px;
+}
+
+/* Keep the spacer in the GHL section when the script moves the bar to body. */
+.nzil-subpage-portal,
+.nzil-subpage-portal > .nzil-global-site,
+.nzil-global-header .nzil-header-wrap {
+    display: contents !important;
+}
+
+.nzil-subpage-portal[hidden] {
+    display: none !important;
+}
+
+.nzil-global-header #nzil-global-nav::before,
+.nzil-global-header #nzil-global-nav::after {
+    content: none !important;
+    display: none !important;
+}
+
+.nzil-global-header #nzil-global-nav {
+    --nzil-primary: #226b89;
+    --nzil-primary-hover: #18536c;
+    --nzil-navy: #102b3a;
+    --nzil-text: #1d1d1f;
+    --nzil-ice: #edf3f5;
+    --nzil-ease: cubic-bezier(.22,1,.36,1);
+    box-sizing: border-box;
+    font: 400 17px/1.6 Geist, Arial, sans-serif;
+    text-align: left;
+    word-wrap: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Use the same face inside GHL wrappers and on native controls. */
+#nzil-global-nav :is(a,button,summary,h3) {
+    font-family: Geist, Arial, sans-serif !important;
+}
+
+.nzil-global-header *, .nzil-global-header *::before, .nzil-global-header *::after {
+    box-sizing: border-box;
+}
+
+.nzil-global-header [hidden] {
+    display: none !important;
+}
+
+.nzil-global-header :is(h1,h2,h3,p,figure,address) {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+}
+
+.nzil-global-header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nzil-global-header button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.nzil-global-header :is(a,button) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nzil-global-header :focus-visible {
+    outline: 3px solid #267b9d;
+    outline-offset: 4px;
+}
+
+.nzil-global-header img {
+    display: block;
+    max-width: 100%;
+}
+
+.nzil-global-header svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.nzil-global-header .nzil-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background .25s var(--nzil-ease),color .25s var(--nzil-ease),border-color .25s var(--nzil-ease),transform .25s var(--nzil-ease);
+}
+
+.nzil-global-header .nzil-button-primary {
+    background: var(--nzil-primary);
+    color: #fff;
+}
+
+.nzil-global-header .nzil-button-primary:hover {
+    background: var(--nzil-primary-hover);
+}
+
+.nzil-global-header .nzil-button-outline {
+    background: transparent;
+    border-color: #a4b4bd;
+    color: var(--nzil-navy);
+}
+
+.nzil-global-header .nzil-button-outline:hover {
+    background: var(--nzil-navy);
+    border-color: var(--nzil-navy);
+    color: #fff;
+}
+
+.nzil-global-header .nzil-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-full-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-nav > a[aria-current] {
+    background: transparent;
+    color: var(--nzil-navy);
+    box-shadow: none;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown-mega {
+    position: static;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown-link {
+    padding-right: 2px;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-nav > a:not([aria-current]):hover,.nzil-dropdown:hover,.nzil-dropdown.is-open) {
+    background: transparent;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown-toggle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    border-radius: 50%;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-dropdown-toggle,.nzil-mobile-sub-toggle)::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-dropdown-toggle,.nzil-mobile-sub-toggle)[aria-expanded=true]::before {
+    transform: rotate(225deg);
+    margin-top: 3px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 235px;
+    max-width: 360px;
+    padding: 14px;
+    background: var(--nzil-glass-menu);
+    color: var(--nzil-text);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 22px;
+    box-shadow: 0 14px 44px rgba(16,43,58,.15);
+    max-height: calc(100dvh - 125px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 10;
+    animation: nzil-menu-enter .2s var(--nzil-ease) both;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown-menu a {
+    display: block;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown-menu a:hover {
+    background: #e5edf1;
+    color: var(--nzil-primary);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mega-menu {
+    top: calc(100% + 8px);
+    width: min(1130px,100%);
+    min-width: 0;
+    max-width: none;
+    padding: 18px;
+    border-radius: 26px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mega-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mega-card {
+    display: grid;
+    grid-template-columns: 29px minmax(0,1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 20px 16px;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(16,43,58,.07);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-menu-icon {
+    width: 27px;
+    height: 27px;
+    color: var(--nzil-primary);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mega-card h3 {
+    margin-bottom: 8px;
+    color: var(--nzil-navy);
+    font-size: 15px;
+    font-weight: 680;
+    line-height: 1.35;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mega-card a {
+    margin-left: -7px;
+    padding: 5px 7px;
+    font-size: 13px;
+    font-weight: 450;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: end;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-header-actions .nzil-button {
+    min-height: 42px;
+    padding: 10px clamp(12px,1vw,18px);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-header-payment {
+    --nzil-payment-hover-bg: #102b3a;
+    --nzil-payment-hover-text: #fff;
+    background: rgba(255,255,255,.35);
+    color: var(--nzil-navy);
+    border-color: rgba(16,43,58,.18);
+    transition: background-color .25s ease, color .25s ease,
+                border-color .25s ease, box-shadow .25s ease;
+}
+
+/* Payment CTA — docked glass header. */
+.nzil-global-header #nzil-global-nav .nzil-header-payment:is(:hover,:focus-visible) {
+    background: var(--nzil-payment-hover-bg) !important;
+    color: var(--nzil-payment-hover-text) !important;
+    border-color: var(--nzil-payment-hover-bg) !important;
+    box-shadow: 0 3px 12px rgba(16,43,58,.18);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-menu-toggle {
+    display: none;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0 0 0 auto;
+    color: var(--nzil-navy);
+    background: rgba(120,120,128,.13);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .25s ease;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-menu-toggle[aria-expanded=true] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-menu-toggle[aria-expanded=true] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-menu > a, .nzil-global-header #nzil-global-nav .nzil-mobile-nav-row {
+    min-height: 46px;
+    border-bottom: 1px solid #e1e5e8;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-menu > a, .nzil-global-header #nzil-global-nav .nzil-mobile-nav-row > a {
+    display: flex;
+    align-items: center;
+    padding: 12px 10px;
+    font-size: 15px;
+    font-weight: 550;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-menu a[aria-current] {
+    background: #e5edf1;
+    color: var(--nzil-primary);
+    border-radius: 9px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-nav-row > a {
+    flex: 1;
+    min-width: 0;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-sub-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    min-height: 48px;
+    color: var(--nzil-primary);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-sub-toggle::before {
+    width: 9px;
+    height: 9px;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-mobile-submenu,.nzil-mobile-visa-grid) {
+    padding: 8px 0 14px;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-mobile-submenu,.nzil-mobile-visa-category) a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--nzil-text);
+    font-size: 14px;
+    line-height: 1.45;
+    border-radius: 8px;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-mobile-submenu,.nzil-mobile-visa-category) a:hover {
+    background: var(--nzil-ice);
+    color: var(--nzil-primary);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-visa-category {
+    margin-top: 7px;
+    background: #fff;
+    border-radius: 13px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-visa-category summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 550;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-visa-category summary::-webkit-details-marker {
+    display: none;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-visa-category summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-visa-category[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-visa-category > div {
+    padding: 0 10px 10px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-visa-category .nzil-menu-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-actions .nzil-button {
+    min-height: 46px;
+    white-space: normal;
+    text-align: center;
+    padding-inline: 12px;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-brand {
+    width: clamp(145px,11vw,190px);
+    height: 46px;
+    justify-self: start;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    background: none !important;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-brand::before, .nzil-global-header #nzil-global-nav .nzil-brand::after {
+    content: none !important;
+    display: none !important;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-brand > .nzil-header-logo-single {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+
+/* Support the single logo in both versions of the subpage header. */
+.nzil-global-header #nzil-global-nav .nzil-brand:not(:has(.nzil-header-logo-single)) > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-brand:has(.nzil-header-logo-single) > img:not(.nzil-header-logo-single) {
+    display: none !important;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--nzil-float-top) - var(--nzil-bar-height) - 12px - env(safe-area-inset-bottom,0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 22px 22px;
+    background: var(--nzil-glass-menu);
+    color: var(--nzil-navy);
+    border: 1px solid var(--nzil-glass-border);
+    border-top: 0;
+    border-radius: 0 0 var(--nzil-bar-radius) var(--nzil-bar-radius);
+    box-shadow: 0 12px 30px rgba(16,43,58,.13);
+    animation: nzil-menu-enter .18s ease both;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Inner pages use the docked position. No homepage scroll script is required. */
+.nzil-global-header #nzil-global-nav {
+    --nzil-docked-top: 12px;
+    --nzil-docked-side: 24px;
+    --nzil-bar-height: 70px;
+    --nzil-bar-radius: 999px;
+    position: fixed !important;
+    inset: var(--nzil-float-top) auto auto 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 2 * var(--nzil-float-side)) !important;
+    max-width: 1800px;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    color: var(--nzil-navy);
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    z-index: 100000;
+    --nzil-glass: rgba(248,249,252,.48);
+    --nzil-glass-scrolled: rgba(248,249,252,.88);
+    --nzil-glass-menu: #f8f9fc;
+    --nzil-float-top: var(--nzil-docked-top);
+    --nzil-float-side: var(--nzil-docked-side);
+    transition: none;
+    --nzil-glass-border: rgba(255,255,255,.65);
+}
+
+.nzil-global-header #nzil-global-nav .nzil-nav {
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    border-radius: 999px;
+    background: transparent;
+    padding: 4px 0;
+    gap: 2px;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-nav > a,.nzil-dropdown-link) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px clamp(8px,.7vw,14px);
+    font-size: clamp(12px,.82vw,14px);
+    font-weight: 550;
+    line-height: 1.4;
+    letter-spacing: -.12px;
+    white-space: nowrap;
+    position: relative;
+    border-radius: 0;
+    cursor: pointer;
+    color: var(--nzil-navy);
+    background: transparent;
+    box-shadow: none;
+    transition: color .25s ease;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-nav > a,.nzil-dropdown-link)::after {
+    content: "";
+    position: absolute;
+    left: clamp(8px,.7vw,14px);
+    right: clamp(8px,.7vw,14px);
+    bottom: 4px;
+    height: 2px;
+    background: var(--nzil-primary);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .28s var(--nzil-ease);
+    pointer-events: none;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-dropdown-link::after {
+    right: 2px;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-nav > a,.nzil-dropdown-link):is([aria-current="page"],.is-active,:focus-visible)::after, .nzil-global-header #nzil-global-nav .nzil-dropdown.is-open > .nzil-dropdown-link::after {
+    transform: scaleX(1);
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-nav > a,.nzil-dropdown-link):is([aria-current="page"],.is-active) {
+    font-weight: 650;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-menu a:is([aria-current="page"],.is-active) {
+    background: transparent;
+    text-decoration: underline;
+    text-decoration-color: var(--nzil-primary);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+    font-weight: 650;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-header-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    gap: clamp(8px,1vw,20px);
+    width: 100%;
+    min-height: var(--nzil-bar-height);
+    padding: 8px clamp(14px,1.4vw,25px);
+    border: 1px solid var(--nzil-glass-border);
+    border-radius: var(--nzil-bar-radius);
+    overflow: visible;
+    background: var(--nzil-glass);
+    transition: border-radius .2s ease,border-color .2s ease;
+    -webkit-backdrop-filter: blur(8px) saturate(135%);
+    backdrop-filter: blur(8px) saturate(135%);
+    box-shadow: 0 4px 18px rgba(5,20,32,.08), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-nav > a,.nzil-dropdown-link,.nzil-header-payment) {
+    color: #071c29;
+}
+
+.nzil-global-header #nzil-global-nav .nzil-mobile-book {
+    display: none;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-dropdown-menu,.nzil-mobile-visa-grid,.nzil-mobile-submenu) a {
+    background-image: linear-gradient(#e5edf1,#e5edf1);
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    border-radius: 10px;
+    transition: background-size .28s cubic-bezier(.22,1,.36,1),color .2s ease;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-dropdown-menu,.nzil-mobile-visa-grid,.nzil-mobile-submenu) a:is(:hover,:focus-visible) {
+    background-color: transparent;
+    background-image: linear-gradient(#e5edf1,#e5edf1);
+    background-size: 100% 100%;
+    color: #102b3a;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-header-book,.nzil-mobile-book) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #226b89;
+    --nzil-book-glint-period: 2.6s;
+    background: linear-gradient(115deg,#14516e 0%,#237fa3 55%,#176181 100%) !important;
+    color: #fff !important;
+    border: 1px solid #79cce580;
+    box-shadow: 0 3px 14px #167ba45c,inset 0 1px 0 #ffffff55;
+    font-weight: 700;
+    transition: box-shadow .22s ease;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-header-book,.nzil-mobile-book):is(:hover,:focus-visible) {
+    box-shadow: 0 4px 20px #249acb85,inset 0 1px 0 #ffffff70;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-header-book,.nzil-mobile-book)::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(110deg,transparent 34%,#ffffff30 43%,#ffffffb0 50%,#ffffff30 57%,transparent 66%);
+    animation: nzil-button-glint var(--nzil-book-glint-period) ease-in-out infinite;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-header-book,.nzil-mobile-book)::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    background: white;
+    clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+    pointer-events: none;
+    width: 13px;
+    height: 13px;
+    right: 5px;
+    top: 3px;
+    animation: nzil-star-twinkle var(--nzil-book-glint-period) ease-in-out infinite;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-dropdown-menu,.nzil-mega-card,.nzil-mobile-visa-category,.nzil-mobile-submenu) a {
+    background: linear-gradient(90deg,#dce9ef,#e5edf1) left center / 0% 100% no-repeat transparent !important;
+    transition: background-size 360ms cubic-bezier(.22,1,.36,1), color 220ms ease !important;
+}
+
+.nzil-global-header #nzil-global-nav :is(.nzil-dropdown-menu,.nzil-mega-card,.nzil-mobile-visa-category,.nzil-mobile-submenu) a:is(:hover,:focus-visible) {
+    background-size: 100% 100% !important;
+    color: #102b3a;
+}
+
+@keyframes nzil-menu-enter {
+
+    from {
+        opacity: 0;
+        translate: 0 -6px
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0
+    }
+}
+
+@keyframes nzil-button-glint {
+
+    0%,12% {
+        transform: translateX(-120%)
+    }
+
+    48%,100% {
+        transform: translateX(120%)
+    }
+}
+
+@keyframes nzil-star-twinkle {
+
+    0%,30%,65%,100% {
+        opacity: 0;
+        transform: scale(.2)
+    }
+
+    48% {
+        opacity: 1;
+        transform: scale(1.25)
+    }
+}
+
+@media (min-width:1281px) {
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-menu {
+        display: none !important;
+    }
+}
+
+@media (min-width:641px) and (max-width:1280px) {
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-visa-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        align-items: start;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-visa-category {
+        margin: 0;
+    }
+}
+
+@media (max-width:1280px) {
+
+    .nzil-global-header .nzil-header-spacer {
+        height: 98px;
+    }
+
+    .nzil-global-header #nzil-global-nav {
+        --nzil-docked-top: 8px;
+        --nzil-docked-side: 12px;
+        --nzil-bar-height: 66px;
+        --nzil-bar-radius: 24px;
+    }
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-nav,.nzil-header-actions) {
+        display: none;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-brand {
+        width: clamp(145px,22vw,190px);
+        height: 44px;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-visa-category .nzil-menu-icon {
+        display: none;
+    }
+
+    .nzil-global-header #nzil-global-nav.is-menu-open .nzil-header-inner {
+        border-radius: var(--nzil-bar-radius) var(--nzil-bar-radius) 0 0;
+        border-bottom-color: transparent;
+        box-shadow: none;
+        background: var(--nzil-glass-menu);
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-header-inner {
+        display: flex;
+        padding: 8px 26px;
+        gap: 8px;
+        justify-content: flex-start;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-book {
+        display: inline-flex;
+        flex: 0 0 auto;
+        margin-left: auto;
+        min-height: 40px;
+        padding: 9px 15px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-menu-toggle {
+        display: flex;
+        margin-left: 0;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-actions {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+@media (max-width:700px) {
+
+    .nzil-global-header .nzil-header-spacer {
+        height: 82px;
+    }
+
+    .nzil-global-header #nzil-global-nav {
+        --nzil-docked-top: 6px;
+        --nzil-docked-side: 8px;
+        --nzil-bar-height: 56px;
+        --nzil-bar-radius: 22px;
+    }
+
+  /* Full-screen mobile navigation: independent from the floating header width. */
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        right: auto;
+        width: 100dvw;
+        max-width: none;
+        height: calc(100dvh - var(--nzil-float-top) - var(--nzil-bar-height));
+        max-height: none;
+        min-height: 0;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 24px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+        background: #f8f9fc;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+  /* The floating top bar remains a complete rounded pill above the full-screen panel. */
+
+    .nzil-global-header #nzil-global-nav.is-menu-open .nzil-header-inner {
+        border-radius: var(--nzil-bar-radius);
+        border-bottom-color: var(--nzil-glass-border);
+        box-shadow: 0 4px 18px rgba(5,20,32,.08);
+    }
+
+  /* Expanded visa groups scroll inside the panel while the page stays locked. */
+    html.nzil-subnav-open,
+    body.nzil-subnav-open,
+    html:has(#nzil-global-nav.is-menu-open),
+    body:has(#nzil-global-nav.is-menu-open) {
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-header-inner {
+        padding: 5px 10px;
+        gap: 7px;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-brand {
+        height: 38px;
+        width: clamp(100px,32vw,150px);
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-book {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-mobile-book,.nzil-menu-toggle) {
+        min-height: 44px;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-menu-toggle {
+        height: 40px;
+        width: 44px;
+        flex-shrink: 0;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-sub-toggle {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+@media (max-width:640px) {
+
+    .nzil-global-header .nzil-button {
+        min-height: 44px;
+        padding: 11px 20px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width:360px) {
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-actions .nzil-button {
+        font-size: 12px;
+        padding-inline: 8px;
+    }
+}
+
+@media (max-width:359px) {
+
+    .nzil-global-header #nzil-global-nav .nzil-header-inner {
+        padding-inline: 8px;
+        gap: 5px;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-book {
+        padding-inline: 8px;
+        font-size: 11px;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-brand {
+        width: 100px;
+    }
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+
+    .nzil-global-header #nzil-global-nav {
+        --nzil-glass: #f5f5f7;
+        --nzil-glass-scrolled: #fff;
+        --nzil-glass-menu: #fff;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-header-inner {
+        background: #f8f9fc;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media screen {
+
+    .nzil-global-header #nzil-global-nav .nzil-mobile-menu {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-dropdown-menu,.nzil-mobile-menu) {
+        overscroll-behavior: auto;
+    }
+}
+
+@media (hover:hover) {
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-nav > a,.nzil-dropdown-link):hover::after, .nzil-global-header #nzil-global-nav .nzil-dropdown:hover > .nzil-dropdown-link::after {
+        transform: scaleX(1);
+    }
+}
+
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+
+    .nzil-global-header #nzil-global-nav {
+        --nzil-glass: rgba(248,249,252,.48);
+        --nzil-glass-border: rgba(255,255,255,.32);
+    }
+
+    .nzil-global-header #nzil-global-nav:not(.is-menu-open) .nzil-header-inner {
+        background: var(--nzil-glass) !important;
+        -webkit-backdrop-filter: blur(8px) saturate(135%);
+        backdrop-filter: blur(8px) saturate(135%);
+    }
+}
+
+/* Keep the fixed links readable as photographs and text pass below them. */
+.nzil-global-header #nzil-global-nav.is-scrolled:not(.is-menu-open) .nzil-header-inner {
+    background: var(--nzil-glass-scrolled) !important;
+}
+
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-header-inner,.nzil-mobile-menu) {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .nzil-global-header #nzil-global-nav {
+        --nzil-glass-menu: #fff;
+        --nzil-glass: #f8f9fc;
+        --nzil-glass-scrolled: #fff;
+    }
+
+    .nzil-global-header #nzil-global-nav .nzil-header-inner {
+        background: #f8f9fc;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .nzil-global-header #nzil-global-nav:not(.is-menu-open) .nzil-header-inner {
+        background: #f8f9fc !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .nzil-global-header #nzil-global-nav, .nzil-global-header #nzil-global-nav .nzil-header-inner {
+        transition: none !important;
+    }
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-nav > a,.nzil-dropdown-link)::after {
+        transition: none !important;
+    }
+
+    .nzil-global-header #nzil-global-nav a {
+        transition: none !important;
+    }
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-dropdown-menu,.nzil-mega-card,.nzil-mobile-visa-category,.nzil-mobile-submenu) a {
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-motion:reduce),print {
+
+    .nzil-global-header *, .nzil-global-header *::before, .nzil-global-header *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .nzil-global-header #nzil-global-nav :is(.nzil-header-book,.nzil-mobile-book)::before, .nzil-global-header #nzil-global-nav :is(.nzil-header-book,.nzil-mobile-book)::after {
+        animation: none !important;
+        display: none !important;
+    }
+}
+
+@media print {
+
+    .nzil-global-header .nzil-header-spacer,
+    .nzil-global-header #nzil-global-nav {
+        display: none !important;
+    }
+}
+
+/* ========================================================================
+   02 — CUSTOMER SUCCESS STORIES | CONTENT ONLY
+   GHL section class: nzil-stories-page
+   Content root: #nzil-stories
+   ======================================================================== */
+#nzil-stories .res-main,
+#nzil-stories .res-main :is(h1,h2,h3,p,a,span,button,label,input,select,textarea,strong) {
+    font-family: Geist, Arial, sans-serif !important;
+}
+
+/* Neutralise only GHL wrappers hosting this content. */
+.nzil-stories-page,
+.nzil-stories-page :is(.inner,.c-row,.c-column,.c-custom-code):has(#nzil-stories) {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+}
+
+#nzil-stories {
+    --nzil-primary: #226b89;
+    --nzil-primary-hover: #18536c;
+    --nzil-navy: #102b3a;
+    --nzil-text: #1d1d1f;
+    --nzil-muted: #62686c;
+    --nzil-grey: #f5f5f7;
+    --nzil-ice: #edf3f5;
+    --nzil-line: #dbe2e5;
+    --nzil-ease: cubic-bezier(.22,1,.36,1);
+    --nzil-gutter: clamp(20px,4vw,64px);
+    --nzil-max-width: 1440px;
+    --nzil-hero-frame-x: clamp(12px,1vw,22px);
+    --nzil-hero-frame-radius: 36px;
+    --nzil-section-space: clamp(40px,5vw,76px);
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: #fff;
+    color: var(--nzil-text);
+    font: 400 17px/1.6 Geist,Arial,sans-serif;
+    font-synthesis: none;
+    text-align: left;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    -webkit-font-smoothing: antialiased;
+}
+
+#nzil-stories *, #nzil-stories *::before, #nzil-stories *::after {
+    box-sizing: border-box;
+}
+
+#nzil-stories [hidden] {
+    display: none !important;
+}
+
+#nzil-stories :is(main,section,div,figure) {
+    min-width: 0;
+}
+
+#nzil-stories :is(h1,h2,h3,p,figure) {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+}
+
+#nzil-stories a {
+    color: inherit;
+    text-decoration: none;
+}
+
+#nzil-stories button {
+    font: inherit;
+    cursor: pointer;
+}
+
+#nzil-stories :is(a,button) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#nzil-stories :focus-visible {
+    outline: 3px solid #267b9d;
+    outline-offset: 4px;
+}
+
+#nzil-stories img {
+    display: block;
+    max-width: 100%;
+}
+
+#nzil-stories svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+#nzil-stories .nzil-container {
+    width: calc(100% - 2 * var(--nzil-gutter));
+    max-width: var(--nzil-max-width);
+    margin-inline: auto;
+}
+
+#nzil-stories .nzil-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--nzil-primary);
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 650;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+#nzil-stories :is(main,section)[id] {
+    scroll-margin-top: 108px;
+}
+
+/* Customer Success Stories hero and inline film */
+#nzil-stories .nzil-detail-hero {
+    /* Match the shared header spacer at each breakpoint. */
+    --stories-header-space: 108px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 var(--nzil-hero-frame-x);
+    border-radius: var(--nzil-hero-frame-radius);
+    background: #102b3a;
+    color: #fff;
+}
+
+#nzil-stories .nzil-detail-hero-background {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 74%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#nzil-stories .nzil-detail-hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg,rgba(7,23,34,.88) 0%,rgba(7,23,34,.72) 32%,rgba(7,23,34,.30) 72%,rgba(7,23,34,.24) 100%),linear-gradient(0deg,rgba(7,23,34,.29),transparent 52%);
+}
+
+#nzil-stories .nzil-detail-hero-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+    align-items: center;
+    align-content: center;
+    gap: clamp(24px,4vw,72px);
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: clamp(24px,min(4.5vw,8vh),72px) clamp(28px,4.5vw,76px);
+}
+
+@media screen {
+    #nzil-stories .nzil-detail-hero-content {
+        min-height: calc(100vh - var(--stories-header-space) - var(--nzil-hero-frame-x));
+        min-height: calc(100dvh - var(--stories-header-space) - var(--nzil-hero-frame-x));
+    }
+}
+
+#nzil-stories .nzil-detail-hero-copy {
+    min-width: 0;
+    text-shadow: 0 2px 20px rgba(7,23,34,.45);
+}
+
+#nzil-stories .nzil-detail-hero .nzil-eyebrow {
+    color: #a9dbea;
+    margin-bottom: 16px;
+    font-size: 11px;
+}
+
+#nzil-stories .nzil-detail-hero h1 {
+    color: #fff;
+    font-size: clamp(43px,4.5vw,78px);
+    font-weight: 450;
+    letter-spacing: -.055em;
+    line-height: 1.04;
+    overflow-wrap: break-word;
+}
+
+#nzil-stories .nzil-detail-hero-copy > p {
+    max-width: 520px;
+    color: #e3edf2;
+    font-size: clamp(16px,1.3vw,20px);
+    line-height: 1.55;
+    margin-top: 24px;
+}
+
+#nzil-stories .nzil-detail-hero-film {
+    min-width: 0;
+    width: 100%;
+    align-self: center;
+}
+
+#nzil-stories .nzil-detail-video-frame {
+    position: relative;
+    aspect-ratio: 16/9;
+    isolation: isolate;
+    overflow: hidden;
+    background: #07151d;
+    border-radius: clamp(18px,2vw,28px);
+    box-shadow: 0 22px 48px rgba(0,0,0,.20);
+    border: 1px solid rgba(255,255,255,.24);
+}
+
+#nzil-stories .nzil-detail-video-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 90%;
+}
+
+#nzil-stories .nzil-detail-video-play {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px;
+    color: #fff;
+    border: 0;
+    background: linear-gradient(0deg,rgba(5,18,27,.22),rgba(5,18,27,.55) 38%,rgba(5,18,27,.14));
+    font-size: 14px;
+    font-weight: 550;
+    text-shadow: 0 1px 8px #07151d;
+}
+
+#nzil-stories .nzil-detail-play-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(56px,5.5vw,86px);
+    aspect-ratio: 1;
+    background: rgba(255,255,255,.94);
+    color: #102b3a;
+    border-radius: 50%;
+    box-shadow: 0 5px 30px rgba(0,0,0,.2);
+    transition: transform .25s var(--nzil-ease),background .25s ease;
+}
+
+#nzil-stories .nzil-detail-play-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+#nzil-stories .nzil-detail-video-play:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -5px;
+}
+
+#nzil-stories .nzil-detail-player {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #000;
+    display: grid;
+    grid-template: minmax(0,1fr) / minmax(0,1fr);
+    place-items: center;
+}
+
+#nzil-stories .nzil-detail-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+}
+
+#nzil-stories .nzil-detail-video-close {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: #102b3a;
+    color: #fff;
+    padding: 0;
+}
+
+@media(hover:hover) {
+    #nzil-stories .nzil-detail-video-play:hover .nzil-detail-play-icon {
+        transform: scale(1.07);
+        background: #fff;
+    }
+}
+
+@media(max-width:1280px) {
+    #nzil-stories .nzil-detail-hero {
+        --stories-header-space: 98px;
+    }
+}
+
+@media(max-width:1000px) {
+    #nzil-stories .nzil-detail-hero {
+        --nzil-hero-frame-x: clamp(14px,3.2vw,32px);
+        --nzil-hero-frame-radius: 28px;
+    }
+
+    #nzil-stories .nzil-detail-hero-content {
+        grid-template-columns: minmax(0,1fr);
+        padding: 32px;
+        gap: 28px;
+    }
+
+    #nzil-stories .nzil-detail-hero h1 {
+        font-size: clamp(40px,6vw,64px);
+        max-width: 700px;
+    }
+
+    #nzil-stories .nzil-detail-hero-background {
+        object-position: 48% center;
+    }
+
+    #nzil-stories .nzil-detail-hero-shade {
+        background: linear-gradient(0deg,rgba(7,23,34,.38),rgba(7,23,34,.74) 40%,rgba(7,23,34,.74) 72%,rgba(7,23,34,.42));
+    }
+}
+
+@media(max-width:700px) {
+    #nzil-stories .nzil-detail-hero {
+        --stories-header-space: 82px;
+    }
+
+    #nzil-stories .nzil-detail-hero-content {
+        padding: 28px 20px 30px;
+        gap: 24px;
+    }
+
+    #nzil-stories .nzil-detail-hero h1 {
+        font-size: clamp(33px,8.5vw,49px);
+        line-height: 1.05;
+    }
+}
+
+@media(max-width:640px) {
+    #nzil-stories .nzil-detail-hero {
+        --nzil-hero-frame-x: 12px;
+        --nzil-hero-frame-radius: 24px;
+    }
+
+    #nzil-stories .nzil-detail-hero-copy > p {
+        margin-top: 16px;
+        font-size: 16px;
+    }
+}
+
+/* Keep the film beside the copy when stacking would push it below the fold. */
+@media screen and (min-width:640px) and (max-width:1000px) and (min-aspect-ratio:9/10) {
+    #nzil-stories .nzil-detail-hero-content {
+        grid-template-columns: 1fr 1.12fr;
+        padding: clamp(14px,4vh,32px) 3vw;
+        gap: 24px;
+    }
+
+    #nzil-stories .nzil-detail-hero h1 {
+        font-size: 4.35vw;
+    }
+
+    #nzil-stories .nzil-detail-hero-copy > p {
+        margin-top: 16px;
+        font-size: clamp(15px,4vh,16px);
+        line-height: 1.45;
+    }
+}
+
+@media(max-width:390px) {
+    #nzil-stories .nzil-detail-hero-content {
+        padding: 24px 17px 26px;
+    }
+}
+
+@media print {
+    #nzil-stories :is(.nzil-detail-video-play,.nzil-detail-video-close,.nzil-detail-player) {
+        display: none!important;
+    }
+
+    #nzil-stories .nzil-detail-hero {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+#nzil-stories .nzil-detail-hero h1 span {
+    color: #9ee9ff;
+}
+
+#nzil-stories .nzil-detail-video-close:focus-visible {
+    outline-color: #fff;
+}
+
+#nzil-stories .nzil-detail-hero-film noscript a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: underline;
+    color: #c6e7f1;
+}
+
+#nzil-stories button { border: none; background: none; padding: 0; color: inherit; }
+#nzil-stories .nzil-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 40px;
+    min-height: 48px;
+    padding: 13px 22px;
+    background: white;
+    color: var(--nzil-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background .2s, color .2s;
+}
+#nzil-stories .nzil-button-outline { border: 1px solid #a8bac2; }
+#nzil-stories .nzil-button:hover { background: var(--nzil-primary); color: white; }
+#nzil-stories :is(.nzil-button,.res-arrow) svg { width: 17px; height: 17px; }
+
+#nzil-stories .res-section { padding-block: var(--nzil-section-space); }
+
+#nzil-stories .res-section-head {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: clamp(24px,3vw,44px);
+}
+#nzil-stories h2 {
+    font-weight: 500;
+    font-size: clamp(32px,3.6vw,56px);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+}
+#nzil-stories h3 {
+    font-weight: 550;
+    font-size: clamp(20px,1.55vw,26px);
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+#nzil-stories :is(.res-section-head,.res-card-copy) p { color: var(--nzil-muted); }
+#nzil-stories .res-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(16px,1.7vw,26px);
+}
+#nzil-stories .res-card-link {
+    --panel-radius: clamp(16px,2vw,24px);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: calc(var(--panel-radius) + 4px);
+    overflow: hidden;
+    background: linear-gradient(145deg,#dfeaf1,#f4f8fb);
+    border: 1px solid #ffffffed;
+    box-shadow: 0 4px 16px #102b3a0d, 0 1px 3px #102b3a08;
+    transition: box-shadow .25s, border-color .25s;
+}
+#nzil-stories .res-card-copy {
+    position: relative;
+    border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+    border-top: 1px solid #ffffffed;
+    background: linear-gradient(155deg,#f3f8fbe8,#fffffffa 33%,white 58%);
+    overflow-wrap: anywhere;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: start;
+    padding: clamp(18px,1.6vw,26px);
+}
+#nzil-stories .res-card-copy p { margin: 10px 0 18px; font-size: 15px; line-height: 1.55; }
+#nzil-stories .res-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--nzil-primary);
+}
+#nzil-stories .res-more { display: flex; justify-content: center; }
+#nzil-stories .res-more button { margin-top: 32px; }
+
+
+/* Client stories */
+#nzil-stories .res-media {
+    flex: none;
+    width: 100%;
+    overflow: hidden;
+    background: var(--nzil-ice);
+}
+#nzil-stories .res-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+#nzil-stories .res-tag {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    color: var(--nzil-primary-hover);
+    background: var(--nzil-ice);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.4;
+}
+#nzil-stories .res-card-link:is(:hover,:focus-visible) {
+    border-color: #94baca;
+    box-shadow: 0 10px 30px #102b3a12;
+}
+#nzil-stories .res-card-link:is(:hover,:focus-visible) h3 { color: var(--nzil-primary-hover); }
+@media screen and (prefers-reduced-motion:no-preference) {
+    #nzil-stories .res-card.res-pending { opacity: 0; }
+    #nzil-stories .res-card.res-entered { transition: opacity 1.05s ease-in-out; }
+    #nzil-stories .res-card:focus-within { opacity: 1; transition: none; }
+}
+#nzil-stories .res-arrow { display: inline-flex; }
+#nzil-stories .res-disclaimer {
+    border-top: 1px solid var(--nzil-line);
+    padding-block: 24px var(--nzil-section-space);
+    color: var(--nzil-muted);
+    text-align: center;
+    font-size: 14px;
+}
+@media (max-width:1000px) {
+    #nzil-stories .res-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:800px) {
+    #nzil-stories .res-section-head { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width:600px) {
+    #nzil-stories .res-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion:reduce), print {
+    #nzil-stories * { transition: none !important; animation: none !important; }
+}
+
+/* ==========================================================
+   03 — NZIL GLOBAL FOOTER V8.0 | OWN RESPONSIVE CONTAINER
+   GHL section class: nzil-global-footer
+   Custom HTML container: .nzil-footer-container
+   Footer content root: #nzil-global-footer
+   Retains the V6.6 visual sizing and responsive layouts.
+   ========================================================== */
+
+/* GHL host: neutralise only the generated wrappers that contain our footer.
+   The section contains one row, one column and one custom code element.
+   Do not apply this reset to the homepage header, hero or campaign. */
+.nzil-global-footer,
+.nzil-global-footer :is(.inner, .c-row, .c-column, .c-custom-code):has(#nzil-global-footer) {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    container-type: normal !important;
+    will-change: auto !important;
+}
+
+/* Our own HTML wrapper is the sole named footer query container.
+   Its full available width is established before the footer is laid out. */
+.nzil-footer-container {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    container: nzil-footer / inline-size;
+}
+
+/* 01. COMPONENT SETTINGS AND TYPOGRAPHY */
+
+#nzil-global-footer {
+    --nzil-footer-bg: #102b3a;
+    --nzil-footer-text: #edf3f5;
+    --nzil-footer-hover: #65b7d5;
+    --nzil-footer-line: #ffffff3d;
+    --nzil-footer-image: url("https://images.unsplash.com/photo-1595125990010-942f3e5dd3a3?auto=format&fit=crop&w=1600&q=75");
+    --nzil-footer-frame: 32px;
+    --nzil-footer-radius: 28px;
+    --nzil-footer-content: 1480px;
+    --nzil-footer-padding: 48px 58px 22px;
+    --nzil-footer-gap: 64px;
+    --nzil-footer-band: 98px;
+    --nzil-footer-logo: 275px;
+    --nzil-footer-phone-size: 32px;
+    --nzil-footer-phone-line: 37px;
+    --nzil-footer-link-size: 15px;
+    --nzil-footer-link-line: 22px;
+    --nzil-footer-link-gap: 8px;
+    --nzil-footer-icon: 16px;
+    --nzil-footer-circle: 34px;
+    display: block;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--nzil-footer-frame) 16px;
+    border: 0;
+    background: #fff;
+    color: var(--nzil-footer-text);
+    font: 400 17px/27px "Geist", Arial, sans-serif !important;
+    font-synthesis: none;
+    text-align: left;
+    letter-spacing: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+}
+
+#nzil-global-footer,
+#nzil-global-footer *,
+#nzil-global-footer *::before,
+#nzil-global-footer *::after {
+    box-sizing: border-box;
+}
+
+#nzil-global-footer [hidden] {
+    display: none !important;
+}
+
+#nzil-global-footer :is(h3, p, address, button, a, span) {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-style: normal;
+    text-transform: none;
+    color: inherit;
+}
+
+/* 02. FRAME AND AUCKLAND SKYLINE */
+
+#nzil-global-footer #nzil-footer-redesign {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--nzil-footer-radius);
+    overflow: hidden;
+    background: var(--nzil-footer-bg);
+}
+
+#nzil-global-footer .nzil-footer {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: var(--nzil-footer-padding);
+    border: 0;
+    border-radius: inherit;
+    background-color: var(--nzil-footer-bg);
+    background-image: linear-gradient(180deg, rgba(9,29,41,.72), rgba(9,29,41,.80) 60%, rgba(9,29,41,.94)),
+        var(--nzil-footer-image);
+    background-position: center 55%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--nzil-footer-text);
+    text-shadow: 0 1px 5px #000000a6;
+}
+
+#nzil-global-footer .nzil-footer > :is(.nzil-footer-photo, .nzil-footer-shade, .nzil-footer-landscape) {
+    display: none !important;
+}
+
+/* 03. LINKS AND KEYBOARD FOCUS */
+
+#nzil-global-footer a {
+    display: block;
+    max-width: 100%;
+    color: inherit;
+    background: none;
+    text-decoration: none !important;
+    overflow-wrap: anywhere;
+    transition: color 220ms ease;
+}
+
+#nzil-global-footer :is(a, button) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#nzil-global-footer :is(a, button):focus-visible {
+    outline: 3px solid #8ccde3;
+    outline-offset: 4px;
+}
+
+#nzil-global-footer .nzil-footer :is(a, button):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    color: var(--nzil-footer-hover);
+}
+
+/* 04. THREE-COLUMN DESKTOP LAYOUT */
+
+#nzil-global-footer .nzil-footer-grid,
+#nzil-global-footer .nzil-footer-bottom {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    max-width: var(--nzil-footer-content);
+    margin: 0 auto;
+    padding: 0;
+}
+
+#nzil-global-footer .nzil-footer-grid {
+    grid-template-columns: minmax(0, 450px) minmax(0, 452px) minmax(0, 450px);
+    align-items: start;
+    column-gap: var(--nzil-footer-gap);
+}
+
+#nzil-global-footer :is(.nzil-footer-brand, .nzil-footer-nav) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    gap: var(--nzil-footer-link-gap);
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+#nzil-global-footer .nzil-footer-nav:nth-child(2) {
+    justify-self: center;
+}
+
+#nzil-global-footer .nzil-footer-nav:nth-child(3) {
+    justify-self: end;
+}
+
+/* 05. LOGO AND CONTACT DETAILS */
+
+#nzil-global-footer .nzil-footer-brand > .nzil-footer-logo {
+    display: flex;
+    align-items: center;
+    width: var(--nzil-footer-logo);
+    max-width: 100%;
+    height: var(--nzil-footer-band);
+    margin: 0 0 8px -18px;
+    line-height: 0;
+}
+
+#nzil-global-footer .nzil-footer-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+#nzil-global-footer .nzil-footer-brand > .nzil-footer-phone {
+    color: #fff;
+    font-size: var(--nzil-footer-phone-size);
+    font-weight: 450;
+    line-height: var(--nzil-footer-phone-line);
+    letter-spacing: -1px;
+}
+
+#nzil-global-footer .nzil-footer-brand > a:not(.nzil-footer-phone, .nzil-footer-logo),
+#nzil-global-footer .nzil-footer-brand address {
+    font-size: var(--nzil-footer-link-size);
+    font-weight: 400;
+    line-height: var(--nzil-footer-link-line);
+}
+
+#nzil-global-footer .nzil-footer-brand address {
+    margin-top: 3px;
+    color: inherit;
+}
+
+/* 06. EXPLORE NZIL AND IMMIGRATION SERVICES */
+
+#nzil-global-footer .nzil-footer-nav > h3 {
+    display: flex;
+    align-items: center;
+    min-height: var(--nzil-footer-band);
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 22px;
+}
+
+#nzil-global-footer .nzil-footer-nav > a {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--nzil-footer-link-line);
+    font-size: var(--nzil-footer-link-size);
+    font-weight: 400;
+    line-height: var(--nzil-footer-link-line);
+    white-space: normal;
+}
+
+/* 07. SOCIAL LINKS */
+
+#nzil-global-footer .nzil-footer-follow {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#nzil-global-footer .nzil-footer-follow > h3 {
+    margin: 0 0 8px;
+    color: var(--nzil-footer-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+#nzil-global-footer .nzil-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#nzil-global-footer .nzil-footer-social a {
+    display: grid;
+    place-items: center;
+    width: var(--nzil-footer-circle);
+    height: var(--nzil-footer-circle);
+    color: #fff;
+    border: 1px solid var(--nzil-footer-line);
+    border-radius: 999px;
+    background: #ffffff0d;
+    transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+#nzil-global-footer .nzil-footer-social a[aria-disabled="true"] {
+    opacity: .58;
+    cursor: not-allowed;
+}
+
+#nzil-global-footer .nzil-footer-social a:not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    color: #fff;
+    background-color: #226b89;
+    border-color: #8ccde3;
+}
+
+#nzil-global-footer .nzil-footer-social svg {
+    display: block;
+    width: var(--nzil-footer-icon);
+    height: var(--nzil-footer-icon);
+    flex-shrink: 0;
+}
+
+#nzil-global-footer .nzil-footer-social a[aria-label="Facebook"] svg path {
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+#nzil-global-footer .nzil-footer-social a:is([aria-label="LinkedIn"], [aria-label="TikTok"]) svg path {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* 08. COPYRIGHT, LEGAL LINKS AND BACK TO TOP */
+
+#nzil-global-footer .nzil-footer-bottom {
+    grid-template-columns: minmax(0, 740px) max-content minmax(0, 740px);
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 28px;
+    padding-top: 15px;
+    border-top: 1px solid var(--nzil-footer-line);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+#nzil-global-footer .nzil-footer-bottom > p,
+#nzil-global-footer .nzil-footer-legal a {
+    font-size: inherit;
+    font-weight: 400;
+    line-height: inherit;
+}
+
+#nzil-global-footer .nzil-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-self: center;
+    gap: 8px 16px;
+    width: max-content;
+    max-width: 100%;
+}
+
+#nzil-global-footer .nzil-footer-legal a {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+}
+
+#nzil-global-footer .nzil-back-to-top {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    text-shadow: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 220ms ease;
+}
+
+#nzil-global-footer .nzil-back-to-top svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* 09. COMPACT DESKTOP */
+
+@container nzil-footer (max-width: 1599px) {
+    #nzil-global-footer {
+        --nzil-footer-padding: 44px 48px 22px;
+        --nzil-footer-gap: 56px;
+        --nzil-footer-phone-size: 29px;
+        --nzil-footer-phone-line: 34px;
+    }
+}
+
+@container nzil-footer (max-width: 1280px) {
+    #nzil-global-footer {
+        --nzil-footer-content: 1200px;
+        --nzil-footer-padding: 36px 38px 22px;
+        --nzil-footer-gap: 44px;
+        --nzil-footer-phone-size: 24px;
+        --nzil-footer-phone-line: 28px;
+    }
+
+    #nzil-global-footer .nzil-footer-grid > .nzil-footer-nav {
+        justify-self: stretch;
+    }
+}
+
+/* 10. TABLET COPYRIGHT AND TOUCH TARGET */
+
+@container nzil-footer (max-width: 1100px) {
+    #nzil-global-footer {
+        --nzil-footer-gap: 36px;
+        --nzil-footer-padding: 36px 32px 22px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom {
+        column-gap: 8px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom > p {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    #nzil-global-footer .nzil-footer-legal {
+        grid-column: 2;
+    }
+
+    #nzil-global-footer .nzil-back-to-top {
+        grid-column: 3;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid var(--nzil-footer-line);
+        border-radius: 999px;
+        font-size: 13px;
+        line-height: 16px;
+    }
+}
+
+/* 11. TWO-COLUMN TABLET FOOTER */
+
+@container nzil-footer (max-width: 900px) {
+    #nzil-global-footer {
+        --nzil-footer-frame: 24px;
+        --nzil-footer-padding: 30px 26px 20px;
+        --nzil-footer-gap: 28px;
+        --nzil-footer-logo: 258px;
+        --nzil-footer-band: 92px;
+        --nzil-footer-phone-size: 23px;
+        --nzil-footer-phone-line: 27px;
+        --nzil-footer-link-size: 14px;
+        --nzil-footer-link-line: 21px;
+        --nzil-footer-link-gap: 7px;
+        --nzil-footer-circle: 44px;
+        --nzil-footer-icon: 18px;
+    }
+
+    #nzil-global-footer .nzil-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 450px));
+        row-gap: 30px;
+    }
+
+    #nzil-global-footer .nzil-footer-brand {
+        grid-column: 1 / -1;
+        align-items: center;
+        text-align: center;
+    }
+
+    #nzil-global-footer .nzil-footer-brand > .nzil-footer-logo {
+        margin: 0 auto 12px;
+    }
+
+    #nzil-global-footer .nzil-footer-logo img {
+        object-position: center;
+    }
+
+    #nzil-global-footer .nzil-footer-follow {
+        margin-top: 16px;
+    }
+
+    #nzil-global-footer .nzil-footer-social {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav > h3 {
+        min-height: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 21px;
+    }
+}
+
+/* 12. PHONE */
+
+@container nzil-footer (max-width: 640px) {
+    #nzil-global-footer {
+        --nzil-footer-image: url("https://images.unsplash.com/photo-1595125990010-942f3e5dd3a3?auto=format&fit=crop&w=960&q=72");
+        --nzil-footer-frame: 12px;
+        --nzil-footer-radius: 24px;
+        --nzil-footer-padding: 40px 22px 24px;
+        --nzil-footer-gap: 18px;
+        --nzil-footer-phone-size: 26px;
+        --nzil-footer-phone-line: 30px;
+        --nzil-footer-link-gap: 8px;
+        padding-bottom: 12px;
+    }
+
+    #nzil-global-footer .nzil-footer {
+        background-image: linear-gradient(180deg, rgba(9,29,41,.82), rgba(9,29,41,.88) 65%, rgba(9,29,41,.97)),
+            var(--nzil-footer-image);
+        background-position: 60% center;
+    }
+
+    #nzil-global-footer .nzil-footer-brand > .nzil-footer-logo {
+        margin-bottom: 8px;
+    }
+
+    #nzil-global-footer .nzil-footer-follow {
+        margin-top: 12px;
+    }
+
+    #nzil-global-footer .nzil-footer-social {
+        gap: 8px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav {
+        gap: 0;
+        padding-top: 20px;
+        border-top: 1px solid var(--nzil-footer-line);
+    }
+
+    #nzil-global-footer .nzil-footer-nav > h3 {
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 20px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav > a {
+        width: 100%;
+        min-height: 40px;
+        padding: 7px 0;
+        font-size: 13px;
+        line-height: 18px;
+        text-wrap: pretty;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom {
+        /* Wrap the button to a new row before squeezing the legal link. */
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 18px;
+        padding-top: 23px;
+        font-size: 11px;
+        line-height: 17px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom > p {
+        width: 100%;
+    }
+
+    #nzil-global-footer .nzil-footer-legal,
+    #nzil-global-footer .nzil-back-to-top {
+        flex: none;
+    }
+}
+
+/* 13. NARROW PHONE */
+
+@container nzil-footer (max-width: 359px) {
+    #nzil-global-footer {
+        --nzil-footer-logo: 220px;
+        --nzil-footer-band: 78px;
+        --nzil-footer-padding: 40px 19px 24px;
+        --nzil-footer-phone-size: 24px;
+        --nzil-footer-phone-line: 28px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav > a {
+        font-size: 12px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom {
+        flex-direction: column;
+    }
+
+    #nzil-global-footer .nzil-footer-legal {
+        justify-content: center;
+    }
+}
+
+/* 14. REDUCED MOTION AND PRINT */
+
+@media (prefers-reduced-motion: reduce), print {
+    #nzil-global-footer .nzil-footer a,
+    #nzil-global-footer .nzil-footer button {
+        transition: none !important;
+    }
+}
+
+@media print {
+    #nzil-global-footer .nzil-footer {
+        background: var(--nzil-footer-bg) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* END NZIL GLOBAL FOOTER */

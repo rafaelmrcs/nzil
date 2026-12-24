@@ -1,0 +1,63 @@
+<!-- GHL section class: nzil-resource-page. Use the shared header, animation and footer.
+     For GHL, upload ppi-guide.mp4 and replace the local video src with its media URL. -->
+<div class="nzil-resource-site" id="nzil-resource" tabindex="-1">
+<main class="res-main" id="nzil-main" tabindex="-1">
+<section aria-labelledby="res-title" class="res-video-hero nzil-detail-hero">
+  <img class="nzil-detail-hero-background" src="https://images.unsplash.com/photo-1693280833536-34fa42fc459e?auto=format&amp;w=2000&amp;q=82" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+  <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+  <div class="nzil-detail-hero-content">
+    <div class="nzil-detail-hero-copy" data-nzil-reveal>
+      <a class="guide-back" href="/resources"><span aria-hidden="true">←</span> All resources</a>
+      <span class="nzil-eyebrow">Immigration guide</span>
+      <h1 id="res-title">How to respond<br> to a <span>PPI letter.</span></h1>
+      <p>Immigration New Zealand has raised a concern about your application. Learn how to read the letter and prepare your reply.</p>
+    </div>
+    <figure class="nzil-detail-hero-film" data-nzil-reveal>
+      <div class="nzil-detail-video-frame">
+        <img class="nzil-detail-video-poster" alt="" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1693280833536-34fa42fc459e?auto=format&amp;w=2000&amp;q=82"/>
+        <video id="ppi-film" controls playsinline preload="none" aria-label="How to respond to a PPI letter, silent video guide" aria-describedby="guide-summary" src="/media/ppi-guide.mp4"></video>
+        <button class="nzil-detail-video-play" hidden aria-controls="ppi-film" type="button">
+          <span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"/></svg></span>
+          <span>Watch the guide · 0:32</span>
+        </button>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="guide-notes nzil-container" aria-labelledby="guide-title">
+  <div>
+    <span class="nzil-eyebrow">The essentials</span>
+    <h2 id="guide-title">Before you reply.</h2>
+  </div>
+  <div id="guide-summary">
+    <p>PPI stands for potentially prejudicial information. A PPI letter gives you a chance to address information that could affect your visa application.</p>
+    <p>Check the deadline and how to send your reply. Address each concern separately and include records that support your explanation. If employment dates differ, for example, compare your contract with your payslips and explain the difference.</p>
+    <a href="/introductory-call">Book a call with our team <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(() => {
+  const film = document.getElementById('ppi-film');
+  const play = film.parentElement.querySelector('button');
+  function reset() {
+    film.hidden = true;
+    play.hidden = false;
+  }
+  reset();
+  play.addEventListener('click', () => {
+    if (film.error) return document.getElementById('guide-title').scrollIntoView();
+    play.hidden = true;
+    film.hidden = false;
+    film.focus();
+    film.play().catch(() => {
+      if (film.error) {
+        play.lastElementChild.textContent = 'Video unavailable · Read the guide below';
+        reset();
+      }
+    });
+  });
+  film.addEventListener('ended', reset);
+})();
+</script>

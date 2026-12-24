@@ -1,0 +1,476 @@
+<!-- NZIL GLOBAL ENTRANCE V2.6 | GHL section 00 | nzil-global-animation -->
+<div id="nzil-entrance-host" hidden aria-hidden="true"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    if (window.nzilPageEntrance?.installed) return;
+
+    const html = document.documentElement;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const print = matchMedia('print');
+
+    let host;
+    let overlay;
+    let finished = false;
+    let revealed = false;
+    let f1 = 0;
+    let f2 = 0;
+    let t1 = 0;
+    let t2 = 0;
+
+    function releaseCover() {
+        html.setAttribute('data-nzil-entrance-painted', '');
+        window.nzilPrepaint?.release();
+    }
+
+    function announce(name, reason) {
+        document.dispatchEvent(
+            new CustomEvent(name, {
+                detail: { reason }
+            })
+        );
+
+        window.dispatchEvent(
+            new CustomEvent(name, {
+                detail: { reason }
+            })
+        );
+    }
+
+    function reveal() {
+        document.querySelectorAll('[data-nzil-reveal]')
+            .forEach(el => {
+                el.classList.add('nzil-page-is-revealed');
+            });
+
+        if (revealed) return;
+
+        revealed = true;
+
+        announce('nzil:intro-reveal', 'revealed');
+    }
+
+    function finish(reason = 'completed') {
+        if (finished) return;
+
+        finished = true;
+
+        clearTimeout(t1);
+        clearTimeout(t2);
+
+        cancelAnimationFrame(f1);
+        cancelAnimationFrame(f2);
+
+        html.classList.remove(
+            'nzil-page-entrance-running'
+        );
+
+        host?.remove();
+
+        document.removeEventListener('keydown', key);
+        window.removeEventListener('pagehide', hide);
+
+        motion.removeEventListener('change', change);
+        print.removeEventListener('change', change);
+
+        reveal();
+
+        window.nzilPageEntrance.finished = true;
+        releaseCover();
+
+        announce('nzil:intro-finished', reason);
+    }
+
+    function key(e) {
+        if (e.key === 'Escape' || e.key === 'Tab') {
+            finish('skipped');
+        }
+    }
+
+    function hide() {
+        finish('pagehide');
+    }
+
+    function change(e) {
+        if (e.matches) {
+            finish('preference-change');
+        }
+    }
+
+    window.nzilPageEntrance = {
+        installed: true,
+        finished: false,
+        finish,
+        reveal
+    };
+
+    function boot() {
+
+        host = document.getElementById(
+            'nzil-entrance-host'
+        );
+
+        if (!host || motion.matches || print.matches) {
+            finish('skipped');
+            return;
+        }
+
+        try {
+
+            const shadow = host.attachShadow({
+                mode: 'open'
+            });
+
+            const style = document.createElement('style');
+
+            style.textContent = `
+
+/* ================================================
+   NZIL GLOBAL ENTRANCE V2.6
+   Independent Shadow DOM animation
+   ================================================ */
+
+:host {
+    all: initial !important;
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647 !important;
+    pointer-events: auto !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+:host([hidden]) {
+    display: none !important;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* FULLSCREEN NAVY CURTAIN */
+
+#nzil-page-entrance {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+
+    background: var(--nzil-entrance-background,
+        radial-gradient(ellipse at 76% 28%,rgba(55,141,177,.28),transparent 47%),
+        radial-gradient(ellipse at 15% 90%,rgba(34,107,137,.22),transparent 54%),
+        linear-gradient(135deg,#071923,#102e40 58%,#081c29));
+}
+
+/* SHOOTING STAR */
+
+.nzil-page-entrance-star {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+
+    filter: drop-shadow(
+        0 0 12px rgba(141,225,255,.65)
+    );
+}
+
+/* STAR TRAIL */
+
+.nzil-page-entrance-star i {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: clamp(110px,32vw,410px);
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(85,175,216,.12) 12%,
+        #6bccf3 73%,
+        #ffffff 100%
+    );
+
+    transform: rotate(-12deg);
+    transform-origin: right center;
+
+    filter: drop-shadow(
+        0 0 6px #7dd6fa
+    );
+}
+
+/* STAR GLOW */
+
+.nzil-page-entrance-star::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(165,240,255,.45),
+        rgba(110,201,244,.13) 38%,
+        transparent 72%
+    );
+}
+
+/* STAR SHAPE */
+
+.nzil-page-entrance-star::after {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: -13px;
+    width: 26px;
+    height: 26px;
+
+    background: #f6fdff;
+
+    clip-path: polygon(
+        50% 0%,
+        61% 36%,
+        98% 36%,
+        68% 58%,
+        79% 95%,
+        50% 73%,
+        21% 95%,
+        32% 58%,
+        2% 36%,
+        39% 36%
+    );
+
+    filter: drop-shadow(
+        0 0 9px #e5f9ff
+    );
+}
+
+/* ANIMATION ACTIVATION */
+
+#nzil-page-entrance.is-playing {
+    animation:
+        nzil-page-curtain-right
+        1350ms
+        cubic-bezier(.65,0,.25,1)
+        both;
+}
+
+#nzil-page-entrance.is-playing
+.nzil-page-entrance-star {
+    animation:
+        nzil-page-star-shoot
+        920ms
+        cubic-bezier(.22,.3,.25,1)
+        both;
+}
+
+/* SHOOTING STAR KEYFRAMES */
+
+@keyframes nzil-page-star-shoot {
+
+    0% {
+        transform:
+            translate(-12vw,73vh)
+            scale(.65);
+
+        opacity: 0;
+    }
+
+    13%,78% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(116vw,30vh)
+            scale(1.16);
+
+        opacity: 0;
+    }
+}
+
+/* RIGHT-SLIDING CURTAIN */
+
+@keyframes nzil-page-curtain-right {
+
+    0%,40% {
+        transform: translate3d(0,0,0);
+    }
+
+    100% {
+        transform: translate3d(101%,0,0);
+    }
+}
+
+`;
+
+            shadow.appendChild(style);
+
+            overlay = document.createElement('div');
+
+            overlay.id = 'nzil-page-entrance';
+
+            overlay.innerHTML = `
+                <div
+                    class="nzil-page-entrance-star"
+                    aria-hidden="true"
+                >
+                    <i></i>
+                </div>
+            `;
+
+            shadow.appendChild(overlay);
+
+            /* Move outside GHL layout wrappers */
+
+            document.body.appendChild(host);
+
+            host.hidden = false;
+            
+
+            html.classList.add(
+                'nzil-page-entrance-running'
+            );
+
+            /* Keep the uncovered side from scrolling during the curtain exit. */
+            host.addEventListener(
+                'wheel',
+                e => { if (!e.ctrlKey && e.cancelable) e.preventDefault(); },
+                { passive: false }
+            );
+
+            host.addEventListener(
+                'touchmove',
+                e => { if (e.touches.length === 1 && e.cancelable) e.preventDefault(); },
+                { passive: false }
+            );
+
+            /* Animation completion */
+
+            overlay.addEventListener(
+                'animationend',
+                e => {
+                    if (
+                        e.target === overlay &&
+                        e.animationName ===
+                        'nzil-page-curtain-right'
+                    ) {
+                        finish();
+                    }
+                }
+            );
+
+            /* Animation dismissal */
+
+            overlay.addEventListener(
+                'click',
+                () => finish('skipped'),
+                { once: true }
+            );
+
+            document.addEventListener(
+                'keydown',
+                key
+            );
+
+            window.addEventListener(
+                'pagehide',
+                hide,
+                { once: true }
+            );
+
+            motion.addEventListener(
+                'change',
+                change
+            );
+
+            print.addEventListener(
+                'change',
+                change
+            );
+
+            /* Safety fallback */
+
+            t2 = setTimeout(
+                () => finish('safety-timeout'),
+                3000
+            );
+
+            // GHL can inject a hosted profile stylesheet after this section runs.
+            // Wait only for profile layout, leaving time for the 1350ms curtain.
+            const deadline = performance.now() + 1400;
+            function startCurtain() {
+                if (finished) return;
+                const grid = document.querySelector('#nzil-profile .profile-grid');
+                if (grid && performance.now() < deadline &&
+                    getComputedStyle(grid).display !== 'grid') {
+                    f2 = requestAnimationFrame(startCurtain);
+                    return;
+                }
+                overlay.classList.add('is-playing');
+                releaseCover();
+                t1 = setTimeout(reveal, 520);
+            }
+            f1 = requestAnimationFrame(() => {
+                f2 = requestAnimationFrame(startCurtain);
+            });
+
+        } catch (error) {
+
+            console.warn(
+                'NZIL entrance fallback',
+                error
+            );
+
+            finish('error');
+
+        }
+    }
+
+    /* Reveal any components parsed after animation. */
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            () => {
+                if (revealed || finished) reveal();
+            },
+            { once: true }
+        );
+    }
+
+    if (document.body) {
+
+        boot();
+
+    } else {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            boot,
+            { once: true }
+        );
+
+    }
+
+})();
+</script>
