@@ -1,4 +1,15 @@
-<!-- NZIL GLOBAL ENTRANCE V2.6 | GHL section 00 | nzil-global-animation -->
+<!-- NZIL GLOBAL ENTRANCE V2.7 | GHL section 00 | nzil-global-animation -->
+<!-- Critical rules must apply before the remotely hosted page CSS arrives. -->
+<style>
+html {
+    scrollbar-gutter: stable;
+}
+html.nzil-page-entrance-running,
+html.nzil-page-entrance-running body {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+</style>
 <div id="nzil-entrance-host" hidden aria-hidden="true"></div>
 
 <script>
@@ -128,7 +139,7 @@
             style.textContent = `
 
 /* ================================================
-   NZIL GLOBAL ENTRANCE V2.6
+   NZIL GLOBAL ENTRANCE V2.7
    Independent Shadow DOM animation
    ================================================ */
 
@@ -415,12 +426,14 @@
                 3000
             );
 
-            // GHL can inject a hosted profile stylesheet after this section runs.
-            // Wait only for profile layout, leaving time for the 1350ms curtain.
+            // GHL can inject a hosted page stylesheet after this section runs.
+            // Wait briefly for layout, leaving time for the 1350ms curtain.
             const deadline = performance.now() + 1400;
             function startCurtain() {
                 if (finished) return;
-                const grid = document.querySelector('#nzil-profile .profile-grid');
+                const grid = document.querySelector(
+                    '#nzil-profile .profile-grid, :is(#nzil-resource, #nzil-webinar) .nzil-detail-hero-content'
+                );
                 if (grid && performance.now() < deadline &&
                     getComputedStyle(grid).display !== 'grid') {
                     f2 = requestAnimationFrame(startCurtain);

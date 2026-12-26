@@ -2,6 +2,26 @@
 Set data-video-url on the figure below when the recording is approved.
 Keep this field empty until then. -->
 
+<!-- Limit media widths while hosted webinar.css loads. -->
+<style>
+#nzil-webinar {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#nzil-webinar :is(img,video,iframe) {
+  display: block;
+  max-width: 100%;
+}
+#nzil-webinar svg {
+  width: 22px;
+  height: 22px;
+}
+#nzil-webinar [hidden] {
+  display: none !important;
+}
+</style>
+
 <!-- 02.1  Introduction and inline player -->
 <div class="nzil-site nzil-webinar-site" id="nzil-webinar" tabindex="-1">
     <main class="wb-main nzil-detail-main" id="nzil-main" tabindex="-1">
@@ -19,7 +39,7 @@ Keep this field empty until then. -->
                 <figure class="wb-watch nzil-detail-hero-film" id="wb-player" data-video-title="Employer Accreditation Webinar" data-video-url="" data-nzil-reveal>
                     <div class="nzil-detail-video-frame wb-player">
                         <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/6716c1785ec8a4dc62754f35_accreditation%20guidance.avif"/>
-                        <div class="wb-video-status" role="status">Recording not yet configured</div>
+                        <div class="wb-video-status" role="status">Recording unavailable</div>
                         <button aria-label="Watch Employer Accreditation Webinar" class="wb-play nzil-detail-video-play" type="button" hidden><span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"/></svg></span><span class="wb-play-label">Watch webinar</span></button>
                         <div class="wb-player-slot nzil-detail-player" hidden></div>
                         <button aria-label="Close video" class="wb-stop nzil-detail-video-close" type="button" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>

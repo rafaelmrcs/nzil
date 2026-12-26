@@ -40,7 +40,9 @@ html:has(#nzil-entrance-host[hidden]) {
     --nzil-visitor-curtain: "";
 }
 
-html.nzil-page-entrance-running {
+/* Mirrored inline in section 00 for pages using a hosted stylesheet. */
+html.nzil-page-entrance-running,
+html.nzil-page-entrance-running body {
     overflow: hidden !important;
     overscroll-behavior: none;
 }

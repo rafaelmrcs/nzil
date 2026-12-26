@@ -1,4 +1,20 @@
 <!-- GHL section class nzil-profile-page -->
+<!-- Keep intrinsic image widths inside the page while hosted profile.css loads. -->
+<style>
+#nzil-profile {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#nzil-profile img {
+  display: block;
+  max-width: 100%;
+}
+#nzil-profile svg {
+  width: 22px;
+  height: 22px;
+}
+</style>
 <div id="nzil-profile">
 <main class="profile-main" id="nzil-main" tabindex="-1">
 <section class="nzil-container profile-section" aria-labelledby="profile-title">
