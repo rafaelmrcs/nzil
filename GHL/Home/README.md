@@ -4,21 +4,22 @@
 
 Replace the old NZIL block with [NZIL Global Head v3.2](../Shared/head%20tracking.html) once at the top of **Sites → Websites → your website → Settings → Head tracking code**. This enables the early navy background and loads Geist. Keep analytics and consent scripts in place.
 
-If you already have header v5.50 and hero v5.48, the only other change for Home is the opening block of [1.css](1.css). Replace the NZIL rules before the `NZIL HOMEPAGE` comment with the corresponding block from this file. Keep the current HTML. See [the site instructions](../README.md) for other pages.
+Both hero variants already use the hosted desktop and mobile WebP posters. Paste [1-vimeo-dnt.html](1-vimeo-dnt.html) into GHL for Vimeo Do Not Track. Use [Home setup](setup.html) only to change the image URLs.
 
 ## Full Home setup
 
 1. In the GHL homepage builder, replace the old NZIL **Custom CSS** with [1.css](1.css). Copy the entire file without adding style tags. Appending it leaves the previous blue background rule active.
 2. Replace the first **Custom HTML/Javascript** element with all of [0.html](0.html), including its script. Keep the section class `nzil-home-header`.
-3. Replace the second **Custom HTML/Javascript** element with all of [1.html](1.html), including its script. Keep the section class `nzil-home-hero`.
-4. If you previously set the GHL page background to navy, return it to default or white. Remove any old NZIL V3.0 background snippet from page Header Tracking. Save and open Preview in a fresh private window.
+3. Replace the second **Custom HTML/Javascript** element with the hero HTML copied from Setup, including its script. Keep the section class `nzil-home-hero`.
+4. Copy the campaigns HTML from Setup into the third block with class nzil-home-campaigns.
+5. If you previously set the GHL page background to navy, return it to default or white. Remove any old NZIL V3.0 background snippet from page Header Tracking. Save and open Preview in a fresh private window.
 
-Keep the [campaign](2.html) and [shared footer](../Shared/3-footer.html) blocks in place.
+Keep the [shared footer](../Shared/3-footer.html) in place. The optional [Vimeo Do Not Track version](1-vimeo-dnt.html) disables player analytics. If using it, replace its local poster path with the hosted URL.
 
 ## What to check
 
 - The builder should show its usual background behind the four code placeholders. On the visitor page, the navy background should appear as soon as the head and page CSS arrive and stay the same when the intro starts.
-- The four lines should keep the same typeface and spacing from the first frame. The 1.5-second text sequence ends with a 680ms curtain lift and fade. Wheel scrolling works when it finishes.
+- The four lines should keep the same typeface and spacing from the first frame. The phone intro uses 900ms of text and a 450ms curtain through 767px. At 768px and above, the timings are 1500ms and 680ms. Wheel scrolling works when it finishes.
 - Scroll down and back up. The header rises and widens over the first 140 pixels. Once the film shrinks into place, the film and copy stay centered below the header for another 200–260 pixels of desktop scrolling. Then the heading, film and copy move up together. Adjust `--nzil-intro-hold` in [1.css](1.css) to change this distance independently of the animation.
 - The homepage uses native scrolling. On desktops with a fine pointer, hover and at least a 1200 × 600 viewport, the film and introduction ease into position together. Touch screens use a 16∶9 player. Reduced motion skips the curtain and film transition.
 - Test the campaign entrances and the footer. If an old version appears after saving, reload Preview with a fresh query parameter such as `&rev=551` after `?notrack=true`. The saved page source should contain `NZIL HOME HEADER v5.50` and `NZIL V5.48`.
@@ -39,7 +40,7 @@ The preview serves the homepage, [Information](http://localhost:8766/resources),
 
 The intro uses a 1.5 KB subset of [local Geist](../Shared/fonts/Geist-Variable.woff2) at weight 600, embedded in [1.css](1.css) as `NZIL Geist Intro`. It contains the characters in “ONE DECISION. A LIFETIME AHEAD.” Update the subset if the wording needs other characters. See the [font license](../Shared/fonts/LICENSE.txt).
 
-The header waits for the intro face to decode before it starts the animation. If the browser blocks embedded fonts, the header tries the site's full Geist face. If neither face is ready within one second of layout readiness, the intro uses Arial throughout so the lettering stays stable.
+The header waits for the intro face to decode before it starts the animation. If the browser blocks embedded fonts, the header tries the site's full Geist face. If neither face is ready within 400ms on phones or one second on larger screens, the intro uses Arial throughout so the lettering stays stable.
 
 On GHL, the preload and site font declaration use the same [hosted copy of Geist](https://files.leadconnectorhq.com/file/6b260d560fa10ffa2cb8b290/geist-variable.woff2) for weights 100–900. If that URL changes, update both places in [head tracking.html](../Shared/head%20tracking.html) and the preview substitution in [preview.ps1](../preview.ps1).
 

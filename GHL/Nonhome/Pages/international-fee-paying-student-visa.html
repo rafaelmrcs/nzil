@@ -1,0 +1,125 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67243849510a4d475472c570_international%20student%20banner.avif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Study</span>
+          <h1 id="visa-title">International Fee Paying <span>Student Visa.</span></h1>
+          <p>Planning to study in New Zealand as an international student? Check your offer of place, tuition fees, living costs and funding evidence.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal data-video-src="https://player.vimeo.com/video/1176389809?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-video-title="Student Visa webinar">
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/6719798aa83abe8b6159f7c4_study%20visas.avif"/>
+            <button aria-label="Play Student Visa webinar" class="nzil-detail-video-play" hidden aria-controls="international-fee-paying-student-visa-player" type="button"><span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"></path></svg></span><span>Watch the student webinar</span></button>
+            <div class="nzil-detail-player" id="international-fee-paying-student-visa-player" hidden></div>
+            <button aria-label="Close video" class="nzil-detail-video-close" hidden type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <noscript><a href="https://player.vimeo.com/video/1176389809?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0">Watch the student webinar on Vimeo</a></noscript>
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>VISA TYPE</span><strong>Study</strong>
+        <p>International fees</p>
+      </div>
+      <div><span>PROVIDER</span><strong>Approved</strong>
+        <p>Check your offer of place</p>
+      </div>
+      <div><span>TUITION</span><strong>Course fees</strong>
+        <p>Show how you will pay</p>
+      </div>
+      <div><span>LIVING COSTS</span><strong>Funding</strong>
+        <p>Evidence of available money</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>How will you fund your studies?</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>The Fee Paying Student Visa is for international students paying tuition at an approved New Zealand education provider. Your offer of place sets out the programme, fees and study dates.</p>
+          <p>Separate your tuition budget from your living costs and onward travel. If family members are helping, show how you will access their funds and explain any large deposits in the financial records.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/fee-paying-student-visa/">Official visa requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Each film creates a single iframe, only after a visitor requests playback.
+  function setupFilm(film) {
+    const frame = film.querySelector('.nzil-detail-video-frame');
+    const play = film.querySelector('.nzil-detail-video-play');
+    const close = film.querySelector('.nzil-detail-video-close');
+    const player = film.querySelector('.nzil-detail-player');
+    if (!frame || !play || !close || !player || !film.dataset.videoSrc) return;
+
+    function closeVideo(restoreFocus = true) {
+      player.replaceChildren();
+      player.hidden = close.hidden = true;
+      play.hidden = false;
+      if (restoreFocus) play.focus({ preventScroll: true });
+    }
+
+    function openVideo() {
+      if (!player.hidden) return;
+      const url = new URL(film.dataset.videoSrc);
+      url.searchParams.set('autoplay', '1');
+      const iframe = document.createElement('iframe');
+      iframe.title = film.dataset.videoTitle || 'Visa video';
+      iframe.src = url.href;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      iframe.allowFullscreen = true;
+      player.replaceChildren(iframe);
+      player.hidden = close.hidden = false;
+      play.hidden = true;
+      close.focus({ preventScroll: true });
+    }
+
+    play.hidden = false;
+    play.addEventListener('click', openVideo);
+    close.addEventListener('click', () => closeVideo());
+    frame.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !player.hidden) {
+        event.preventDefault();
+        closeVideo();
+      }
+    });
+    window.addEventListener('pagehide', () => closeVideo(false));
+  }
+
+  root.querySelectorAll('.nzil-detail-hero-film').forEach(setupFilm);
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

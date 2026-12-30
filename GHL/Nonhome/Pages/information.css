@@ -1829,7 +1829,7 @@ html.res-modal-open { overflow: hidden; }
 }
 #nzil-resources .res-video-dialog::backdrop { background: #041723cc; }
 #nzil-resources .res-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px; }
-#nzil-resources .res-dialog-head h2 { font-size: clamp(20px,2vw,28px); letter-spacing: -.03em; }
+#nzil-resources #res-video-title { font-size: clamp(20px,2vw,28px); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; }
 #nzil-resources .res-dialog-close { background: var(--nzil-navy); font-size: 26px; }
 #nzil-resources .res-dialog-note { padding: 14px 20px; font-size: 14px; }
 @media (hover:hover) {

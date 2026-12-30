@@ -1,0 +1,81 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/672448a9553c73bddfd04eac_straight%20to%20residence%20work%20visa%20blurb.avif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Work &amp; residence</span>
+          <h1 id="visa-title">Straight to <span>Residence Visa.</span></h1>
+          <p>Have a job or offer from an accredited employer? Check your Green List Tier 1 occupation, pay and registration requirements for New Zealand residence.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal>
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/672448a9553c73bddfd04eac_straight%20to%20residence%20work%20visa%20blurb.avif"/>
+
+
+
+          </div>
+
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>VISA TYPE</span><strong>Residence</strong>
+        <p>Live and work in NZ</p>
+      </div>
+      <div><span>OCCUPATION</span><strong>Tier 1</strong>
+        <p>Green List role</p>
+      </div>
+      <div><span>EMPLOYER</span><strong>Accredited</strong>
+        <p>Check current status</p>
+      </div>
+      <div><span>EVIDENCE</span><strong>Job offer</strong>
+        <p>Or qualifying employment</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>Does your role match Tier 1?</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>The Straight to Residence Visa is a residence pathway for people working in, or offered, a qualifying Tier 1 Green List job. A similar job title alone does not establish a match.</p>
+          <p>Compare the duties in your employment agreement with the occupation entry. Check the employer’s accreditation and any pay, qualification or professional registration requirements before applying.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/straight-to-residence-visa/">Official visa requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

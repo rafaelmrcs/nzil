@@ -5,6 +5,43 @@
      Independent reusable footer
 ===================================================== -->
 
+<style>
+#nzil-global-footer .nzil-footer-follow > .nzil-footer-label {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--nzil-footer-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+#nzil-global-footer .nzil-footer-nav > .nzil-footer-label {
+    display: flex;
+    align-items: center;
+    min-height: var(--nzil-footer-band);
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 22px;
+}
+@container nzil-footer (max-width: 900px) {
+    #nzil-global-footer .nzil-footer-nav > .nzil-footer-label {
+        min-height: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 21px;
+    }
+}
+@container nzil-footer (max-width: 640px) {
+    #nzil-global-footer .nzil-footer-nav > .nzil-footer-label {
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 20px;
+    }
+}
+</style>
+
 <div class="nzil-footer-container">
 <div class="nzil-footer-site nzil-global-footer-site"
      id="nzil-global-footer">
@@ -59,7 +96,7 @@
 
                     <div class="nzil-footer-follow">
 
-                        <h3>Follow NZIL</h3>
+                        <span class="nzil-footer-label">Follow NZIL</span>
 
                         <div class="nzil-footer-social"
                              role="group"
@@ -214,7 +251,7 @@
                 <nav class="nzil-footer-nav"
                      aria-label="Explore NZIL">
 
-                    <h3>Explore NZIL</h3>
+                    <span class="nzil-footer-label">Explore NZIL</span>
 
                     <a href="/">
                         Home
@@ -232,7 +269,7 @@
                         Information
                     </a>
 
-                    <a href="/resources">
+                    <a href="/customer-success-stories">
                         Customer Success Stories
                     </a>
 
@@ -251,7 +288,7 @@
                 <nav class="nzil-footer-nav"
                      aria-label="Immigration services">
 
-                    <h3>Immigration services</h3>
+                    <span class="nzil-footer-label">Immigration services</span>
 
                     <a href="/visas">
                         Explore all visas

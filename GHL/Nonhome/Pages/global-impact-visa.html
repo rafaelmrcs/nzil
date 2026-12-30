@@ -1,0 +1,81 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/672435d511dd4088a2141293_global%20impact%20banner.avif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Business &amp; investment</span>
+          <h1 id="visa-title">Global Impact <span>Visa.</span></h1>
+          <p>Already hold a Global Impact Work Visa? Check the holding period and Edmund Hillary Fellowship support needed for permanent residence.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal>
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/6724350e2b94fee59132cd5a_global%20impact.avif"/>
+
+
+
+          </div>
+
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>AUDIENCE</span><strong>Visa holders</strong>
+        <p>Global Impact Work Visa</p>
+      </div>
+      <div><span>HOLDING PERIOD</span><strong>30 months</strong>
+        <p>Minimum time on the visa</p>
+      </div>
+      <div><span>SUPPORT</span><strong>Fellowship</strong>
+        <p>Confirm ongoing support</p>
+      </div>
+      <div><span>APPLICATION</span><strong>Residence</strong>
+        <p>Permanent residence route</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>From a work visa to permanent residence.</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>This page is for people who already hold a Global Impact Work Visa. Immigration New Zealand’s permanent residence route requires a current work visa held for at least 30 months and support from the Edmund Hillary Fellowship.</p>
+          <p>Check when your visa began, its expiry date and what the Fellowship can confirm about your participation. Those details help establish when you can apply and what else you need.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/global-impact-permanent-resident-visa/">Official visa requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

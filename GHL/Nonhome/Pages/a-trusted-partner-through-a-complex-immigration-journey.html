@@ -1,0 +1,55 @@
+<!-- GHL Section 02 | nzil-resource-page | information-pages.css -->
+<div class="nzil-resource-site" id="nzil-resource" tabindex="-1">
+<main class="res-main" id="nzil-main" tabindex="-1">
+<section aria-labelledby="res-title" class="res-video-hero nzil-detail-hero">
+  <img class="nzil-detail-hero-background" src="https://images.unsplash.com/photo-1693280833536-34fa42fc459e?auto=format&amp;w=2000&amp;q=82" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+  <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+  <div class="nzil-detail-hero-content">
+    <div class="nzil-detail-hero-copy" data-nzil-reveal>
+      <a class="guide-back" href="/customer-success-stories"><span aria-hidden="true">←</span> All customer stories</a>
+      <span class="nzil-eyebrow">Customer story</span>
+      <h1 id="res-title">Doug’s path <span>to residence.</span></h1>
+      <p>Doug explains why he sought advice at the start of a complicated residence application and what helped him feel confident about the process.</p>
+    </div>
+    <figure class="nzil-detail-hero-film" data-nzil-reveal>
+      <div class="nzil-detail-video-frame">
+        <img class="nzil-detail-video-poster" style="object-fit:contain" alt="" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/6a5ef39822948663e2ecfbbd_A%20Trusted%20Partner%20Through%20a%20Complex%20Immigration%20Journey%20-%20Thumbnail.png"/>
+        <a class="nzil-detail-video-play" href="https://player.vimeo.com/video/1211572382?dnt=1&amp;autoplay=1" aria-label="Watch the story — Doug’s path to residence">
+          <span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"/></svg></span>
+          <span>Watch the story</span>
+        </a>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="guide-notes nzil-container" aria-labelledby="guide-title">
+  <div>
+    <span class="nzil-eyebrow">Their story</span>
+    <h2 id="guide-title">Choosing help early</h2>
+  </div>
+  <div id="guide-summary">
+    <p>People who had already worked with NZIL recommended the team to Doug. He wanted an adviser who could see how the different parts of his application fitted together.</p>
+    <p>Doug recalls the decisions he faced and why it helped to talk them through with someone who knew his case.</p>
+    <a href="/customer-success-stories">More customer stories <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(() => {
+  const play = document.querySelector('#nzil-resource .nzil-detail-video-play');
+  if (!play) return;
+  play.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = play.href;
+    player.title = document.getElementById('res-title').textContent;
+    player.allow = 'autoplay; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    player.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+    play.parentElement.replaceChildren(player);
+    player.focus();
+  });
+})();
+</script>

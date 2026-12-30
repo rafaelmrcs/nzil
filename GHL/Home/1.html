@@ -7,13 +7,17 @@
 <div class="nzil-hero-pin">
 <section aria-label="New Zealand Immigration Law brand film" class="nzil-hero">
 <div class="nzil-hero-media">
-  <img alt="New Zealand Immigration Law above the Auckland skyline" class="nzil-hero-poster" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high"
+  <picture>
+    <source media="(max-width: 767px)" type="image/webp" srcset="https://files.leadconnectorhq.com/file/6b339343666e53425768ba96/auckland-mobile.webp"/>
+    <source type="image/webp" srcset="https://files.leadconnectorhq.com/file/6b339343e7483253a7a744c9/auckland-desktop.webp"/>
+    <img alt="New Zealand Immigration Law above the Auckland skyline" class="nzil-hero-poster" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high"
     sizes="(max-width: 1199px) 100vw, max(100vw, 177.78vh)"
     srcset="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-500.png 500w,
             https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-800.png 800w,
             https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-1080.png 1080w,
             https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-1600.png 1600w"
     src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-1600.png"/>
+  </picture>
   <iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" aria-hidden="true" class="nzil-hero-video" data-src="https://player.vimeo.com/video/1247480569?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;playsinline=1&amp;autopause=0" tabindex="-1" title="New Zealand Immigration Law brand film"></iframe>
 </div>
 <div class="nzil-hero-overlay"></div>
@@ -217,7 +221,30 @@ function load(url,ready,integrity){
     document.head.appendChild(script);
   });
 }
-// One Vimeo player. Start muted behind the intro and keep the poster until playback.
+// Give the phone poster the first request. Do not delay desktop, tablet or explicit play.
+const poster=$('.nzil-hero-poster');
+let waitingForPoster=matchMedia('(max-width: 767px)').matches && !!poster;
+function preparePhonePoster(){
+  if(!waitingForPoster)return;
+  const timeout=setTimeout(release,1800);
+  function release(){
+    if(!waitingForPoster)return;
+    waitingForPoster=false;
+    clearTimeout(timeout);
+    poster.removeEventListener('load',decoded);
+    poster.removeEventListener('error',release);
+    reconcile();
+  }
+  async function decoded(){
+    try{await poster.decode?.();}catch(_){}
+    requestAnimationFrame(()=>requestAnimationFrame(release));
+  }
+  if(poster.complete)decoded();
+  else{
+    poster.addEventListener('load',decoded,{once:true});
+    poster.addEventListener('error',release,{once:true});
+  }
+}
 const iframe=$('.nzil-hero-video'),play=$('.nzil-pause-button'),sound=$('.nzil-sound-button');
 const TRY_AUDIO_AUTOPLAY=false; // Set false for a silent-first production site.
 let player=null,playing=false,muted=true,userPaused=false,manualMotion=false,busy=false,audioBusy=false,videoFailed=false,apiPromise=null,firstPlay=true;
@@ -250,6 +277,7 @@ if(!shouldPlay())return;
 await player.play();paintPlaying(!(await player.getPaused()));await syncSound();
 }
 async function reconcile(){
+if(!player&&waitingForPoster&&!manualMotion)return;
 if(busy||audioBusy||videoFailed||(!player&&!shouldPlay()))return;
 const wanted=shouldPlay();busy=true;play.disabled=true;sound.disabled=true;
 try{
@@ -308,6 +336,7 @@ root.addEventListener('nzil:intro-finished',()=>{
 if(observeVideo)new IntersectionObserver(entries=>{const e=entries[0];visible=e.isIntersecting&&e.intersectionRatio>=(visible?.08:.15);reconcile();},{threshold:[0,.08,.15]}).observe(hero);
 document.addEventListener('visibilitychange',()=>{visible=isVisible();reconcile();});
 watch(motion,()=>{manualMotion=false;if(motion.matches)iframe.classList.remove('is-ready');reconcile();});
+preparePhonePoster();
 reconcile();
 // Signal after layout and media setup, without waiting for Vimeo or the network.
 window.dispatchEvent(new Event('nzil:hero-ready'));

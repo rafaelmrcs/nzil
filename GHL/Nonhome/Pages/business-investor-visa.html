@@ -1,0 +1,125 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/672437984722e9ffb1a7359a_entrepreneur%20banner.avif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Business &amp; investment</span>
+          <h1 id="visa-title">Business Investor <span>Work Visa.</span></h1>
+          <p>Planning to buy and run an established New Zealand business? Review investment thresholds, ownership records and the evidence of your business experience.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal data-video-src="https://player.vimeo.com/video/1176389913?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-video-title="Business Investor Visa guide">
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/672437a0be3e0525fa066ca9_entrepreneur%20blurb.avif"/>
+            <button aria-label="Play Business Investor Visa guide" class="nzil-detail-video-play" hidden aria-controls="business-investor-visa-player" type="button"><span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"></path></svg></span><span>Watch the guide</span></button>
+            <div class="nzil-detail-player" id="business-investor-visa-player" hidden></div>
+            <button aria-label="Close video" class="nzil-detail-video-close" hidden type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <noscript><a href="https://player.vimeo.com/video/1176389913?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0">Watch the guide on Vimeo</a></noscript>
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>VISA TYPE</span><strong>Work</strong>
+        <p>Operate a business</p>
+      </div>
+      <div><span>INVESTMENT</span><strong>NZD 1m</strong>
+        <p>Minimum qualifying amount</p>
+      </div>
+      <div><span>BUSINESS</span><strong>Established</strong>
+        <p>Check the proposed purchase</p>
+      </div>
+      <div><span>YOUR ROLE</span><strong>Active</strong>
+        <p>Day-to-day management</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>What business will you run?</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>The Business Investor Work Visa is for experienced business people who want to invest in and actively run an established New Zealand business. An investment of at least NZD 1 million is required.</p>
+          <p>Check the business history, ownership structure and staffing before making a commitment. Document your own management experience and the source of the purchase funds. Residence has separate requirements.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/business-investor-work-visa/">Official visa requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Each film creates a single iframe, only after a visitor requests playback.
+  function setupFilm(film) {
+    const frame = film.querySelector('.nzil-detail-video-frame');
+    const play = film.querySelector('.nzil-detail-video-play');
+    const close = film.querySelector('.nzil-detail-video-close');
+    const player = film.querySelector('.nzil-detail-player');
+    if (!frame || !play || !close || !player || !film.dataset.videoSrc) return;
+
+    function closeVideo(restoreFocus = true) {
+      player.replaceChildren();
+      player.hidden = close.hidden = true;
+      play.hidden = false;
+      if (restoreFocus) play.focus({ preventScroll: true });
+    }
+
+    function openVideo() {
+      if (!player.hidden) return;
+      const url = new URL(film.dataset.videoSrc);
+      url.searchParams.set('autoplay', '1');
+      const iframe = document.createElement('iframe');
+      iframe.title = film.dataset.videoTitle || 'Visa video';
+      iframe.src = url.href;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      iframe.allowFullscreen = true;
+      player.replaceChildren(iframe);
+      player.hidden = close.hidden = false;
+      play.hidden = true;
+      close.focus({ preventScroll: true });
+    }
+
+    play.hidden = false;
+    play.addEventListener('click', openVideo);
+    close.addEventListener('click', () => closeVideo());
+    frame.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !player.hidden) {
+        event.preventDefault();
+        closeVideo();
+      }
+    });
+    window.addEventListener('pagehide', () => closeVideo(false));
+  }
+
+  root.querySelectorAll('.nzil-detail-hero-film').forEach(setupFilm);
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

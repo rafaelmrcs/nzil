@@ -1,5 +1,19 @@
 <!-- NZIL NON-HOME HEADER v3.5 | GHL section 01 | nzil-global-header -->
 <!-- Place after the global entrance on every non-home page. -->
+<style>
+.nzil-global-header #nzil-global-nav .nzil-mega-card .nzil-mega-label {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: Geist, Arial, sans-serif !important;
+    margin-bottom: 8px;
+    color: var(--nzil-navy);
+    font-size: 15px;
+    font-weight: 680;
+    line-height: 1.35;
+}
+</style>
+
 <div
   class="nzil-site nzil-header-site nzil-global-header-site"
   id="nzil-global-header-root"
@@ -35,9 +49,9 @@
 </path>
 </svg>
 <div>
-<h3>
+<span class="nzil-mega-label">
             Family and Partnership Visas
-           </h3>
+           </span>
 <a href="/visas/partner-of-a-worker-visa">
             Partner of a Worker
            </a>
@@ -58,9 +72,9 @@
 </path>
 </svg>
 <div>
-<h3>
+<span class="nzil-mega-label">
             Study Visas
-           </h3>
+           </span>
 <a href="/visas/international-fee-paying-student-visa">
             International Fee Paying Student Visa
            </a>
@@ -79,15 +93,16 @@
 </path>
 </svg>
 <div>
-<h3>
+<span class="nzil-mega-label">
             Business and Investment Visas
-           </h3>
+           </span>
 <a href="/visas/active-investor-plus-visa">
             Active Investor Plus Visa
            </a>
 <a href="/visas/business-investor-visa">
             Business Investor Visa
            </a>
+<a href="/visas/entrepreneur-visas">Entrepreneur Visa</a>
 <a href="/visas/global-impact-visa">
             Global Impact Visa
            </a>
@@ -99,15 +114,16 @@
 </path>
 </svg>
 <div>
-<h3>
+<span class="nzil-mega-label">
             Work and Residence Visas
-           </h3>
+           </span>
 <a href="/visas/accredited-employer-work-visa">
             Accredited Employer Work Visa
            </a>
 <a href="/visas/specific-purpose-work-visa">
             Specific Purpose Work Visa
            </a>
+<a href="/visas/post-study-work-visa">Post Study Work Visa</a>
 <a href="/visas/straight-to-residence-work-visa">
             Straight to Residence Work Visa
            </a>
@@ -126,9 +142,9 @@
 </path>
 </svg>
 <div>
-<h3>
+<span class="nzil-mega-label">
             Visitor Visas
-           </h3>
+           </span>
 <a href="/visas/general-visitor-visa">
             General Visitor Visa
            </a>
@@ -143,9 +159,9 @@
 </path>
 </svg>
 <div>
-<h3>
+<span class="nzil-mega-label">
             Special Circumstances
-           </h3>
+           </span>
 <a href="/visas/reconsideration-requests">
             Reconsideration Requests
            </a>
@@ -188,7 +204,7 @@
 <a href="/resources">
       Information
      </a>
-<a href="/resources">
+<a href="/customer-success-stories">
       Customer Success Stories
      </a>
 <a href="/about">
@@ -290,6 +306,7 @@
 <a href="/visas/business-investor-visa">
          Business Investor Visa
         </a>
+<a href="/visas/entrepreneur-visas">Entrepreneur Visa</a>
 <a href="/visas/global-impact-visa">
          Global Impact Visa
         </a>
@@ -310,6 +327,7 @@
 <a href="/visas/specific-purpose-work-visa">
          Specific Purpose Work Visa
         </a>
+<a href="/visas/post-study-work-visa">Post Study Work Visa</a>
 <a href="/visas/straight-to-residence-work-visa">
          Straight to Residence Work Visa
         </a>
@@ -388,7 +406,7 @@
 <a href="/resources">
      Information
     </a>
-<a href="/resources">
+<a href="/customer-success-stories">
      Customer Success Stories
     </a>
 <a href="/about">
@@ -463,7 +481,7 @@
         link.classList.remove('is-active');
       });
       // Mark one exact match in EACH navigation (desktop and mobile).
-      // Information and Success Stories currently share /resources; avoid two active items.
+      // Match each navigation independently.
       for (const nav of qa('.nzil-nav, .nzil-mobile-menu')) {
         const seenExact = new Set();
         for (const link of qa('a[href]', nav)) {
@@ -476,7 +494,8 @@
         }
       }
       // Parent tab stays highlighted for nested URLs, but not aria-current="page".
-      const parentPath = pathname.startsWith('/visas/') ? '/visas' :
+      const parentPath = pathname.startsWith('/resources-case-studies/') && document.querySelector('#nzil-stories.story-detail') ? '/customer-success-stories' :
+        pathname.startsWith('/visas/') ? '/visas' :
         pathname.startsWith('/employer-services/') ? '/employer-services' :
         pathname.startsWith('/about/') ? '/about' : null;
       if (parentPath) {

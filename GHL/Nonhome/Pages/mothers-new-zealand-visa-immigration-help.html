@@ -1,0 +1,93 @@
+<!-- Section 02 | nzil-stories-page | customer-success-stories.css -->
+<div class="nzil-stories-site story-detail" id="nzil-stories" tabindex="-1">
+<main class="res-main" id="nzil-main" tabindex="-1">
+<section aria-labelledby="res-title" class="res-video-hero nzil-detail-hero">
+  <img class="nzil-detail-hero-background" src="https://images.unsplash.com/photo-1693280833536-34fa42fc459e?auto=format&amp;w=2000&amp;q=82" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+  <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+  <div class="nzil-detail-hero-content">
+    <div class="nzil-detail-hero-copy" data-nzil-reveal>
+      <a class="story-back" href="/customer-success-stories"><span aria-hidden="true">&larr;</span> All customer stories</a>
+      <span class="nzil-eyebrow">Family / Customer success story</span>
+      <h1 id="res-title">A New Zealand visa <span>for Sharon&rsquo;s mother.</span></h1>
+      <p>After a visitor visa refusal, Sharon wondered whether to keep trying. She shares how her mother got her visa.</p>
+    </div>
+    <figure class="nzil-detail-hero-film" data-nzil-reveal data-video-src="https://player.vimeo.com/video/1231095144?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-video-title="Sharon's story | A New Zealand visa for her mother">
+      <div class="nzil-detail-video-frame">
+        <img class="nzil-detail-video-poster" alt="" width="1672" height="941" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/6abaee38d1867a35220fc7e8_Gradient%20Color%20Design%20%284%29.png"/>
+        <button aria-label="Play Sharon&rsquo;s story" class="nzil-detail-video-play" hidden aria-controls="stories-hero-player" type="button">
+          <span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"/></svg></span>
+          <span>Watch Sharon&rsquo;s story</span>
+        </button>
+        <div class="nzil-detail-player" id="stories-hero-player" hidden></div>
+        <button aria-label="Close video" class="nzil-detail-video-close" hidden type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <noscript><a href="https://player.vimeo.com/video/1231095144?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0">Watch Sharon&rsquo;s story on Vimeo</a></noscript>
+    </figure>
+  </div>
+</section>
+<section class="story-account nzil-container" aria-labelledby="story-heading">
+  <figure class="story-quote">
+    <blockquote>&ldquo;There were times I wondered if it was worth it, but we kept going &mdash; and we got the visa.&rdquo;</blockquote>
+    <figcaption>Sharon</figcaption>
+  </figure>
+  <div class="story-copy">
+    <span class="nzil-eyebrow">Sharon&rsquo;s story</span>
+    <h2 id="story-heading">What changed after the refusal?</h2>
+    <p>Sharon had lived in New Zealand for about 20 years. She was comfortable with paperwork and started her mother&rsquo;s application herself. The hard part was figuring out why the information she sent didn&rsquo;t seem to answer the questions she was getting back.</p>
+    <p>When a visitor visa was declined, her mother was 84. A colleague in Kerikeri suggested calling NZIL. A free 15-minute conversation put Sharon in touch with <a href="/team/aaron-martin">Aaron Martin</a>.</p>
+    <h3>One request at a time</h3>
+    <p>Sharon could now call or email the team to check what each request meant. Together they reviewed her documents, identified gaps and kept track of deadlines.</p>
+    <p>One request stood out. Sharon remembered sending the same documents only a short time earlier. Aaron raised it with a manager. Sharon recalls receiving an apology.</p>
+    <p>With the team&rsquo;s encouragement, Sharon kept responding to the outstanding questions. Her mother received her visa.</p>
+  </div>
+</section>
+<p class="res-disclaimer nzil-container">This story describes one family&rsquo;s experience. Visa outcomes depend on individual circumstances.</p>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+function init(){
+const root=document.querySelector('#nzil-stories.story-detail');
+if(!root || root.dataset.initialized)return;
+root.dataset.initialized='true';
+const $=(s,el=root)=>el.querySelector(s);
+// Load the hero film only when the visitor presses play.
+const film = $('.nzil-detail-hero-film');
+const play = $('.nzil-detail-video-play', film);
+const close = $('.nzil-detail-video-close', film);
+const player = $('.nzil-detail-player', film);
+
+function closeHero(restoreFocus = true) {
+  if (player.hidden) return;
+  player.replaceChildren();
+  player.hidden = close.hidden = true;
+  play.hidden = false;
+  if (restoreFocus) play.focus({ preventScroll: true });
+}
+
+play.hidden = false;
+play.addEventListener('click', () => {
+  if (!player.hidden) return;
+  const url = new URL(film.dataset.videoSrc);
+  url.searchParams.set('autoplay', '1');
+  const iframe = document.createElement('iframe');
+  iframe.title = film.dataset.videoTitle;
+  iframe.src = url.href;
+  iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+  iframe.allowFullscreen = true;
+  player.replaceChildren(iframe);
+  player.hidden = close.hidden = false;
+  play.hidden = true;
+  close.focus({ preventScroll: true });
+});
+close.addEventListener('click', () => closeHero());
+film.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !player.hidden) {
+    event.preventDefault();
+    closeHero();
+  }
+});
+window.addEventListener('pagehide', () => closeHero(false));
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+</script>

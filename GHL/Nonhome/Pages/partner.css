@@ -40,7 +40,8 @@ html:has(#nzil-entrance-host[hidden]) {
     --nzil-visitor-curtain: "";
 }
 
-html.nzil-page-entrance-running {
+html.nzil-page-entrance-running,
+html.nzil-page-entrance-running body {
     overflow: hidden !important;
     overscroll-behavior: none;
 }
@@ -1364,7 +1365,7 @@ html.nzil-page-entrance-running
 #nzil-partner .partner-logo { position:relative; margin:-58px 0 32px 3%; width:clamp(180px,20vw,260px); height:120px; background:white; border-radius:20px; padding:24px; box-shadow:0 7px 30px #102b3a18; }
 #nzil-partner .partner-logo img { width:100%; height:100%; object-fit:contain; }
 #nzil-partner .partner-layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr); align-items:start; gap:clamp(40px,6vw,98px); padding-inline:3%; }
-#nzil-partner h1 { font-size:clamp(40px,5vw,74px); font-weight:500; letter-spacing:-.06em; line-height:1.04; text-wrap:balance; }
+#nzil-partner h1 { font-size:clamp(34px,5vw,70px); font-weight:500; letter-spacing:-.06em; line-height:1.04; text-wrap:balance; overflow-wrap:anywhere; }
 #nzil-partner h2 { font-size:clamp(32px,3.2vw,48px); line-height:1.12; letter-spacing:-.05em; font-weight:550; }
 #nzil-partner .partner-copy p { margin-top:20px; line-height:1.65; max-width:65ch; }
 #nzil-partner .partner-contact { padding:clamp(24px,2.5vw,38px); background:var(--nzil-ice); border-radius:24px; color:var(--nzil-navy); }
@@ -1380,14 +1381,30 @@ html.nzil-page-entrance-running
 }
 #nzil-partner .partner-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:32px; }
 #nzil-partner .partner-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
-#nzil-partner .partner-card { display:flex; flex-direction:column; padding:clamp(20px,2vw,32px); border-radius:22px; background:white; border:1px solid var(--nzil-line); transition:border-color .2s, box-shadow .2s; }
+#nzil-partner .partner-card {
+    --inset:clamp(18px,1.7vw,26px);
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    overflow:hidden;
+    border-radius:26px;
+    background:linear-gradient(155deg,#eaf4faed,#fffd 48%,white 72%);
+    border:1px solid #ffffffed;
+    box-shadow:0 4px 16px #102b3a0d,0 1px 3px #102b3a08;
+    transition:border-color .2s,box-shadow .2s;
+}
+#nzil-partner .partner-photo { width:100%; aspect-ratio:2.25; object-fit:cover; }
+#nzil-partner .partner-card > :not(.partner-photo) { margin-inline:var(--inset); }
+@supports (grid-template-rows:subgrid) {
+    #nzil-partner .partner-card { display:grid; grid-row:span 6; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); row-gap:0; }
+}
 #nzil-partner .partner-card:is(:hover,:focus-visible) { border-color:var(--nzil-primary); box-shadow:0 12px 28px #102b3a12; }
-#nzil-partner .partner-mark { display:flex; align-items:center; height:84px; margin-bottom:24px; border-bottom:1px solid var(--nzil-line); padding-bottom:18px; }
+#nzil-partner .partner-mark { display:flex; align-items:center; height:88px; padding-block:20px; }
 #nzil-partner .partner-mark img { width:100%; height:100%; object-fit:contain; object-position:left center; max-width:185px; }
 #nzil-partner .partner-card .nzil-eyebrow { margin-bottom:8px; font-size:10px; }
 #nzil-partner .partner-card :is(h2,h3) { font-size:clamp(21px,1.55vw,25px); line-height:1.16; letter-spacing:-.035em; font-weight:600; }
-#nzil-partner .partner-card p { margin:12px 0 22px; font-size:15px; line-height:1.5; color:var(--nzil-muted); }
-#nzil-partner .partner-action { margin-top:auto; display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--nzil-primary); font-weight:600; }
+#nzil-partner .partner-card p { margin-block:12px 22px; font-size:15px; line-height:1.5; color:var(--nzil-muted); }
+#nzil-partner .partner-action { margin-block:auto var(--inset); display:flex; gap:8px; align-items:center; justify-content:space-between; font-size:14px; color:var(--nzil-primary); font-weight:600; }
 #nzil-partner .partner-action span { border-radius:50%; background:var(--nzil-ice); width:34px; text-align:center; font-size:20px; line-height:34px; }
 #nzil-partner .partner-card:is(:hover,:focus-visible) .partner-action span { color:white; background:var(--nzil-primary); }
 @media(max-width:1100px) {

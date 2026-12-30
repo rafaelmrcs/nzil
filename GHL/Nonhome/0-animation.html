@@ -1,4 +1,4 @@
-<!-- NZIL GLOBAL ENTRANCE V2.7 | GHL section 00 | nzil-global-animation -->
+<!-- NZIL GLOBAL ENTRANCE V2.11 | GHL section 00 | nzil-global-animation -->
 <!-- Critical rules must apply before the remotely hosted page CSS arrives. -->
 <style>
 html {
@@ -139,7 +139,7 @@ html.nzil-page-entrance-running body {
             style.textContent = `
 
 /* ================================================
-   NZIL GLOBAL ENTRANCE V2.7
+   NZIL GLOBAL ENTRANCE V2.11
    Independent Shadow DOM animation
    ================================================ */
 
@@ -432,7 +432,9 @@ html.nzil-page-entrance-running body {
             function startCurtain() {
                 if (finished) return;
                 const grid = document.querySelector(
-                    '#nzil-profile .profile-grid, :is(#nzil-resource, #nzil-webinar) .nzil-detail-hero-content'
+                    '#nzil-profile .profile-grid, #nzil-employer-detail .res-hero-layout, ' +
+                    '#nzil-partner .partner-layout, #nzil-partner .partner-directory .partner-grid, ' +
+                    ':is(#nzil-resource, #nzil-webinar, #nzil-visa-detail, #nzil-stories) .nzil-detail-hero-content'
                 );
                 if (grid && performance.now() < deadline &&
                     getComputedStyle(grid).display !== 'grid') {

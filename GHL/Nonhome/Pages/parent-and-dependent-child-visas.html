@@ -1,0 +1,83 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67228e0d13f01f03c2433af6_parent%20and%20child%20banner.avif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Family &amp; partnership</span>
+          <h1 id="visa-title">Parent and <span>Dependent Child Visas.</span></h1>
+          <p>Compare New Zealand’s parent and dependent child residence routes, including sponsorship, financial dependency and family records.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal>
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67196c9f3fb07e867e4d21f9_Helping%20a%20single%20dad.avif"/>
+
+
+
+          </div>
+
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>FAMILY</span><strong>Parents</strong>
+        <p>Review sponsorship</p>
+      </div>
+      <div><span>FAMILY</span><strong>Children</strong>
+        <p>Check age and dependency</p>
+      </div>
+      <div><span>SPONSOR</span><strong>NZ status</strong>
+        <p>Citizenship or residence</p>
+      </div>
+      <div><span>EVIDENCE</span><strong>Family ties</strong>
+        <p>Birth and custody records</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>Who is joining whom?</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>For a parent joining an adult child, the Parent Resident Visa involves sponsorship and an expression of interest. Start by checking the sponsor’s residence history and income evidence.</p>
+          <p>For a child joining a parent, age and dependency are central. Depending on the circumstances, you may also need custody documents or permission for the child to move to New Zealand.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/parent-resident-visa/">Parent residence requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <br>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/dependent-child-resident-visa/">Dependent child residence requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

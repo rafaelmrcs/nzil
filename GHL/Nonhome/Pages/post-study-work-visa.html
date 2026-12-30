@@ -1,0 +1,81 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/671866f142afd08458e09385_study%20visas.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Work &amp; residence</span>
+          <h1 id="visa-title">Post Study <span>Work Visa.</span></h1>
+          <p>Finishing your studies in New Zealand? Check how your qualification, time in study and student visa expiry affect your post-study work options.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal>
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/671866f142afd08458e09385_study%20visas.webp"/>
+
+
+
+          </div>
+
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>ROUTE</span><strong>Work</strong>
+        <p>After eligible NZ study</p>
+      </div>
+      <div><span>QUALIFICATION</span><strong>Level</strong>
+        <p>Check the exact award</p>
+      </div>
+      <div><span>TIMING</span><strong>Expiry date</strong>
+        <p>Find your filing window</p>
+      </div>
+      <div><span>EMPLOYMENT</span><strong>Job type</strong>
+        <p>Check any field restrictions</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>Plan before your student visa expires.</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>Two graduates with similar course titles can have different work rights. Check the precise qualification on your completion letter, its level and how much full-time study you completed in New Zealand.</p>
+          <p>The application window depends on your study history. Check it against your student visa expiry date. For some qualifications, your intended work must also relate to your studies.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/post-study-work-visa/">Official visa requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

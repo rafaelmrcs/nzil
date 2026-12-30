@@ -1,0 +1,55 @@
+<!-- GHL Section 02 | nzil-resource-page | information-pages.css -->
+<div class="nzil-resource-site" id="nzil-resource" tabindex="-1">
+<main class="res-main" id="nzil-main" tabindex="-1">
+<section aria-labelledby="res-title" class="res-video-hero nzil-detail-hero">
+  <img class="nzil-detail-hero-background" src="https://images.unsplash.com/photo-1693280833536-34fa42fc459e?auto=format&amp;w=2000&amp;q=82" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+  <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+  <div class="nzil-detail-hero-content">
+    <div class="nzil-detail-hero-copy" data-nzil-reveal>
+      <a class="guide-back" href="/customer-success-stories"><span aria-hidden="true">←</span> All customer stories</a>
+      <span class="nzil-eyebrow">Customer story</span>
+      <h1 id="res-title">Shamit’s <span>immigration story.</span></h1>
+      <p>An unexpected immigration problem left Shamit unsure about his future in New Zealand. Watch him describe how he found advice and a way forward.</p>
+    </div>
+    <figure class="nzil-detail-hero-film" data-nzil-reveal>
+      <div class="nzil-detail-video-frame">
+        <img class="nzil-detail-video-poster" style="object-fit:contain" alt="" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/6a30b8048bd8b5d1eced7e97_Shamit%27s%20Immigration%20Success%20Story%20Finding%20Clarity%20During%20a%20Challenging%20Time%20-%20Thumbnail.png"/>
+        <a class="nzil-detail-video-play" href="https://player.vimeo.com/video/1200645673?dnt=1&amp;autoplay=1" aria-label="Watch the story — Shamit’s immigration story">
+          <span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"/></svg></span>
+          <span>Watch the story</span>
+        </a>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="guide-notes nzil-container" aria-labelledby="guide-title">
+  <div>
+    <span class="nzil-eyebrow">Their story</span>
+    <h2 id="guide-title">Finding someone to ask</h2>
+  </div>
+  <div id="guide-summary">
+    <p>Shamit began by researching immigration lawyers and reading about their experience. He wanted to understand his options before deciding what to do next.</p>
+    <p>In the video, he describes contacting Aaron Martin and the relief he felt when the matter was resolved.</p>
+    <a href="/customer-success-stories">More customer stories <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(() => {
+  const play = document.querySelector('#nzil-resource .nzil-detail-video-play');
+  if (!play) return;
+  play.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = play.href;
+    player.title = document.getElementById('res-title').textContent;
+    player.allow = 'autoplay; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    player.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+    play.parentElement.replaceChildren(player);
+    player.focus();
+  });
+})();
+</script>

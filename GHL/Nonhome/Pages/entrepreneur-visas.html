@@ -1,0 +1,83 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/672437984722e9ffb1a7359a_entrepreneur%20banner.avif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Business &amp; investment</span>
+          <h1 id="visa-title">Entrepreneur <span>Visa.</span></h1>
+          <p>The Entrepreneur Work Visa is closed to new applicants. Explore renewal and residence options for existing holders and alternatives for new investors.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal>
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/672437a0be3e0525fa066ca9_entrepreneur%20blurb.avif"/>
+
+
+
+          </div>
+
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>NEW APPLICATIONS</span><strong>Closed</strong>
+        <p>Entrepreneur Work Visa</p>
+      </div>
+      <div><span>CURRENT HOLDERS</span><strong>Renewal</strong>
+        <p>Check eligibility and expiry</p>
+      </div>
+      <div><span>EVIDENCE</span><strong>Trading</strong>
+        <p>Accounts and business plan</p>
+      </div>
+      <div><span>NEXT STEP</span><strong>Residence</strong>
+        <p>Separate criteria apply</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>Already running a business?</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>If you hold an Entrepreneur Work Visa, check your expiry date and compare your trading history with the business plan you submitted. A renewal and an Entrepreneur Resident Visa application have different requirements.</p>
+          <p>For a new investment in an established business, consider whether the Business Investor Work Visa suits your plans. It has its own criteria and requires a separate application.</p>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/entrepreneur-work-visa/">Official visa requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <br>
+          <a class="nzil-text-link" href="https://www.immigration.govt.nz/visas/entrepreneur-resident-visa/">Entrepreneur residence requirements <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Requirements can change. Refer to <a href="https://www.immigration.govt.nz/">Immigration New Zealand</a> and seek advice about your own circumstances.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

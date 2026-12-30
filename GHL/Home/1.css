@@ -4162,3 +4162,11 @@ html.nzil-intro-scroll-lock .nzil-home-header #nzil-header :is(.nzil-header-book
         z-index: 3;
     }
 }
+
+/* Phone variant. The loader may be moved out of the GHL section at runtime. */
+@media screen and (max-width: 767px) {
+    #nzil-brand-loader {
+        --nzil-brand-loader-duration: 900ms;
+        --nzil-brand-curtain-duration: 450ms;
+    }
+}

@@ -40,7 +40,8 @@ html:has(#nzil-entrance-host[hidden]) {
     --nzil-visitor-curtain: "";
 }
 
-html.nzil-page-entrance-running {
+html.nzil-page-entrance-running,
+html.nzil-page-entrance-running body {
     overflow: hidden !important;
     overscroll-behavior: none;
 }

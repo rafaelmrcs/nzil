@@ -1,0 +1,132 @@
+<!-- GHL Section Custom CSS Class: nzil-home-campaigns -->
+<div class="nzil-campaign-scope nzil-campaign-site" id="nzil-home-campaigns">
+<section aria-labelledby="nzil-campaigns-title" class="nzil-section nzil-campaigns" data-campaign-preview="true" id="nzil-campaigns">
+<div class="nzil-container">
+<div class="nzil-section-heading nzil-editorial-heading"><div><span class="nzil-eyebrow">THE NZIL CAMPAIGN SERIES</span><h2 class="nzil-heading" id="nzil-campaigns-title">Every journey. A story worth telling.</h2><p>Discover the people, possibilities and decisions behind a new life in New Zealand.</p></div></div>
+<div aria-label="Campaign episodes" class="nzil-carousel nzil-campaign-track" id="nzil-campaign-track" tabindex="0">
+<article class="nzil-media-card nzil-campaign-placeholder" data-preview-card=""><figure aria-label="Campaign 01 video placeholder" class="nzil-campaign-art nzil-placeholder-art"><picture>
+    <source media="(max-width: 767px)" type="image/webp" srcset="campaign-mobile.webp"/>
+    <img class="nzil-preview-photo" loading="lazy" decoding="async" alt="" src="https://images.unsplash.com/photo-1742505709377-dac5dc650d3e?auto=format&amp;w=960&amp;q=82">
+  </picture><div class="nzil-placeholder-inner"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 48 48"><rect height="28" rx="5" width="38" x="5" y="10"></rect><path d="m20 17 11 7-11 7z"></path></svg><span>VIDEO PLACEHOLDER</span></div></figure><div class="nzil-media-content"><span class="nzil-category">EPISODE CONCEPT 01</span><h3>A new beginning.</h3><p>Every move starts with a decision. A proposed film about the hopes, questions and possibilities that come with building a life in New Zealand.</p><span class="nzil-campaign-status">Film to be supplied</span></div></article>
+<article class="nzil-media-card nzil-campaign-placeholder" data-preview-card=""><figure aria-label="Campaign 02 video placeholder" class="nzil-campaign-art nzil-placeholder-art"><picture>
+    <source media="(max-width: 767px)" type="image/webp" srcset="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/671852ce4ba0d270012bf249_Family%20and%20Partnership%20Visas-p-500.webp"/>
+    <img class="nzil-preview-photo" loading="lazy" decoding="async" alt="" src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/671852ce4ba0d270012bf249_Family%20and%20Partnership%20Visas.webp">
+  </picture><div class="nzil-placeholder-inner"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 48 48"><rect height="28" rx="5" width="38" x="5" y="10"></rect><path d="m20 17 11 7-11 7z"></path></svg><span>VIDEO PLACEHOLDER</span></div></figure><div class="nzil-media-content"><span class="nzil-category">EPISODE CONCEPT 02</span><h3>Closer to home.</h3><p>A proposed story about family, connection and the importance of being together when starting a new chapter overseas.</p><span class="nzil-campaign-status">Film to be supplied</span></div></article>
+<article class="nzil-media-card nzil-campaign-placeholder" data-preview-card=""><figure aria-label="Campaign 03 video placeholder" class="nzil-campaign-art nzil-placeholder-art"><picture>
+    <source media="(max-width: 767px)" type="image/avif" srcset="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67215548615638350f1dd44b_work%20visa%20expertise%20banner-p-500.avif"/>
+    <img class="nzil-preview-photo" loading="lazy" decoding="async" alt="" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67215548615638350f1dd44b_work%20visa%20expertise%20banner.avif">
+  </picture><div class="nzil-placeholder-inner"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 48 48"><rect height="28" rx="5" width="38" x="5" y="10"></rect><path d="m20 17 11 7-11 7z"></path></svg><span>VIDEO PLACEHOLDER</span></div></figure><div class="nzil-media-content"><span class="nzil-category">EPISODE CONCEPT 03</span><h3>Building what comes next.</h3><p>A proposed film about the people and businesses shaping their future in New Zealand through work, enterprise and opportunity.</p><span class="nzil-campaign-status">Film to be supplied</span></div></article></div>
+<div class="nzil-carousel-bottom">
+<div aria-label="Carousel controls" class="nzil-carousel-controls"><button aria-label="Previous card" data-direction="-1" data-track="nzil-campaign-track" type="button"><svg aria-hidden="true" class="" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"></path></svg></button><button aria-label="Next card" data-direction="1" data-track="nzil-campaign-track" type="button"><svg aria-hidden="true" class="" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg></button></div></div></div></section>
+</div>
+
+<script>
+/* Campaign series */
+/* NZIL V5.39 — Campaign Series: tablet grid, mobile carousel, preview status */
+(function(){
+'use strict';
+function init(){
+const root=document.getElementById('nzil-home-campaigns');
+if(!root||root.dataset.nzilCampaignsReady)return;
+root.dataset.nzilCampaignsReady='true';
+const $=(s,el=root)=>el.querySelector(s), $$=(s,el=root)=>Array.from(el.querySelectorAll(s));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+// CAMPAIGN PREVIEW: never show placeholder cards in production mode.
+const campaign=$('#nzil-campaigns');if(campaign&&campaign.dataset.campaignPreview!=='true'){$$('[data-preview-card]',campaign).forEach(c=>c.remove());if(!$('.nzil-media-card',campaign))campaign.hidden=true;}
+// Lower-section carousels: native gestures, static grid whenever all cards fit.
+$$('.nzil-carousel').forEach(track=>{
+const buttons=$$('[data-track="'+track.id+'"]'),controls=buttons[0]?.parentElement;
+const wide=matchMedia('(min-width:1001px)'),medium=matchMedia('(min-width:641px)'),tablet=matchMedia('(min-width:701px) and (max-width:1199px)');
+let pending=0,staticMode=null,columns=null;
+function sync(){
+pending=0;
+const cards=$$('.nzil-media-card:not([hidden])',track);
+const n=wide.matches?3:medium.matches?2:1;
+// Keep the single-card mobile preview width unless it is the only card.
+const nextStatic=tablet.matches||cards.length<=n;
+if(columns!==n){columns=n;track.style.setProperty('--nzil-track-columns',String(n));}
+if(staticMode!==nextStatic){staticMode=nextStatic;track.classList.toggle('is-static',nextStatic);if(nextStatic)track.scrollLeft=0;}
+track.tabIndex=nextStatic?-1:0;
+const max=nextStatic?0:Math.max(0,track.scrollWidth-track.clientWidth),x=track.scrollLeft;
+buttons.forEach(b=>{const disabled=Number(b.dataset.direction)<0?x<=3:x>=max-3;if(b.disabled!==disabled)b.disabled=disabled;});
+if(controls&&controls.hidden!==(tablet.matches||max<=3))controls.hidden=tablet.matches||max<=3;
+}
+function schedule(){if(!pending)pending=requestAnimationFrame(sync);}
+buttons.forEach(b=>b.addEventListener('click',()=>{
+if(tablet.matches)return;
+const card=$('.nzil-media-card',track),gap=parseFloat(getComputedStyle(track).columnGap)||16;
+const step=card?card.getBoundingClientRect().width+gap:track.clientWidth;
+if(!medium.matches){const index=Math.round(track.scrollLeft/step)+Number(b.dataset.direction);track.scrollTo({left:Math.max(0,index*step),behavior:motion.matches?'auto':'smooth'});}
+else track.scrollBy({left:Number(b.dataset.direction)*step,behavior:motion.matches?'auto':'smooth'});
+}));
+track.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule,{passive:true});
+if('ResizeObserver'in window)new ResizeObserver(schedule).observe(track);
+sync();
+});
+ }
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+/* NZIL V4.3 — Editorial scroll-reveal, scoped exclusively to Campaign Series */
+(function(){
+'use strict';
+function init(){
+const root=document.getElementById('nzil-home-campaigns');if(!root||root.dataset.nzilV43Init)return;
+root.dataset.nzilV43Init='true';
+root.dataset.introActive=String(document.getElementById('nzil-home-header')?.dataset.introActive==='true');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const targets=new Map();let observer=null,armed=false,prepared=false,retry=0,waiting=0;
+const qa=(s,scope=root)=>Array.from(scope.querySelectorAll(s));
+function add(scope,selector,kind='rise',delay=0,step=0){
+if(!scope)return;
+qa(selector,scope).forEach((el,i)=>{
+if(targets.has(el))return;
+const d=delay+Math.min(i*step,240);targets.set(el,{kind,delay:d});
+el.dataset.nzilMotion=kind;el.style.setProperty('--nzil-motion-delay',d+'ms');
+});
+}
+function reveal(el,animate=true){
+observer?.unobserve(el);el.classList.remove('nzil-motion-pending','nzil-motion-entered');
+if(animate&&!reduced.matches)el.classList.add('nzil-motion-entered');
+}
+function arm(el){
+if(el.closest('[hidden]'))return;
+el.classList.remove('nzil-motion-entered');el.classList.add('nzil-motion-pending');observer.observe(el);
+}
+function prepare(){
+if(prepared||reduced.matches)return;
+if(!('IntersectionObserver'in window)){root.dataset.nzilMotionState='unsupported';return;}
+prepared=true;root.dataset.nzilMotionState='prepared';
+observer=new IntersectionObserver(entries=>{
+for(const e of entries){if(!e.isIntersecting)continue;const r=e.boundingClientRect,i=e.intersectionRect;
+if(i.height<Math.min(r.height*.12,45)||i.width<r.width*(e.target.closest('.nzil-carousel') ? .55 : .15))continue;
+reveal(e.target);
+}
+},{rootMargin:'0px 0px -12px 0px',threshold:[0,.05,.1,.15,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+// Reveal the row once so swiping never brings a hidden card into view.
+add(root,'.nzil-campaign-track','cards');
+targets.forEach((_,el)=>{if(!el.closest('[hidden]')&&targets.get(el).kind!=='backdrop')el.classList.add('nzil-motion-pending');});
+}
+function setup(){
+if(armed||reduced.matches)return;prepare();if(!prepared)return;armed=true;root.dataset.nzilMotionState='armed';
+targets.forEach((_,el)=>arm(el));
+}
+function start(){
+clearTimeout(retry);if(armed||reduced.matches)return;
+if(getComputedStyle(root).getPropertyValue('--nzil-motion-ready').trim()!=='1'){
+if(!waiting)waiting=performance.now();if(performance.now()-waiting<6000)retry=setTimeout(start,80);else root.dataset.nzilMotionState='css-timeout';return;
+}
+prepare();if(root.dataset.introActive==='true'){root.dataset.nzilMotionState='waiting-intro';return;}setup();
+}
+// Prepare pending states under the opaque curtain, but observe only after it exits.
+// This avoids both a flash of final content and animations playing behind the loader.
+window.addEventListener('nzil:intro-finished',()=>{root.dataset.introActive='false';start();},{once:true});
+root.addEventListener('focusin',e=>targets.forEach((_,el)=>{if(el===e.target||el.contains(e.target))reveal(el,false);}));
+function motionChange(e){if(e.matches){clearTimeout(retry);observer?.disconnect();targets.forEach((_,el)=>reveal(el,false));targets.clear();armed=false;prepared=false;root.dataset.nzilMotionState='reduced-motion';}else{waiting=0;start();}}
+if(reduced.addEventListener)reduced.addEventListener('change',motionChange);else reduced.addListener(motionChange);
+start();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>

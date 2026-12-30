@@ -1,0 +1,125 @@
+<!-- GHL Section 02 | nzil-visa-detail-page -->
+<div id="nzil-visa-detail">
+  <main class="nzil-detail-main" id="nzil-main" tabindex="-1">
+    <!-- Hero -->
+    <section aria-labelledby="visa-title" class="nzil-detail-hero">
+      <img class="nzil-detail-hero-background" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67243dc316d26c58585e2b3c_residential%20appeals%20banner.avif" alt="" aria-hidden="true" fetchpriority="high" decoding="async"/>
+      <div class="nzil-detail-hero-shade" aria-hidden="true"></div>
+      <div class="nzil-detail-hero-content">
+        <div class="nzil-detail-hero-copy" data-nzil-reveal>
+          <a class="nzil-detail-back" href="/visas"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></svg>All visas</a>
+          <span class="nzil-eyebrow">Special circumstances</span>
+          <h1 id="visa-title">Residence <span>Appeals.</span></h1>
+          <p>Received a residence refusal? Learn what to check in the decision letter and how to prepare for an Immigration and Protection Tribunal appeal.</p>
+        </div>
+
+        <figure class="nzil-detail-hero-film" data-nzil-reveal data-video-src="https://player.vimeo.com/video/1176390192?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" data-video-title="Residence Appeals guide">
+          <div class="nzil-detail-video-frame">
+            <img alt="" class="nzil-detail-video-poster" decoding="async" fetchpriority="high" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67243dc9d3fabd110f3ca83f_residence%20appeals%20blurb.avif"/>
+            <button aria-label="Play Residence Appeals guide" class="nzil-detail-video-play" hidden aria-controls="residence-appeals-player" type="button"><span class="nzil-detail-play-icon"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5l13 7-13 7z"></path></svg></span><span>Watch the guide</span></button>
+            <div class="nzil-detail-player" id="residence-appeals-player" hidden></div>
+            <button aria-label="Close video" class="nzil-detail-video-close" hidden type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+          <noscript><a href="https://player.vimeo.com/video/1176390192?autoplay=0&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0">Watch the guide on Vimeo</a></noscript>
+        </figure>
+      </div>
+    </section>
+    <!-- Key information -->
+    <section class="nzil-detail-facts nzil-container" aria-label="At a glance" data-detail-reveal>
+      <div><span>DECISION</span><strong>Residence</strong>
+        <p>Declined application</p>
+      </div>
+      <div><span>FORUM</span><strong>Tribunal</strong>
+        <p>Immigration and Protection</p>
+      </div>
+      <div><span>TIMING</span><strong>Urgent</strong>
+        <p>Confirm the filing deadline</p>
+      </div>
+      <div><span>RECORDS</span><strong>Case file</strong>
+        <p>Decision and application</p>
+      </div>
+    </section>
+    <!-- 03 / Overview -->
+    <section class="nzil-detail-section nzil-container" id="visa-overview">
+      <div class="nzil-detail-overview">
+        <div data-detail-reveal>
+          <span class="nzil-eyebrow">WHAT TO CHECK</span>
+          <h2>Start with the refusal letter.</h2>
+        </div>
+        <div class="nzil-detail-intro" data-detail-reveal>
+          <p>A residence appeal asks the Immigration and Protection Tribunal to review a decision declining residence. Check your appeal rights and the filing deadline immediately. Keep a record of when and how you received the decision.</p>
+          <p>Give your adviser the full application, all requests for information and your responses. Match the reasons for refusal to the relevant instructions and the evidence available when the decision was made.</p>
+          <a class="nzil-text-link" href="https://www.justice.govt.nz/tribunals/immigration/immigration-and-protection/make-an-appeal/">Tribunal appeal guidance <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="nzil-detail-disclaimer">General information only. Seek individual legal advice promptly about your status, rights and deadlines.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.getElementById('nzil-visa-detail');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  // Each film creates a single iframe, only after a visitor requests playback.
+  function setupFilm(film) {
+    const frame = film.querySelector('.nzil-detail-video-frame');
+    const play = film.querySelector('.nzil-detail-video-play');
+    const close = film.querySelector('.nzil-detail-video-close');
+    const player = film.querySelector('.nzil-detail-player');
+    if (!frame || !play || !close || !player || !film.dataset.videoSrc) return;
+
+    function closeVideo(restoreFocus = true) {
+      player.replaceChildren();
+      player.hidden = close.hidden = true;
+      play.hidden = false;
+      if (restoreFocus) play.focus({ preventScroll: true });
+    }
+
+    function openVideo() {
+      if (!player.hidden) return;
+      const url = new URL(film.dataset.videoSrc);
+      url.searchParams.set('autoplay', '1');
+      const iframe = document.createElement('iframe');
+      iframe.title = film.dataset.videoTitle || 'Visa video';
+      iframe.src = url.href;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      iframe.allowFullscreen = true;
+      player.replaceChildren(iframe);
+      player.hidden = close.hidden = false;
+      play.hidden = true;
+      close.focus({ preventScroll: true });
+    }
+
+    play.hidden = false;
+    play.addEventListener('click', openVideo);
+    close.addEventListener('click', () => closeVideo());
+    frame.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !player.hidden) {
+        event.preventDefault();
+        closeVideo();
+      }
+    });
+    window.addEventListener('pagehide', () => closeVideo(false));
+  }
+
+  root.querySelectorAll('.nzil-detail-hero-film').forEach(setupFilm);
+
+  // Content stays readable without JavaScript or the global entrance.
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('nzil-detail-entered');
+    }
+  }, { rootMargin: '0px 0px 32px 0px' });
+  root.querySelectorAll('[data-detail-reveal]').forEach(el => observer.observe(el));
+})();
+</script>

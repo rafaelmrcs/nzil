@@ -1,0 +1,5605 @@
+<!doctype html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>NZIL | Mobile homepage test</title><!-- NZIL GLOBAL HEAD V3.2 | Place first in site Head Tracking. Keep analytics separate. -->
+<style>
+/* Only pages with an NZIL entrance stylesheet supply a curtain.
+   The builder can render those stylesheets without this visitor head. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    html {
+        --nzil-visitor-curtain: "";
+    }
+}
+</style>
+<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous"
+      href="https://files.leadconnectorhq.com/file/6b260d560fa10ffa2cb8b290/geist-variable.woff2">
+<style>
+@font-face {
+    font-family: "Geist";
+    src: url("https://files.leadconnectorhq.com/file/6b260d560fa10ffa2cb8b290/geist-variable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:is(#nzil-header, #nzil-global-nav, #nzil-global-footer, #nzil-contact, .nzil-contact),
+:is(#nzil-header, #nzil-global-nav, #nzil-global-footer, #nzil-contact, .nzil-contact)
+    :is(a, button, summary, address, h1, h2, h3, p, span, label, input, select, textarea) {
+    font-family: "Geist", Arial, sans-serif !important;
+    font-synthesis: none;
+}
+</style>
+<!-- END NZIL GLOBAL HEAD V3.2 -->
+<style>body{margin:0}
+/* Use the same background before and after the loader markup arrives. */
+html {
+    scrollbar-gutter: stable;
+    --nzil-curtain: radial-gradient(ellipse at 76% 32%,#24566d 0%,transparent 48%),
+        radial-gradient(ellipse at 12% 85%,#153e53 0%,transparent 52%),
+        linear-gradient(135deg,#071923,#102e40 55%,#0a2230);
+}
+
+/* Without site head tracking, wait for the actual loader (never an editor placeholder). */
+html:has(#nzil-brand-loader[hidden]) {
+    --nzil-visitor-curtain: "";
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    html:not([data-nzil-home-painted])::before {
+        content: var(--nzil-visitor-curtain, none);
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        pointer-events: none;
+        background: var(--nzil-curtain, #081c29);
+        animation: nzil-uncover 0s 4s forwards;
+    }
+
+    @keyframes nzil-uncover {
+        to { visibility: hidden; }
+    }
+}
+
+/* NZIL HOMEPAGE — full replacement CSS | About master footer
+   01 Header + intro loader | 02 Hero + introduction
+   03 Campaign series | 04 Global footer */
+/* ============================================================
+
+   01 — HEADER + INTRO LOADER
+
+   ============================================================ */
+
+.nzil-home-header, .nzil-home-header > .inner, .nzil-home-header .c-row, .nzil-home-header .c-row > .inner, .nzil-home-header .c-column, .nzil-home-header .c-column > .inner, .nzil-home-header .c-custom-code, .nzil-home-header .c-custom-code > .inner {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+}
+
+.nzil-home-header .nzil-header-scope *, .nzil-home-header .nzil-header-scope *::before, .nzil-home-header .nzil-header-scope *::after {
+    box-sizing: border-box;
+}
+
+.nzil-home-header [hidden] {
+    display: none !important;
+}
+
+.nzil-home-header :is(h1,h2,h3,p,figure,address) {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+}
+
+.nzil-home-header .nzil-header-scope a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nzil-home-header .nzil-header-scope button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.nzil-home-header :is(a,button) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nzil-home-header :focus-visible {
+    outline: 3px solid #267b9d;
+    outline-offset: 4px;
+}
+
+.nzil-home-header .nzil-header-scope img {
+    display: block;
+    max-width: 100%;
+}
+
+.nzil-home-header .nzil-header-scope svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.nzil-home-header .nzil-header-scope > :is(.nzil-header-wrap,.nzil-hero-wrap) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nzil-home-header .nzil-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background .25s var(--nzil-ease),color .25s var(--nzil-ease),border-color .25s var(--nzil-ease),transform .25s var(--nzil-ease);
+}
+
+.nzil-home-header .nzil-button-primary {
+    background: var(--nzil-primary);
+    color: #fff;
+}
+
+.nzil-home-header .nzil-button-primary:hover {
+    background: var(--nzil-primary-hover);
+}
+
+.nzil-home-header .nzil-button-outline {
+    background: transparent;
+    border-color: #a4b4bd;
+    color: var(--nzil-navy);
+}
+
+.nzil-home-header .nzil-button-outline:hover {
+    background: var(--nzil-navy);
+    border-color: var(--nzil-navy);
+    color: #fff;
+}
+
+.nzil-home-header .nzil-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.nzil-home-header :is(section,article)[id] {
+    scroll-margin-top: 105px;
+}
+
+/* Geist 600 subset of fonts/Geist-Variable.woff2 for ONE DECISION. A LIFETIME AHEAD.
+   Copyright 2024 The Geist Project Authors. SIL OFL 1.1, see fonts/LICENSE.txt. */
+@font-face {
+    font-family: "NZIL Geist Intro";
+    src: url("data:font/woff2;base64,d09GMgABAAAAAAXwABAAAAAADLQAAAWUAAHmZgAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgnwcKgZgP1NUQVQcAGQRCAqGNIUEATYCJANACyIABCAFiT4HIAwHG8wKIxFmdPNIsr88sMkQ9+Oq1FBERJzMyspi1KjR6EFW0dMiF7O+5mN3G7cNQ1QnFX+4Z3zZ9PvOfneOh+f1vv+1TzJKcmfuh1k/gtUHWMEsaglnUE7TEa4H+IJ5WbxA6eQA75BpBpEVNY9alkRZVAH8B0BDNeL++7+1dgepTDzHVEd05e/oPiiB3EjB79uv1d10Vw+POmgpREqnpNl9sLt/MB/Mk5i+TshEz1xCrWmkBDqREBv+is3DyMLGemP7tAQaQJKEUujUEgKV4/WDNWjIqEkYFm7fsArD0g2LV2JYNX/TGgxKyP8giJWLN6yBhySQdEavpFtSOVBolAg7CqEUqvyX5FIlbvCKHl3kB+lHfSMfgB7y9su7l3yxyPcF8jcA5E/yyc+PkK9m+aEq3wb5BvIk5P1xT/5NfiA3/ZzcKklCC336tITQJymFQjfoAiF0oBPuFZMMRyXIpHnNAgo2jNxZiT3ti9VieRLnBdvjDnW4RCSs9tEZZ09lmp3MYZMu5MOAkRuJOSQCAdKHNzllwsBRRu1vUnH7/x5lv8BBQNo1TWN/lRC6BXYGpK1Ll20KABIK7KwQ2FlpHKCtrcD+jtWfKg16jPN/LSmaOm1G75u/361+4XOfFuDlQ+SMFKEN9scO+JQYDIASkIRvJFMWHq+72K8Hv2m1S9xW1W6L42HVc2ubyrQxnllbzr9w+/U444036otemzwpG1Rd+OqrTn/tNa38jamToeLVuqOx3OmvDsRafpyB2QqaWhq+znlqMjWxX9A0pqVdEJZVMboJcVL2Sh8RVApnz1VCplX3bjmsrVaUtGr5/M0pggKzAYW1TZlaNLYl5i+0NNrmwqLXe7dPnlQ8vjyoF4hqek3ltdH71h1V9CHAqqNGearEi0pSuHOPx59H82l/VMMX+Cpzo0o/H4PqjBl2SVnn7rotEacZPFlPU+kGPuKrpy/mzKDzeqamhAdt92hNGBsUgwD4t/d0P3XvPY8+eedaLxdP18DgUL3A0wXO/f76WX36XvoDdt4Af2f9TarqqqoKH+uSdfdc6XymUX/5PRNj4g6zuvKnp4I3zdviAV7u0PIHJ7hd28LVXbVfhOnuqlZ3vfguNPg5C4U7cYVBX2euX+Xrq1+dM93ZNdsixvxcVdnTXLyQlkqjPgYGYt4SugZ/gALCP+SslBpWuD0NuuuBvXcW7uzLlNnGBCq/ZGHMH86xS3ZDqSVGtBWWobbeUqcm/kobzribZ2IPGX5wjBxCosNcNZjh33YngI4YSK8hbQMlGscmb64/wQq/YYL34vSLwWn/BeLzJR/9rt0/F0q/4WEWX8Jndy8hgC/6LXwI1PnHQiZto/PPJn9XueJcxK/BCdM452onc3xpyk5p01Fp0rjkyJfmYqUgOGKhiRMrxqUbzn3jNy50SlJH6Ft85DCBthOQLc85Ua8HFKLswQ3kEPZ3AyRtL0BhkGUonRgU0GHPUIZOx4YtdLs8LoYe8xIT1I5PYWkbaMWBqTG+16nF8qsETVmasgHVm9NSBTQ+Oj6JLhVHO1x7JOipA8Np+WXWYlDgPGqpECo/PzIiNXr1SAYUipHEHeU5nrX4R+oLKEP7+H7vkNzbQ/QO5MXDC70OORsbzI2OLlyfbxwuLGCkydKyfZgb3fJI5mt+btJ7XoR2MI+kGDP2deIDaDCYI1tU9hZds0uXT1ormfvyaP0BCU9k3du/jAEGtA3C6acmjKU+woHzPW6LlvA+h73MkXpOS0//RVZPqGjkI5Im4W1A1TOcBCLU2HEEnGsWUblYO0Mxl0w6Cl8aJ2Y+Mp9Uw6YsuvRwsujN+MTa1//IjJRmJ+044bxnjkneml3/EQrRlLx2lq8f5hFbsmF35r+YhmJ3DMDJCbU3/M8vGnYyuhCMdw9yfCuWAAA=") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: block;
+}
+
+.nzil-home-header .nzil-loader-words {
+    display: grid;
+    grid-template-rows: repeat(4, 1.08em);
+    align-items: center;
+    width: max-content;
+}
+
+/* Loader typography — fixed letter spacing */
+
+.nzil-home-header .nzil-loader-word {
+    display: block;
+    color: var(--nzil-brand-loader-muted);
+    font: inherit;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+.nzil-home-header .nzil-loader-initial {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    word-spacing: normal;
+}
+
+.nzil-home-header .nzil-loader-details {
+    margin-top: .36em;
+    pointer-events: none;
+}
+
+.nzil-home-header .nzil-header-scope > .nzil-brand-loader.is-playing {
+    animation: nzil-brand-loader-exit var(--nzil-brand-curtain-duration) var(--nzil-brand-curtain-ease) var(--nzil-brand-loader-duration) both,
+               nzil-brand-curtain-opacity var(--nzil-brand-curtain-duration) ease-out var(--nzil-brand-loader-duration) both;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .nzil-home-header .nzil-header-scope > .nzil-brand-loader.is-playing {
+        animation-name: nzil-brand-loader-exit;
+    }
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-stage {
+    animation: nzil-brand-stage-fade var(--nzil-brand-curtain-duration) ease-out var(--nzil-brand-loader-duration) both;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing :is(.nzil-loader-word:not(.nzil-loader-focus),.nzil-loader-details) {
+    animation: nzil-brand-other-words var(--nzil-brand-loader-duration) ease-in-out both;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-initial {
+    animation: nzil-brand-initial-highlight var(--nzil-brand-loader-duration) ease-in-out both;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-word:nth-child(2) .nzil-loader-initial {
+    animation-delay: 35ms;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-word:nth-child(4) .nzil-loader-initial {
+    animation-delay: 70ms;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-focus {
+    animation: nzil-brand-immigration-highlight var(--nzil-brand-loader-duration) ease-in-out both;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-focus .nzil-loader-initial {
+    animation: nzil-brand-focus-initial var(--nzil-brand-loader-duration) ease-in-out both;
+}
+
+.nzil-home-header #nzil-header .nzil-full-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.nzil-home-header #nzil-header .nzil-nav > a[aria-current] {
+    background: transparent;
+    color: var(--nzil-navy);
+    box-shadow: none;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown-mega {
+    position: static;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown-link {
+    padding-right: 2px;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-nav > a:not([aria-current]):hover,.nzil-dropdown:hover,.nzil-dropdown.is-open) {
+    background: transparent;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown-toggle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    border-radius: 50%;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-dropdown-toggle,.nzil-mobile-sub-toggle)::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-dropdown-toggle,.nzil-mobile-sub-toggle)[aria-expanded=true]::before {
+    transform: rotate(225deg);
+    margin-top: 3px;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 235px;
+    max-width: 360px;
+    padding: 14px;
+    background: var(--nzil-glass-menu);
+    color: var(--nzil-text);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 22px;
+    box-shadow: 0 14px 44px rgba(16,43,58,.15);
+    max-height: calc(100dvh - 125px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 10;
+    animation: nzil-menu-enter .2s var(--nzil-ease) both;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown-menu a {
+    display: block;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown-menu a:hover {
+    background: #e5edf1;
+    color: var(--nzil-primary);
+}
+
+.nzil-home-header #nzil-header .nzil-mega-menu {
+    top: calc(100% + 8px);
+    width: min(1130px,100%);
+    min-width: 0;
+    max-width: none;
+    padding: 18px;
+    border-radius: 26px;
+}
+
+.nzil-home-header #nzil-header .nzil-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.nzil-home-header #nzil-header .nzil-mega-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.nzil-home-header #nzil-header .nzil-mega-card {
+    display: grid;
+    grid-template-columns: 29px minmax(0,1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 20px 16px;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(16,43,58,.07);
+}
+
+.nzil-home-header #nzil-header .nzil-menu-icon {
+    width: 27px;
+    height: 27px;
+    color: var(--nzil-primary);
+}
+
+.nzil-home-header #nzil-header .nzil-mega-card .nzil-mega-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--nzil-navy);
+    font-size: 15px;
+    font-weight: 680;
+    line-height: 1.35;
+}
+
+.nzil-home-header #nzil-header .nzil-mega-card a {
+    margin-left: -7px;
+    padding: 5px 7px;
+    font-size: 13px;
+    font-weight: 450;
+}
+
+.nzil-home-header #nzil-header .nzil-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: end;
+}
+
+.nzil-home-header #nzil-header .nzil-header-actions .nzil-button {
+    min-height: 42px;
+    padding: 10px clamp(12px,1vw,18px);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nzil-home-header #nzil-header .nzil-header-payment {
+    --nzil-payment-hover-bg: #102b3a;
+    --nzil-payment-hover-text: #fff;
+    background: rgba(255,255,255,.35);
+    color: var(--nzil-navy);
+    border-color: rgba(16,43,58,.18);
+    transition: background-color .25s ease, color .25s ease,
+                border-color .25s ease, box-shadow .25s ease;
+}
+
+/* Payment CTA — visible over video and docked glass header. */
+.nzil-home-header #nzil-header .nzil-header-payment:is(:hover,:focus-visible) {
+    background: var(--nzil-payment-hover-bg) !important;
+    color: var(--nzil-payment-hover-text) !important;
+    border-color: var(--nzil-payment-hover-bg) !important;
+    box-shadow: 0 3px 12px rgba(16,43,58,.18);
+}
+
+.nzil-home-header #nzil-header .nzil-menu-toggle {
+    display: none;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0 0 0 auto;
+    color: var(--nzil-navy);
+    background: rgba(120,120,128,.13);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+}
+
+.nzil-home-header #nzil-header .nzil-menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .25s ease;
+}
+
+.nzil-home-header #nzil-header .nzil-menu-toggle[aria-expanded=true] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.nzil-home-header #nzil-header .nzil-menu-toggle[aria-expanded=true] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-menu > a, .nzil-home-header #nzil-header .nzil-mobile-nav-row {
+    min-height: 46px;
+    border-bottom: 1px solid #e1e5e8;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-menu > a, .nzil-home-header #nzil-header .nzil-mobile-nav-row > a {
+    display: flex;
+    align-items: center;
+    padding: 12px 10px;
+    font-size: 15px;
+    font-weight: 550;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-menu a[aria-current] {
+    background: #e5edf1;
+    color: var(--nzil-primary);
+    border-radius: 9px;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-nav-row > a {
+    flex: 1;
+    min-width: 0;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-sub-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    min-height: 48px;
+    color: var(--nzil-primary);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-sub-toggle::before {
+    width: 9px;
+    height: 9px;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-mobile-submenu,.nzil-mobile-visa-grid) {
+    padding: 8px 0 14px;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-mobile-submenu,.nzil-mobile-visa-category) a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--nzil-text);
+    font-size: 14px;
+    line-height: 1.45;
+    border-radius: 8px;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-mobile-submenu,.nzil-mobile-visa-category) a:hover {
+    background: var(--nzil-ice);
+    color: var(--nzil-primary);
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-visa-category {
+    margin-top: 7px;
+    background: #fff;
+    border-radius: 13px;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-visa-category summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 550;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-visa-category summary::-webkit-details-marker {
+    display: none;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-visa-category summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-visa-category[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-visa-category > div {
+    padding: 0 10px 10px;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-visa-category .nzil-menu-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-actions .nzil-button {
+    min-height: 46px;
+    white-space: normal;
+    text-align: center;
+    padding-inline: 12px;
+}
+
+.nzil-home-header #nzil-header .nzil-brand {
+    width: clamp(145px,11vw,190px);
+    height: 46px;
+    justify-self: start;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    background: none !important;
+}
+
+.nzil-home-header #nzil-header .nzil-brand::before, .nzil-home-header #nzil-header .nzil-brand::after {
+    content: none !important;
+    display: none !important;
+}
+
+.nzil-home-header #nzil-header .nzil-brand > .nzil-header-logo-single {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.nzil-home-header #nzil-header .nzil-brand > img:not(.nzil-header-logo-single) {
+    display: none !important;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--nzil-float-top) - var(--nzil-bar-height) - 12px - env(safe-area-inset-bottom,0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 22px 22px;
+    background: var(--nzil-glass-menu);
+    color: var(--nzil-navy);
+    border: 1px solid var(--nzil-glass-border);
+    border-top: 0;
+    border-radius: 0 0 var(--nzil-bar-radius) var(--nzil-bar-radius);
+    box-shadow: 0 12px 30px rgba(16,43,58,.13);
+    animation: nzil-menu-enter .18s ease both;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.nzil-home-header .nzil-header-scope {
+    --nzil-primary: #226b89;
+    --nzil-primary-hover: #18536c;
+    --nzil-navy: #102b3a;
+    --nzil-sky: #8ccde3;
+    --nzil-text: #1d1d1f;
+    --nzil-grey: #f5f5f7;
+    --nzil-ice: #edf3f5;
+    --nzil-ease: cubic-bezier(.22,1,.36,1);
+    --nzil-gutter: clamp(24px,4vw,64px);
+    --nzil-max-width: 1280px;
+    --nzil-hero-frame-x: clamp(12px,1vw,22px);
+    --nzil-hero-frame-y: 22px;
+    --nzil-hero-frame-radius: 36px;
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--nzil-text);
+    font: 400 17px/1.6 Geist,Arial,sans-serif;
+    text-align: left;
+    overflow-x: clip;
+    overflow-y: visible;
+    -webkit-font-smoothing: antialiased;
+    --nzil-muted: #62686c;
+    --nzil-editorial-radius: clamp(18px,1.7vw,28px);
+    --nzil-line: #d6dadd;
+    --nzil-editorial-gap: clamp(16px,1.4vw,24px);
+    --nzil-motion-ready: 1;
+    --nzil-motion-ease: cubic-bezier(.22,1,.36,1);
+    --nzil-motion-rise: 36px;
+    --nzil-motion-side: 28px;
+    --nzil-motion-mask-radius: var(--nzil-editorial-radius,24px);
+}
+
+/* The desktop intro uses the same top clearance as the docked header. */
+.nzil-home-header #nzil-header,
+.nzil-home-hero .nzil-hero-stage {
+    --nzil-docked-top: 12px;
+    --nzil-bar-height: 70px;
+}
+
+.nzil-home-header #nzil-header {
+    --nzil-docked-side: 24px;
+    --nzil-bar-radius: 999px;
+    position: fixed !important;
+    inset: 0 auto auto 50% !important;
+    transform: translate3d(-50%,var(--nzil-float-top),0) !important;
+    width: calc(100% - 2 * var(--nzil-float-side)) !important;
+    max-width: 1800px;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    color: var(--nzil-navy);
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    z-index: 10000;
+    --nzil-overlay-top: calc(var(--nzil-hero-frame-y) + 10px);
+    --nzil-overlay-side: calc(var(--nzil-hero-frame-x) + 12px);
+    --nzil-glass: rgba(248,249,252,.88);
+    --nzil-glass-menu: #f8f9fc;
+    --nzil-header-progress: 0;
+    --nzil-float-top: calc(var(--nzil-overlay-top) + (var(--nzil-docked-top) - var(--nzil-overlay-top)) * var(--nzil-header-progress));
+    --nzil-float-side: calc(var(--nzil-overlay-side) + (var(--nzil-docked-side) - var(--nzil-overlay-side)) * var(--nzil-header-progress));
+    --nzil-glass-border: rgba(255,255,255,.65);
+}
+
+.nzil-home-header #nzil-header .nzil-nav {
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    border-radius: 999px;
+    background: transparent;
+    padding: 4px 0;
+    gap: 2px;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-nav > a,.nzil-dropdown-link) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px clamp(8px,.7vw,14px);
+    font-size: clamp(12px,.82vw,14px);
+    font-weight: 550;
+    line-height: 1.4;
+    letter-spacing: -.12px;
+    white-space: nowrap;
+    position: relative;
+    border-radius: 0;
+    cursor: pointer;
+    color: var(--nzil-navy);
+    background: transparent;
+    box-shadow: none;
+    transition: color .25s ease;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-nav > a,.nzil-dropdown-link)::after {
+    content: "";
+    position: absolute;
+    left: clamp(8px,.7vw,14px);
+    right: clamp(8px,.7vw,14px);
+    bottom: 4px;
+    height: 2px;
+    background: var(--nzil-primary);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .28s var(--nzil-ease);
+    pointer-events: none;
+}
+
+.nzil-home-header #nzil-header .nzil-dropdown-link::after {
+    right: 2px;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-nav > a,.nzil-dropdown-link):is([aria-current="page"],.is-active,:focus-visible)::after, .nzil-home-header #nzil-header .nzil-dropdown.is-open > .nzil-dropdown-link::after {
+    transform: scaleX(1);
+}
+
+.nzil-home-header #nzil-header :is(.nzil-nav > a,.nzil-dropdown-link):is([aria-current="page"],.is-active) {
+    font-weight: 650;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-menu a[aria-current="page"] {
+    background: transparent;
+    text-decoration: underline;
+    text-decoration-color: var(--nzil-primary);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+    font-weight: 650;
+}
+
+.nzil-home-header.nzil-home-portal, .nzil-home-header.nzil-home-portal > .nzil-portal-scope, .nzil-home-header .nzil-header-scope > .nzil-header-wrap {
+    display: contents !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+    perspective: none !important;
+    isolation: auto !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    contain: none !important;
+    will-change: auto !important;
+}
+
+.nzil-home-header.nzil-home-portal[hidden] {
+    display: none !important;
+}
+
+.nzil-home-header.nzil-home-portal::before, .nzil-home-header.nzil-home-portal::after, .nzil-home-header.nzil-home-portal > .nzil-portal-scope::before, .nzil-home-header.nzil-home-portal > .nzil-portal-scope::after, .nzil-home-header .nzil-header-scope > .nzil-header-wrap::before, .nzil-home-header .nzil-header-scope > .nzil-header-wrap::after, .nzil-home-header #nzil-header::before, .nzil-home-header #nzil-header::after {
+    content: none !important;
+    display: none !important;
+}
+
+.nzil-home-header #nzil-header .nzil-header-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    gap: clamp(8px,1vw,20px);
+    width: 100%;
+    min-height: var(--nzil-bar-height);
+    padding: 8px clamp(14px,1.4vw,25px);
+    border: 1px solid var(--nzil-glass-border);
+    border-radius: var(--nzil-bar-radius);
+    overflow: visible;
+    background: var(--nzil-glass);
+    transition: border-radius .2s ease,border-color .2s ease;
+    box-shadow: 0 4px 18px rgba(5,20,32,.08), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.nzil-home-header #nzil-header :is(.nzil-nav > a,.nzil-dropdown-link,.nzil-header-payment) {
+    color: #071c29;
+}
+
+.nzil-home-header #nzil-header .nzil-mobile-book {
+    display: none;
+}
+
+.nzil-home-header:not(.nzil-home-portal), .nzil-home-header:not(.nzil-home-portal) :is(.inner,.c-row,.c-column,.c-custom-code), .nzil-home-header .nzil-header-scope:not(.nzil-portal-scope) {
+    box-sizing: border-box;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Enhanced hero geometry is reserved during the intro on eligible desktops.
+   JS must still initialise the hero before releasing the intro lock. */
+html.nzil-intro-scroll-lock {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    scroll-behavior: auto !important;
+    touch-action: pinch-zoom !important;
+}
+
+html.nzil-intro-scroll-lock .nzil-home-header .nzil-header-scope > .nzil-brand-loader {
+    touch-action: pinch-zoom !important;
+    overscroll-behavior: none !important;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-dropdown-menu,.nzil-mobile-visa-grid,.nzil-mobile-submenu) a {
+    background-image: linear-gradient(#e5edf1,#e5edf1);
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    border-radius: 10px;
+    transition: background-size .28s cubic-bezier(.22,1,.36,1),color .2s ease;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-dropdown-menu,.nzil-mobile-visa-grid,.nzil-mobile-submenu) a:is(:hover,:focus-visible) {
+    background-color: transparent;
+    background-image: linear-gradient(#e5edf1,#e5edf1);
+    background-size: 100% 100%;
+    color: #102b3a;
+}
+
+.nzil-home-header .nzil-loader-stage {
+    width: max-content;
+    max-width: calc(100% - 40px);
+    text-align: left;
+    position: relative;
+    z-index: 2;
+    font-size: clamp(28px,5.2vw,72px);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+
+.nzil-home-header .nzil-loader-star {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nzil-home-header .nzil-loader-star span {
+    position: absolute;
+    width: clamp(100px,28vw,360px);
+    height: 2px;
+    right: 0;
+    top: 0;
+    background: linear-gradient(90deg,transparent,#429ec8 65%,#eafaff);
+    transform: rotate(-20deg);
+    transform-origin: right center;
+    filter: drop-shadow(0 0 8px #7bd8ff);
+}
+
+.nzil-home-header .nzil-loader-star::after {
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: -11px;
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+}
+
+.nzil-home-header .nzil-loader-star::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background: radial-gradient(circle,#c7f2ff88,transparent 70%);
+}
+
+.nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #226b89;
+    --nzil-book-glint-period: 2.6s;
+    background: linear-gradient(115deg,#14516e 0%,#237fa3 55%,#176181 100%) !important;
+    color: #fff !important;
+    border: 1px solid #79cce580;
+    box-shadow: 0 3px 14px #167ba45c,inset 0 1px 0 #ffffff55;
+    font-weight: 700;
+    transition: box-shadow .22s ease;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book):is(:hover,:focus-visible) {
+    box-shadow: 0 4px 20px #249acb85,inset 0 1px 0 #ffffff70;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(110deg,transparent 34%,#ffffff30 43%,#ffffffb0 50%,#ffffff30 57%,transparent 66%);
+    animation: nzil-button-glint var(--nzil-book-glint-period) ease-in-out infinite;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    background: white;
+    clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+    pointer-events: none;
+    width: 13px;
+    height: 13px;
+    right: 5px;
+    top: 3px;
+    animation: nzil-star-twinkle var(--nzil-book-glint-period) ease-in-out infinite;
+}
+
+html.nzil-intro-scroll-lock .nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::before,
+html.nzil-intro-scroll-lock .nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::after {
+    animation-play-state: paused;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-dropdown-menu,.nzil-mega-card,.nzil-mobile-visa-category,.nzil-mobile-submenu) a {
+    background: linear-gradient(90deg,#dce9ef,#e5edf1) left center / 0% 100% no-repeat transparent !important;
+    transition: background-size 360ms cubic-bezier(.22,1,.36,1), color 220ms ease !important;
+}
+
+.nzil-home-header #nzil-header :is(.nzil-dropdown-menu,.nzil-mega-card,.nzil-mobile-visa-category,.nzil-mobile-submenu) a:is(:hover,:focus-visible) {
+    background-size: 100% 100% !important;
+    color: #102b3a;
+}
+
+.nzil-home-header .nzil-header-scope > .nzil-brand-loader {
+    --nzil-brand-loader-ready: 1;
+    --nzil-brand-curtain-ease: cubic-bezier(.38,.08,.24,1);
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647 !important;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--nzil-brand-loader-highlight);
+    overflow: hidden;
+    isolation: isolate;
+    user-select: none;
+    touch-action: pan-y;
+    overscroll-behavior: auto;
+    --nzil-brand-loader-background: #081c29;
+    background: var(--nzil-curtain, #081c29);
+    --nzil-brand-loader-duration: 1500ms;
+    --nzil-brand-curtain-duration: 680ms;
+    --nzil-brand-loader-muted: #91a9b8;
+    --nzil-brand-loader-highlight: #f5fbff;
+    --nzil-brand-loader-initial-tone: #78d4f5;
+}
+
+.nzil-home-header .nzil-brand-loader-tagline {
+    font-size: clamp(12px,.23em,16px);
+    font-weight: 450;
+    line-height: 1.4;
+    letter-spacing: .005em;
+    color: #c4d9e4;
+}
+
+.nzil-home-header .nzil-brand-loader-tagline span {
+    font-weight: 500;
+    color: #78d4f5;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-star {
+    animation: nzil-star-shoot 1.1s ease-out .12s both;
+}
+
+.nzil-home-header {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+}
+
+.nzil-home-header > .inner {
+    min-width: 0;
+    max-width: none;
+}
+
+@keyframes nzil-brand-initial-highlight {
+
+    0%,3% {
+        color: var(--nzil-brand-loader-muted)
+    }
+
+    15%,31% {
+        color: var(--nzil-brand-loader-highlight)
+    }
+
+    44%,100% {
+        color: var(--nzil-brand-loader-initial-tone)
+    }
+}
+
+@keyframes nzil-brand-focus-initial {
+
+    0%,3% {
+        color: var(--nzil-brand-loader-muted)
+    }
+
+    15%,100% {
+        color: var(--nzil-brand-loader-highlight)
+    }
+}
+
+@keyframes nzil-brand-immigration-highlight {
+
+    0%,31% {
+        color: var(--nzil-brand-loader-muted)
+    }
+
+    44%,100% {
+        color: var(--nzil-brand-loader-highlight)
+    }
+}
+
+@keyframes nzil-brand-other-words {
+
+    0%,55% {
+        opacity: 1
+    }
+
+    68%,100% {
+        opacity: 0
+    }
+}
+
+@keyframes nzil-brand-stage-fade {
+
+    0% {
+        opacity: 1
+    }
+
+    45%,100% {
+        opacity: 0
+    }
+}
+
+@keyframes nzil-brand-loader-exit {
+
+    0% {
+        transform: translate3d(0,0,0);
+        visibility: visible
+    }
+
+    100% {
+        transform: translate3d(0,-100%,0);
+        visibility: hidden;
+        pointer-events: none
+    }
+}
+
+@keyframes nzil-brand-curtain-opacity {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes nzil-menu-enter {
+
+    from {
+        opacity: 0;
+        translate: 0 -6px
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0
+    }
+}
+
+@keyframes nzil-star-shoot {
+
+    0% {
+        transform: translate(-10vw,76vh);
+        opacity: 0
+    }
+
+    15%,80% {
+        opacity: 1
+    }
+
+    100% {
+        transform: translate(112vw,calc(76vh - 44vw));
+        opacity: 0
+    }
+}
+
+@keyframes nzil-button-glint {
+
+    0%,12% {
+        transform: translateX(-120%)
+    }
+
+    48%,100% {
+        transform: translateX(120%)
+    }
+}
+
+@keyframes nzil-star-twinkle {
+
+    0%,30%,65%,100% {
+        opacity: 0;
+        transform: scale(.2)
+    }
+
+    48% {
+        opacity: 1;
+        transform: scale(1.25)
+    }
+}
+
+@media (min-width:1281px) {
+
+    .nzil-home-header #nzil-header .nzil-mobile-menu {
+        display: none !important;
+    }
+}
+
+@media (min-width:1600px) {
+
+    .nzil-home-header .nzil-header-scope {
+        --nzil-max-width: 1380px;
+    }
+}
+
+@media (min-width:641px) and (max-width:1280px) {
+
+    .nzil-home-header #nzil-header .nzil-mobile-visa-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        align-items: start;
+    }
+
+    .nzil-home-header #nzil-header .nzil-mobile-visa-category {
+        margin: 0;
+    }
+}
+
+@media (max-width:1280px) {
+
+    .nzil-home-header #nzil-header,
+    .nzil-home-hero .nzil-hero-stage {
+        --nzil-docked-top: 8px;
+        --nzil-bar-height: 66px;
+    }
+
+    .nzil-home-header #nzil-header {
+        --nzil-docked-side: 12px;
+        --nzil-bar-radius: 24px;
+    }
+
+    .nzil-home-header #nzil-header :is(.nzil-nav,.nzil-header-actions) {
+        display: none;
+    }
+
+    .nzil-home-header #nzil-header .nzil-brand {
+        width: clamp(145px,22vw,190px);
+        height: 44px;
+    }
+
+    .nzil-home-header #nzil-header .nzil-mobile-visa-category .nzil-menu-icon {
+        display: none;
+    }
+
+    .nzil-home-header #nzil-header.is-menu-open .nzil-header-inner {
+        border-radius: var(--nzil-bar-radius) var(--nzil-bar-radius) 0 0;
+        border-bottom-color: transparent;
+        box-shadow: none;
+        background: var(--nzil-glass-menu);
+    }
+
+    .nzil-home-header #nzil-header .nzil-header-inner {
+        display: flex;
+        padding: 8px 26px;
+        gap: 8px;
+        justify-content: flex-start;
+    }
+
+    .nzil-home-header #nzil-header .nzil-mobile-book {
+        display: inline-flex;
+        flex: 0 0 auto;
+        margin-left: auto;
+        min-height: 40px;
+        padding: 9px 15px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .nzil-home-header #nzil-header .nzil-menu-toggle {
+        display: flex;
+        margin-left: 0;
+    }
+
+    .nzil-home-header #nzil-header .nzil-mobile-actions {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+@media (max-width:900px),(pointer:coarse) {
+
+    .nzil-home-header .nzil-header-scope {
+        --nzil-hero-frame-x: clamp(14px,3.2vw,32px);
+        --nzil-hero-frame-y: 16px;
+        --nzil-hero-frame-radius: 28px;
+    }
+}
+
+@media (max-width:700px) {
+
+    .nzil-home-header #nzil-header {
+        --nzil-docked-top: 6px;
+        --nzil-docked-side: 8px;
+        --nzil-bar-height: 56px;
+        --nzil-bar-radius: 22px;
+        --nzil-overlay-top: calc(var(--nzil-hero-frame-y) + 6px);
+        --nzil-overlay-side: calc(var(--nzil-hero-frame-x) + 6px);
+    }
+
+  /* Full-screen mobile navigation: independent from the floating header width. */
+
+    .nzil-home-header #nzil-header .nzil-mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        right: auto;
+        width: 100dvw;
+        max-width: none;
+        height: calc(100dvh - var(--nzil-float-top) - var(--nzil-bar-height));
+        max-height: none;
+        min-height: 0;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 24px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+        background: #f8f9fc;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+  /* The floating top bar remains a complete rounded pill above the full-screen panel. */
+
+    .nzil-home-header #nzil-header.is-menu-open .nzil-header-inner {
+        border-radius: var(--nzil-bar-radius);
+        border-bottom-color: var(--nzil-glass-border);
+        box-shadow: 0 4px 18px rgba(5,20,32,.08);
+    }
+
+  /* Lock the underlying document; expanded visa groups scroll inside the panel. */
+    html:has(#nzil-header.is-menu-open),
+  body:has(#nzil-header.is-menu-open) {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+
+    .nzil-home-header #nzil-header .nzil-header-inner {
+        padding: 5px 10px;
+        gap: 7px;
+    }
+
+    .nzil-home-header #nzil-header .nzil-brand {
+        height: 38px;
+        width: clamp(100px,32vw,150px);
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    .nzil-home-header #nzil-header .nzil-mobile-book {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .nzil-home-header #nzil-header :is(.nzil-mobile-book,.nzil-menu-toggle) {
+        min-height: 44px;
+    }
+
+    .nzil-home-header #nzil-header .nzil-menu-toggle {
+        height: 40px;
+        width: 44px;
+        flex-shrink: 0;
+    }
+
+    .nzil-home-header #nzil-header .nzil-mobile-sub-toggle {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .nzil-home-header .nzil-loader-stage {
+        font-size: clamp(26px,8vw,48px);
+    }
+}
+
+@media (max-width:640px) {
+
+    .nzil-home-header .nzil-loader-stage {
+        font-size: clamp(26px,8vw,48px);
+    }
+
+    .nzil-home-header .nzil-button {
+        min-height: 44px;
+        padding: 11px 20px;
+        font-size: 13px;
+    }
+
+    .nzil-home-header .nzil-header-scope {
+        --nzil-gutter: 22px;
+        --nzil-hero-frame-x: 12px;
+        --nzil-hero-frame-y: 12px;
+        --nzil-hero-frame-radius: 24px;
+        --nzil-editorial-radius: 22px;
+    }
+}
+
+@media (max-width:640px),(pointer:coarse) {
+
+    .nzil-home-header .nzil-header-scope {
+        --nzil-motion-rise: 20px;
+        --nzil-motion-side: 12px;
+    }
+}
+
+@media (max-width:360px) {
+
+    .nzil-home-header #nzil-header .nzil-mobile-actions .nzil-button {
+        font-size: 12px;
+        padding-inline: 8px;
+    }
+}
+
+@media (max-width:359px) {
+
+    .nzil-home-header #nzil-header .nzil-header-inner {
+        padding-inline: 8px;
+        gap: 5px;
+    }
+
+    .nzil-home-header #nzil-header .nzil-mobile-book {
+        padding-inline: 8px;
+        font-size: 11px;
+    }
+
+    .nzil-home-header #nzil-header .nzil-brand {
+        width: 100px;
+    }
+}
+
+@media screen {
+
+    .nzil-home-header #nzil-header .nzil-mobile-menu {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .nzil-home-header #nzil-header :is(.nzil-dropdown-menu,.nzil-mobile-menu) {
+        overscroll-behavior: auto;
+    }
+}
+
+@media (hover:hover) {
+
+    .nzil-home-header #nzil-header :is(.nzil-nav > a,.nzil-dropdown-link):hover::after, .nzil-home-header #nzil-header .nzil-dropdown:hover > .nzil-dropdown-link::after {
+        transform: scaleX(1);
+    }
+}
+
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+
+    .nzil-home-header #nzil-header :is(.nzil-header-inner,.nzil-mobile-menu) {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .nzil-home-header #nzil-header {
+        --nzil-glass-menu: #fff;
+        --nzil-glass: #f8f9fc;
+    }
+
+    .nzil-home-header #nzil-header .nzil-header-inner {
+        background: #f8f9fc;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .nzil-home-header #nzil-header:not(.is-menu-open) .nzil-header-inner {
+        background: #f8f9fc !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+
+    .nzil-home-header [data-nzil-motion]:is(:focus-visible,:focus-within) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        clip-path: none;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .nzil-home-header #nzil-header, .nzil-home-header #nzil-header .nzil-header-inner {
+        transition: none !important;
+    }
+
+    .nzil-home-header #nzil-header :is(.nzil-nav > a,.nzil-dropdown-link)::after {
+        transition: none !important;
+    }
+
+    .nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::before, .nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::after, .nzil-home-header .nzil-loader-star {
+        animation: none !important;
+        display: none !important;
+    }
+
+    .nzil-home-header #nzil-header a {
+        transition: none !important;
+    }
+
+    .nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-word:nth-child(n) {
+        animation: none;
+    }
+
+    .nzil-home-header #nzil-header :is(.nzil-dropdown-menu,.nzil-mega-card,.nzil-mobile-visa-category,.nzil-mobile-submenu) a {
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-motion:reduce),print {
+
+    .nzil-home-header .nzil-header-scope *, .nzil-home-header .nzil-header-scope *::before, .nzil-home-header .nzil-header-scope *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .nzil-home-header .nzil-header-scope > .nzil-brand-loader {
+        display: none !important;
+    }
+
+    .nzil-home-header [data-nzil-motion] {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        animation: none !important;
+    }
+
+    .nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::before, .nzil-home-header #nzil-header :is(.nzil-header-book,.nzil-mobile-book)::after, .nzil-home-header .nzil-loader-star {
+        animation: none !important;
+        display: none !important;
+    }
+}
+
+@media print {
+
+    .nzil-home-header #nzil-header {
+        display: none !important;
+    }
+}
+
+.nzil-home-header .nzil-header-scope {
+    word-wrap: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* ============================================================
+
+   02 — HERO + INTRODUCTION
+
+   ============================================================ */
+
+.nzil-home-hero, .nzil-home-hero > .inner, .nzil-home-hero .c-row, .nzil-home-hero .c-row > .inner, .nzil-home-hero .c-column, .nzil-home-hero .c-column > .inner, .nzil-home-hero .c-custom-code, .nzil-home-hero .c-custom-code > .inner {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+}
+
+.nzil-home-hero .nzil-hero-scope *, .nzil-home-hero .nzil-hero-scope *::before, .nzil-home-hero .nzil-hero-scope *::after {
+    box-sizing: border-box;
+}
+
+.nzil-home-hero [hidden] {
+    display: none !important;
+}
+
+.nzil-home-hero :is(h1,h2,h3,p,figure,address) {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+}
+
+.nzil-home-hero .nzil-hero-scope a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nzil-home-hero .nzil-hero-scope button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.nzil-home-hero :is(a,button) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nzil-home-hero :focus-visible {
+    outline: 3px solid #267b9d;
+    outline-offset: 4px;
+}
+
+.nzil-home-hero .nzil-hero-scope img {
+    display: block;
+    max-width: 100%;
+}
+
+.nzil-home-hero .nzil-hero-scope svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.nzil-home-hero .nzil-hero-scope > :is(.nzil-header-wrap,.nzil-hero-wrap) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nzil-home-hero .nzil-container {
+    width: calc(100% - 2 * var(--nzil-gutter));
+    max-width: var(--nzil-max-width);
+    margin-inline: auto;
+}
+
+.nzil-home-hero :is(section,article)[id] {
+    scroll-margin-top: 105px;
+}
+
+.nzil-home-hero .nzil-hero-stage {
+    --nzil-morph-ready: 1;
+    --nzil-film-travel: clamp(1056.25px,162.5svh,1950px);
+    --nzil-intro-hold: clamp(200px,28svh,260px);
+    position: relative;
+    width: 100%;
+    background: white;
+}
+
+.nzil-home-hero :is(.nzil-hero-rail,.nzil-hero-pin) {
+    position: relative;
+    width: 100%;
+}
+
+.nzil-home-hero .nzil-hero-pin {
+    padding: var(--nzil-hero-frame-y) var(--nzil-hero-frame-x);
+}
+
+.nzil-home-hero .nzil-hero {
+    --nzil-control-size: 44px;
+    --nzil-hero-control-inset: max(48px,calc((100% - 1600px)/2));
+    position: relative;
+    width: 100%;
+    height: calc(100svh - 2 * var(--nzil-hero-frame-y));
+    margin: 0;
+    padding: 0;
+    background: var(--nzil-navy);
+    color: #fff;
+    border-radius: var(--nzil-hero-frame-radius);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.nzil-home-hero .nzil-hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    container-type: size;
+    isolation: isolate;
+}
+
+.nzil-home-hero .nzil-hero-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+.nzil-home-hero .nzil-hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw,calc(100cqh * 1.77777778));
+    height: max(100cqh,calc(100cqw * .5625));
+    max-width: none;
+    max-height: none;
+    transform: translate(-50%,-50%);
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease;
+}
+
+/* Let the curtain reveal the prepared frame without a second fade. */
+.nzil-home-hero [data-intro-active="true"] .nzil-hero-video {
+    transition: none;
+}
+
+.nzil-home-hero .nzil-hero-video.is-ready {
+    opacity: 1;
+}
+
+.nzil-home-hero .nzil-hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,rgba(5,16,29,.48),rgba(5,16,29,.09) 22%,transparent 43%,rgba(5,16,29,.18) 62%,rgba(5,16,29,.72));
+}
+
+.nzil-home-hero .nzil-hero-bottom {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    width: calc(100% - 96px);
+    max-width: 1600px;
+    transform: translateX(-50%);
+}
+
+.nzil-home-hero .nzil-hero-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.nzil-home-hero :is(.nzil-pause-button,.nzil-sound-button) {
+    display: grid;
+    place-items: center;
+    flex: 0 0 var(--nzil-control-size);
+    width: var(--nzil-control-size);
+    height: var(--nzil-control-size);
+    padding: 0;
+    margin: 0;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    color: white;
+    background: rgba(7,20,31,.4);
+    font: 500 16px/1 Geist,Arial,sans-serif;
+    transition: background .25s ease,opacity .25s ease;
+}
+
+.nzil-home-hero :is(.nzil-pause-button,.nzil-sound-button):not(:disabled):hover {
+    background: rgba(255,255,255,.2);
+}
+
+.nzil-home-hero :is(.nzil-pause-button,.nzil-sound-button):disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.nzil-home-hero .nzil-sound-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nzil-home-hero .nzil-hero :focus-visible {
+    outline-color: #fff;
+    outline-offset: 3px;
+}
+
+.nzil-home-hero .nzil-intro {
+    position: relative;
+    padding: clamp(42px,7svh,84px) 0;
+    background: #fff;
+    color: var(--nzil-text);
+}
+
+.nzil-home-hero .nzil-intro-heading {
+    max-width: 1000px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.nzil-home-hero .nzil-display {
+    font-size: clamp(50px,min(7vw,9svh),104px);
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -.065em;
+}
+
+.nzil-home-hero .nzil-intro-film-slot {
+    display: none;
+}
+
+.nzil-home-hero .nzil-intro-copy {
+    max-width: 850px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.nzil-home-hero .nzil-brand-statement {
+    margin: 18px auto 0;
+    font-size: clamp(24px,4svh,38px);
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: -.045em;
+}
+
+.nzil-home-hero .nzil-brand-statement span {
+    color: var(--nzil-primary);
+}
+
+.nzil-home-hero .nzil-intro-subtitle {
+    margin: 20px auto 0;
+    font-size: clamp(22px,3.1svh,30px);
+    font-weight: 550;
+    line-height: 1.35;
+    letter-spacing: -.035em;
+}
+
+.nzil-home-hero .nzil-lead {
+    margin: 14px auto 0;
+    color: var(--nzil-muted);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.nzil-home-hero .nzil-hero-scope {
+    --nzil-primary: #226b89;
+    --nzil-primary-hover: #18536c;
+    --nzil-navy: #102b3a;
+    --nzil-sky: #8ccde3;
+    --nzil-text: #1d1d1f;
+    --nzil-grey: #f5f5f7;
+    --nzil-ice: #edf3f5;
+    --nzil-ease: cubic-bezier(.22,1,.36,1);
+    --nzil-gutter: clamp(24px,4vw,64px);
+    --nzil-max-width: 1280px;
+    --nzil-hero-frame-x: clamp(12px,1vw,22px);
+    --nzil-hero-frame-y: 22px;
+    --nzil-hero-frame-radius: 36px;
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--nzil-text);
+    font: 400 17px/1.6 Geist,Arial,sans-serif;
+    text-align: left;
+    overflow-x: clip;
+    overflow-y: visible;
+    -webkit-font-smoothing: antialiased;
+    --nzil-muted: #62686c;
+    --nzil-editorial-radius: clamp(18px,1.7vw,28px);
+    --nzil-line: #d6dadd;
+    --nzil-editorial-gap: clamp(16px,1.4vw,24px);
+    --nzil-motion-ready: 1;
+    --nzil-motion-ease: cubic-bezier(.22,1,.36,1);
+    --nzil-motion-rise: 36px;
+    --nzil-motion-side: 28px;
+    --nzil-motion-mask-radius: var(--nzil-editorial-radius,24px);
+}
+
+.nzil-home-hero .nzil-pause-button svg, .nzil-home-hero .nzil-sound-button svg {
+    grid-area: 1/1;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.nzil-home-hero .nzil-pause-button[data-playing="false"] .nzil-icon-pause, .nzil-home-hero .nzil-pause-button[data-playing="true"] .nzil-icon-play, .nzil-home-hero .nzil-sound-button[data-muted="true"] .nzil-sound-on, .nzil-home-hero .nzil-sound-button[data-muted="false"] .nzil-sound-muted {
+    display: none !important;
+}
+
+.nzil-home-hero {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+}
+
+.nzil-home-hero > .inner {
+    min-width: 0;
+    max-width: none;
+}
+
+@media (min-width:1200px) and (hover:hover) and (pointer:fine) {
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-layout,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-layout {
+        width: 100%;
+        max-width: 1200px !important;
+        grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) !important;
+        gap: clamp(32px,4vw,64px);
+        align-items: center;
+        margin-inline: auto;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-film-slot,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-film-slot {
+        width: 100% !important;
+        max-width: none !important;
+        aspect-ratio: 16/9 !important;
+        justify-self: stretch;
+    }
+}
+
+@media (min-width:1600px) {
+
+    .nzil-home-hero .nzil-hero-scope {
+        --nzil-max-width: 1380px;
+    }
+}
+
+@media (max-width:767px) {
+
+    .nzil-home-hero .nzil-hero-scope {
+        --nzil-hero-frame-x: clamp(14px,3.2vw,32px);
+        --nzil-hero-frame-y: 16px;
+        --nzil-hero-frame-radius: 28px;
+    }
+
+    .nzil-home-hero .nzil-hero {
+        --nzil-hero-control-inset: clamp(18px,3.5vw,32px);
+        height: clamp(360px,76svh,700px);
+    }
+
+    .nzil-home-hero .nzil-hero-bottom {
+        inset: auto 0 0;
+        transform: none;
+        width: 100%;
+        padding: 0 var(--nzil-hero-control-inset) 18px;
+    }
+
+    .nzil-home-hero .nzil-hero-controls {
+        gap: 7px;
+    }
+
+    .nzil-home-hero :is(.nzil-intro-heading,.nzil-intro-copy) {
+        text-align: center;
+    }
+
+    .nzil-home-hero .nzil-intro-copy {
+        width: 100%;
+        max-width: 560px;
+        margin-inline: auto;
+    }
+
+    .nzil-home-hero :is(.nzil-brand-statement,.nzil-intro-subtitle,.nzil-lead) {
+        text-align: center;
+    }
+
+    .nzil-home-hero .nzil-intro .nzil-container {
+        width: calc(100% - 2 * var(--nzil-hero-frame-x));
+    }
+
+    .nzil-home-hero .nzil-intro {
+        padding-top: 36px;
+    }
+
+    .nzil-home-hero .nzil-display {
+        font-size: clamp(42px,8vw,72px);
+    }
+}
+
+@media (max-width:700px) {
+
+    .nzil-home-hero .nzil-hero-pin {
+        padding-top: calc(var(--nzil-hero-frame-y) + 72px);
+    }
+
+    .nzil-home-hero .nzil-hero-poster {
+        object-fit: contain;
+    }
+
+    .nzil-home-hero .nzil-hero-video {
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        transform: none;
+    }
+
+    .nzil-home-hero .nzil-hero-overlay {
+        background: linear-gradient(180deg,transparent 65%,rgba(5,16,29,.36));
+    }
+
+    .nzil-home-hero .nzil-hero-bottom {
+        padding: 0 12px 12px;
+    }
+
+    .nzil-home-hero .nzil-hero {
+        height: auto;
+        aspect-ratio: 16/9;
+        min-height: 0;
+        --nzil-control-size: 36px;
+    }
+
+    .nzil-home-hero .nzil-intro {
+        padding-top: 20px;
+    }
+}
+
+@media (max-width:640px) {
+
+    .nzil-home-hero .nzil-hero {
+        --nzil-hero-control-inset: 18px;
+        height: auto;
+        aspect-ratio: 16/9;
+        min-height: 0;
+    }
+
+    .nzil-home-hero .nzil-hero-bottom {
+        padding-bottom: 14px;
+    }
+
+    .nzil-home-hero .nzil-intro {
+        padding: 20px 0 48px;
+    }
+
+    .nzil-home-hero .nzil-display {
+        font-size: clamp(34px,9.7vw,55px);
+        letter-spacing: -.045em;
+    }
+
+    .nzil-home-hero .nzil-brand-statement {
+        font-size: clamp(22px,6vw,28px);
+    }
+
+    .nzil-home-hero .nzil-intro-subtitle {
+        font-size: 22px;
+    }
+
+    .nzil-home-hero .nzil-lead {
+        font-size: 16px;
+    }
+
+    .nzil-home-hero .nzil-hero-scope {
+        --nzil-gutter: 22px;
+        --nzil-hero-frame-x: 12px;
+        --nzil-hero-frame-y: 12px;
+        --nzil-hero-frame-radius: 24px;
+        --nzil-editorial-radius: 22px;
+    }
+}
+
+@media (max-width:640px),(pointer:coarse) {
+
+    .nzil-home-hero .nzil-hero-scope {
+        --nzil-motion-rise: 20px;
+        --nzil-motion-side: 12px;
+    }
+}
+
+/* Tablets / iPad: stable 16:9 hero and centered introduction.
+
+   The scroll-linked morph is desktop-only. */
+
+@media (min-width:701px) and (max-width:1199px) {
+
+    .nzil-home-hero .nzil-hero-scope {
+        --nzil-hero-frame-x: clamp(16px,2.5vw,30px);
+        --nzil-hero-frame-y: clamp(14px,1.7vw,22px);
+        --nzil-hero-frame-radius: 28px;
+    }
+
+  /* Static fallback (reduced motion, unsupported sticky, or disabled JS). */
+
+    .nzil-home-hero .nzil-hero {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .nzil-home-hero .nzil-hero-poster {
+        object-fit: cover;
+    }
+
+    .nzil-home-hero .nzil-hero-video {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+    }
+
+    .nzil-home-hero .nzil-intro {
+        padding: clamp(32px,4vw,50px) 0 clamp(42px,6vw,68px);
+    }
+
+    .nzil-home-hero .nzil-intro .nzil-container {
+        width: calc(100% - 2 * clamp(28px,5vw,64px));
+        max-width: 1100px;
+        margin-inline: auto;
+    }
+
+    .nzil-home-hero .nzil-intro-heading {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto clamp(20px,3vw,32px);
+        text-align: center;
+    }
+
+    .nzil-home-hero .nzil-display {
+        font-size: clamp(44px,6vw,68px);
+        line-height: 1.08;
+        letter-spacing: -.05em;
+        text-wrap: balance;
+    }
+
+    .nzil-home-hero .nzil-intro-layout {
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .nzil-home-hero .nzil-intro-copy {
+        width: 100%;
+        max-width: 780px;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .nzil-home-hero .nzil-brand-statement {
+        margin: 0 auto;
+        font-size: clamp(24px,3vw,32px);
+    }
+
+    .nzil-home-hero .nzil-intro-subtitle {
+        margin: 16px auto 0;
+        font-size: clamp(20px,2.25vw,26px);
+    }
+
+    .nzil-home-hero .nzil-lead {
+        margin: 12px auto 0;
+        font-size: clamp(15px,1.6vw,18px);
+        line-height: 1.6;
+    }
+}
+
+/* Large touchscreens can exceed desktop CSS widths. Keep the tablet
+
+   video and content static when the primary input is touch. */
+
+@media (min-width:1200px) and (pointer:coarse),
+
+       (min-width:1200px) and (hover:none) {
+
+    .nzil-home-hero .nzil-hero {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .nzil-home-hero .nzil-hero-video {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+    }
+
+    .nzil-home-hero .nzil-intro {
+        padding: clamp(32px,4vw,52px) 0 clamp(48px,5vw,76px);
+    }
+
+    .nzil-home-hero .nzil-intro-heading,
+
+  .nzil-home-hero .nzil-intro-copy {
+        text-align: center;
+        margin-inline: auto;
+    }
+
+    .nzil-home-hero .nzil-intro-copy {
+        max-width: 820px;
+    }
+}
+
+@media (max-height:500px) and (orientation:landscape) and (max-width:700px) {
+
+    .nzil-home-hero .nzil-hero {
+        height: max(200px,calc(100svh - 2 * var(--nzil-hero-frame-y)));
+    }
+}
+
+@media screen {
+
+    .nzil-home-hero .nzil-hero-video {
+        pointer-events: none;
+    }
+}
+
+@media screen and (min-width:1200px) and (min-height:600px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+
+    .nzil-home-hero .nzil-hero-stage.is-scroll-enhanced {
+        overflow-anchor: none;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero-rail,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-hero-rail {
+        height: calc(var(--nzil-film-travel) + 100svh + var(--nzil-intro-hold));
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero-pin,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-hero-pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        pointer-events: none;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-hero {
+        position: absolute;
+        top: var(--nzil-hero-frame-y);
+        left: var(--nzil-hero-frame-x);
+        width: calc(100% - 2 * var(--nzil-hero-frame-x));
+        height: calc(100svh - 2 * var(--nzil-hero-frame-y));
+        transform-origin: top left;
+        pointer-events: auto;
+    }
+
+    /* Keep the intro anchor at the landing point. Contain the panel's negative
+       margin so its sticky range starts and ends with the film rail. */
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro {
+        margin-top: calc(-100svh - var(--nzil-intro-hold));
+        display: flow-root;
+        padding: 0;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro::after,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro::after {
+        content: "";
+        display: block;
+        height: calc(var(--nzil-film-travel) + var(--nzil-intro-hold));
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro > .nzil-container,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro > .nzil-container {
+        position: sticky;
+        top: 0;
+        margin-top: calc(-1 * var(--nzil-film-travel));
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        /* Center the video and copy below the header. Leave room for the title on short screens. */
+        grid-template-rows: minmax(min-content,1fr) auto minmax(24px,1fr);
+        height: 100svh;
+        min-height: min-content;
+        padding-top: calc(var(--nzil-docked-top) + var(--nzil-bar-height));
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-heading,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-heading {
+        align-self: end;
+        max-width: 1120px;
+        margin: 24px auto clamp(24px,4svh,42px);
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-display,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-display {
+        font-size: clamp(38px,min(4.2vw,6.2svh),64px);
+        line-height: 1.08;
+        letter-spacing: -.05em;
+        font-weight: 450;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-heading br,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-heading br {
+        display: none;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-layout,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-layout {
+        display: grid;
+        --nzil-intro-square: min(440px,max(240px,calc(100svh - 290px)));
+        --nzil-intro-gap: clamp(32px,5.5vw,78px);
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        align-items: center;
+        gap: var(--nzil-intro-gap);
+        max-width: calc(2 * var(--nzil-intro-square) + var(--nzil-intro-gap));
+        margin-inline: auto;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-film-slot,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-film-slot {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        max-width: 440px;
+        justify-self: end;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-copy,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-copy {
+        align-self: center;
+        margin: 0;
+        text-align: left;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-brand-statement,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-brand-statement {
+        margin: 0;
+        font-size: clamp(23px,3.1svh,34px);
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-intro-subtitle,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-intro-subtitle {
+        margin: 18px 0 0;
+        font-size: clamp(19px,2.6svh,26px);
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-lead,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-lead {
+        margin: 14px 0 0;
+        font-size: clamp(15px,1.8svh,18px);
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-button-group,
+    html.nzil-intro-scroll-lock .nzil-home-hero .nzil-hero-stage .nzil-button-group {
+        justify-content: flex-start;
+        gap: 16px;
+        margin-top: 22px;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero-media {
+        transform-origin: center;
+        overflow: visible;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced :is(.nzil-hero-poster,.nzil-hero-video) {
+        inset: auto;
+        top: 50%;
+        left: 50%;
+        width: var(--nzil-source-width,100%);
+        height: var(--nzil-source-height,100%);
+        max-width: none;
+        max-height: none;
+        transform: translate(-50%,-50%);
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero-poster {
+        object-fit: contain;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero-bottom {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        display: block;
+        transform: none;
+        pointer-events: none;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero-controls {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        transform-origin: bottom right;
+        pointer-events: auto;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced :is(.nzil-intro-heading,.nzil-intro-copy) {
+        opacity: 0;
+        transform: translate3d(0,16px,0);
+        transition: none !important;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced :is(.nzil-hero,.nzil-hero-media,.nzil-hero-controls) {
+        transition: none !important;
+    }
+
+    .nzil-home-hero .is-scroll-enhanced .nzil-hero-overlay {
+        transition: none !important;
+    }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+
+    .nzil-home-hero [data-nzil-motion]:is(:focus-visible,:focus-within) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        clip-path: none;
+    }
+}
+
+@media (prefers-reduced-motion:reduce),print {
+
+    .nzil-home-hero .nzil-hero-scope *, .nzil-home-hero .nzil-hero-scope *::before, .nzil-home-hero .nzil-hero-scope *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .nzil-home-hero .nzil-hero-rail {
+        height: auto !important;
+    }
+
+    .nzil-home-hero .nzil-hero-pin {
+        position: relative !important;
+        height: auto !important;
+    }
+
+    .nzil-home-hero .nzil-hero {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        transform: none !important;
+        border-radius: var(--nzil-hero-frame-radius) !important;
+    }
+
+    .nzil-home-hero .nzil-intro {
+        margin-top: 0 !important;
+    }
+
+    .nzil-home-hero .nzil-intro-film-slot {
+        display: none !important;
+    }
+
+    .nzil-home-hero [data-nzil-motion] {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+
+    .nzil-home-hero .nzil-hero {
+        height: 56vw !important;
+    }
+}
+
+.nzil-home-hero .nzil-hero-scope {
+    word-wrap: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* ============================================================
+
+   03 — CAMPAIGN SERIES
+
+   ============================================================ */
+
+.nzil-home-campaigns, .nzil-home-campaigns > .inner, .nzil-home-campaigns .c-row, .nzil-home-campaigns .c-row > .inner, .nzil-home-campaigns .c-column, .nzil-home-campaigns .c-column > .inner, .nzil-home-campaigns .c-custom-code, .nzil-home-campaigns .c-custom-code > .inner {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+}
+
+.nzil-home-campaigns .nzil-campaign-scope *, .nzil-home-campaigns .nzil-campaign-scope *::before, .nzil-home-campaigns .nzil-campaign-scope *::after {
+    box-sizing: border-box;
+}
+
+.nzil-home-campaigns [hidden] {
+    display: none !important;
+}
+
+.nzil-home-campaigns :is(h1,h2,h3,p,figure,address) {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+}
+
+.nzil-home-campaigns .nzil-campaign-scope a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nzil-home-campaigns .nzil-campaign-scope button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.nzil-home-campaigns :is(a,button) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nzil-home-campaigns :focus-visible {
+    outline: 3px solid #267b9d;
+    outline-offset: 4px;
+}
+
+.nzil-home-campaigns .nzil-campaign-scope img {
+    display: block;
+    max-width: 100%;
+}
+
+.nzil-home-campaigns .nzil-campaign-scope svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.nzil-home-campaigns .nzil-container {
+    width: calc(100% - 2 * var(--nzil-gutter));
+    max-width: var(--nzil-max-width);
+    margin-inline: auto;
+}
+
+.nzil-home-campaigns .nzil-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--nzil-primary);
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 650;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.nzil-home-campaigns :is(section,article)[id] {
+    scroll-margin-top: 105px;
+}
+
+.nzil-home-campaigns .nzil-section-heading > div {
+    max-width: 850px;
+    min-width: 0;
+}
+
+.nzil-home-campaigns .nzil-heading span {
+    color: #68757c;
+}
+
+.nzil-home-campaigns .nzil-section-heading > .nzil-button {
+    flex-shrink: 0;
+}
+
+.nzil-home-campaigns :is(.nzil-campaigns,.nzil-information) {
+    background: #f5f5f7;
+}
+
+.nzil-home-campaigns .nzil-media-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #ffffffed;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px #102b3a0d, 0 1px 3px #102b3a08;
+    scroll-snap-align: start;
+}
+
+.nzil-home-campaigns .nzil-media-content .nzil-text-link {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.nzil-home-campaigns .nzil-carousel-bottom {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.nzil-home-campaigns .nzil-carousel-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.nzil-home-campaigns .nzil-carousel-controls button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.nzil-home-campaigns .nzil-campaign-track {
+    grid-auto-columns: calc((100% - 2 * 20px)/3);
+}
+
+.nzil-home-campaigns .nzil-campaign-art::before {
+    content: "";
+    position: absolute;
+    width: 88%;
+    aspect-ratio: 1;
+    right: -24%;
+    bottom: -60%;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: .35;
+    box-shadow: 0 0 0 32px rgba(255,255,255,.06),0 0 0 64px rgba(255,255,255,.04);
+}
+
+.nzil-home-campaigns .nzil-campaign-art-2 {
+    background: #226b89;
+}
+
+.nzil-home-campaigns .nzil-campaign-art-3 {
+    background: linear-gradient(140deg,#e5eef1,#b1cbd5);
+    color: #102b3a;
+}
+
+.nzil-home-campaigns .nzil-campaign-mark {
+    position: relative;
+    font-size: clamp(30px,3.7vw,54px);
+    font-weight: 550;
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    max-width: 12ch;
+}
+
+.nzil-home-campaigns .nzil-campaign-index {
+    position: relative;
+    line-height: 1;
+    font-size: 12px;
+    letter-spacing: .15em;
+    font-weight: 600;
+}
+
+.nzil-home-campaigns :is(.nzil-facts,.nzil-section) {
+    --nzil-max-width: 1600px;
+    --nzil-gutter: clamp(24px,3.8vw,64px);
+}
+
+.nzil-home-campaigns .nzil-reveal, .nzil-home-campaigns .nzil-reveal.is-visible {
+    animation: none;
+    opacity: 1;
+    translate: none;
+}
+
+.nzil-home-campaigns .nzil-section {
+    color: var(--nzil-text);
+    padding: clamp(56px,6.6vw,112px) 0;
+    background: #fff;
+}
+
+.nzil-home-campaigns .nzil-heading {
+    text-wrap: balance;
+    font-size: clamp(36px,3.35vw,60px);
+    font-weight: 450;
+    line-height: 1.08;
+    letter-spacing: -.05em;
+}
+
+.nzil-home-campaigns .nzil-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 0 clamp(26px,3.2vw,48px);
+    margin-bottom: clamp(24px,3vw,44px);
+}
+
+.nzil-home-campaigns .nzil-section-heading p {
+    max-width: 650px;
+    color: var(--nzil-muted);
+    font-size: clamp(15px,1.15vw,18px);
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.nzil-home-campaigns .nzil-editorial-heading {
+    border-bottom: 1px solid var(--nzil-line);
+    padding-bottom: 22px;
+}
+
+.nzil-home-campaigns .nzil-carousel {
+    display: grid;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    scrollbar-color: #b7c3c8 transparent;
+    margin-inline: -3px;
+    grid-auto-columns: calc((100% - 2 * var(--nzil-editorial-gap))/3);
+    gap: var(--nzil-editorial-gap);
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: auto;
+    scrollbar-width: thin;
+    padding: 4px 2px 12px;
+    margin: 0;
+    scroll-padding-inline: 2px;
+  /* Equal card heights keep episode statuses aligned across different text lengths. */
+    align-items: stretch;
+}
+
+.nzil-home-campaigns .nzil-campaign-art {
+    position: relative;
+    margin-bottom: -12%;
+    flex-direction: column;
+    color: #fff;
+    justify-content: flex-end;
+    gap: 12px;
+    border-radius: 0;
+    overflow: hidden;
+    isolation: isolate;
+    display: block;
+    min-height: 0;
+    aspect-ratio: 4/4.25;
+    padding: 0;
+    background: #e5edf0;
+}
+
+.nzil-home-campaigns .nzil-campaign-art.has-photo > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    object-fit: cover;
+}
+
+.nzil-home-campaigns .nzil-campaign-art.has-photo::before {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    z-index: -1;
+    background: linear-gradient(180deg,rgba(8,25,36,.48),rgba(8,25,36,.16) 35%,rgba(8,25,36,.88));
+    content: none;
+}
+
+.nzil-home-campaigns .nzil-campaign-preview-label {
+    position: absolute;
+    border-radius: 30px;
+    z-index: 1;
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    background: rgba(255,255,255,.95);
+    color: var(--nzil-navy);
+    border: 0;
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    padding: 8px 13px;
+}
+
+.nzil-home-campaigns .nzil-media-content {
+    position: relative;
+    border-radius: 24px 24px 0 0;
+    border-top: 1px solid #ffffffed;
+    background: linear-gradient(155deg, #f3f8fbe8, #fffffffa 33%, white 58%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: clamp(20px,2vw,30px);
+    gap: 8px;
+}
+
+.nzil-home-campaigns .nzil-media-content h3 {
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    font-size: clamp(22px,1.8vw,28px);
+    line-height: 1.17;
+    letter-spacing: -.04em;
+}
+
+.nzil-home-campaigns .nzil-media-content p {
+    color: var(--nzil-muted);
+    font-size: 15px;
+    line-height: 1.5;
+    padding-bottom: 10px;
+}
+
+.nzil-home-campaigns .nzil-category {
+    display: block;
+    line-height: 1.5;
+    color: var(--nzil-primary);
+    font-size: 11px;
+    letter-spacing: .075em;
+    font-weight: 550;
+}
+
+.nzil-home-campaigns .nzil-campaign-status {
+    display: block;
+    margin-top: auto;
+    font-weight: 550;
+    font-size: 12px;
+    color: var(--nzil-primary);
+    background: #edf4f7;
+    padding: 7px 14px;
+    border-radius: 99px;
+}
+
+@supports (grid-template-rows: subgrid) {
+    .nzil-home-campaigns .is-static .nzil-media-card,
+    .nzil-home-campaigns .is-static .nzil-media-content {
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: subgrid;
+        row-gap: 8px;
+    }
+    .nzil-home-campaigns .is-static .nzil-media-card { grid-row: span 5; }
+    .nzil-home-campaigns .is-static .nzil-media-content { grid-row: span 4; }
+    .nzil-home-campaigns .nzil-campaign-status { justify-self: start; }
+}
+
+.nzil-home-campaigns .nzil-carousel-controls button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    line-height: 1;
+    transition: background .2s ease,color .2s ease;
+    background: var(--nzil-navy);
+    border: 0;
+    color: #fff;
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+}
+
+.nzil-home-campaigns .nzil-carousel-controls button:not(:disabled):hover {
+    color: white;
+    background: var(--nzil-primary);
+}
+
+.nzil-home-campaigns .nzil-campaign-scope {
+    --nzil-primary: #226b89;
+    --nzil-primary-hover: #18536c;
+    --nzil-navy: #102b3a;
+    --nzil-sky: #8ccde3;
+    --nzil-text: #1d1d1f;
+    --nzil-grey: #f5f5f7;
+    --nzil-ice: #edf3f5;
+    --nzil-ease: cubic-bezier(.22,1,.36,1);
+    --nzil-gutter: clamp(24px,4vw,64px);
+    --nzil-max-width: 1280px;
+    --nzil-hero-frame-x: clamp(12px,1vw,22px);
+    --nzil-hero-frame-y: 22px;
+    --nzil-hero-frame-radius: 36px;
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--nzil-text);
+    font: 400 17px/1.6 Geist,Arial,sans-serif;
+    text-align: left;
+    overflow-x: clip;
+    overflow-y: visible;
+    -webkit-font-smoothing: antialiased;
+    --nzil-muted: #62686c;
+    --nzil-editorial-radius: clamp(18px,1.7vw,28px);
+    --nzil-line: #d6dadd;
+    --nzil-editorial-gap: clamp(16px,1.4vw,24px);
+    --nzil-motion-ready: 1;
+    --nzil-motion-ease: cubic-bezier(.22,1,.36,1);
+    --nzil-motion-rise: 36px;
+    --nzil-motion-side: 28px;
+    --nzil-motion-mask-radius: var(--nzil-editorial-radius,24px);
+}
+
+.nzil-home-campaigns .nzil-carousel-controls button svg {
+    width: 19px;
+    height: 19px;
+    pointer-events: none;
+}
+
+.nzil-home-campaigns .nzil-campaigns {
+    background: radial-gradient(ellipse at 8% 40%, #e6f1f7, transparent 54%), #f5f5f7;
+    padding: clamp(48px,6vw,96px) 0 clamp(48px,6vw,96px);
+}
+
+.nzil-home-campaigns .nzil-placeholder-art::before {
+    content: none;
+}
+
+.nzil-home-campaigns .nzil-placeholder-inner svg {
+    width: 54px;
+    height: 54px;
+    stroke-width: 1.25;
+}
+
+.nzil-home-campaigns .nzil-placeholder-inner span {
+    font-size: 10px;
+    letter-spacing: .14em;
+    font-weight: 550;
+    line-height: 1.4;
+}
+
+.nzil-home-campaigns .nzil-campaign-art.nzil-placeholder-art {
+    aspect-ratio: 4/3;
+    flex: none;
+    min-height: 0;
+    background: #102b3a;
+    color: white;
+    isolation: isolate;
+    position: relative;
+    display: grid;
+    grid-template: minmax(0,1fr) / minmax(0,1fr);
+    place-content: stretch;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 0 -12%;
+    padding: 0 0 12%;
+}
+
+.nzil-home-campaigns .nzil-placeholder-art .nzil-preview-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: .68;
+}
+
+.nzil-home-campaigns .nzil-placeholder-inner {
+    text-shadow: 0 1px 5px #081c29;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+}
+
+.nzil-home-campaigns > .inner {
+    min-width: 0;
+    max-width: none;
+}
+
+.nzil-home-campaigns {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    position: relative;
+}
+
+.nzil-home-campaigns .nzil-campaign-site {
+    isolation: isolate;
+}
+
+@keyframes nzil-content-enter {
+
+    from {
+        opacity: .55;
+        translate: 0 16px
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0
+    }
+}
+
+@keyframes nzil-motion-rise {
+
+    from {
+        opacity: 0;
+        transform: translateY(var(--nzil-motion-rise))
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-masked {
+
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+        clip-path: inset(100% 0 -12px 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        clip-path: inset(0 -8px -12px -8px);
+    }
+}
+
+@keyframes nzil-motion-fade {
+
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes nzil-motion-curtain {
+
+    from {
+        opacity: .25;
+        transform: translateY(22px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-side {
+
+    from {
+        opacity: .25;
+        transform: translateX(22px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-wing-left {
+
+    from {
+        opacity: 0;
+        transform: translateX(calc(-1 * var(--nzil-motion-side)))
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-wing-right {
+
+    from {
+        opacity: 0;
+        transform: translateX(var(--nzil-motion-side))
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-left {
+
+    from {
+        opacity: 0;
+        transform: translateX(calc(-1 * var(--nzil-motion-side)))
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-zoom {
+
+    from {
+        transform: scale(1.09)
+    }
+
+    to {
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-logo {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.94)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes nzil-motion-count {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        clip-path: inset(100% -4px -8px -4px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        clip-path: inset(0 -4px -8px -4px)
+    }
+}
+
+@media (min-width:1600px) {
+
+    .nzil-home-campaigns .nzil-campaign-scope {
+        --nzil-max-width: 1380px;
+    }
+}
+
+@media (min-width:701px) and (max-width:1024px) {
+
+    .nzil-home-campaigns .nzil-campaigns {
+        padding-top: clamp(34px,4.5vw,46px);
+    }
+}
+
+@media (max-width:1000px) {
+
+    .nzil-home-campaigns :is(.nzil-carousel,.nzil-campaign-track) {
+        grid-auto-columns: calc((100% - 20px)/2);
+    }
+
+    .nzil-home-campaigns .nzil-campaign-art {
+        min-height: 220px;
+    }
+
+    .nzil-home-campaigns .nzil-carousel {
+        grid-auto-columns: calc((100% - var(--nzil-editorial-gap))/2);
+    }
+}
+
+@media (max-width:900px),(pointer:coarse) {
+
+    .nzil-home-campaigns .nzil-campaign-scope {
+        --nzil-hero-frame-x: clamp(14px,3.2vw,32px);
+        --nzil-hero-frame-y: 16px;
+        --nzil-hero-frame-radius: 28px;
+    }
+}
+
+@media (max-width:720px) {
+
+    .nzil-home-campaigns .nzil-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+}
+
+@media (max-width:640px) {
+
+    .nzil-home-campaigns :is(.nzil-carousel,.nzil-campaign-track) {
+        grid-auto-columns: min(88%,360px);
+        gap: 14px;
+    }
+
+    .nzil-home-campaigns .nzil-campaign-art {
+        min-height: 210px;
+    }
+
+    .nzil-home-campaigns .nzil-campaign-scope {
+        --nzil-gutter: 22px;
+        --nzil-hero-frame-x: 12px;
+        --nzil-hero-frame-y: 12px;
+        --nzil-hero-frame-radius: 24px;
+        --nzil-editorial-radius: 22px;
+    }
+
+    .nzil-home-campaigns :is(.nzil-facts,.nzil-section) {
+        --nzil-gutter: 22px;
+    }
+
+    .nzil-home-campaigns .nzil-section {
+        padding: 48px 0;
+    }
+
+    .nzil-home-campaigns .nzil-carousel {
+        grid-auto-columns: min(86%,360px);
+        gap: 14px;
+    }
+
+    .nzil-home-campaigns .nzil-heading {
+        font-size: clamp(34px,9vw,45px);
+    }
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-container {
+        min-width: 0;
+    }
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-carousel:not(.is-static) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        grid-auto-columns: 100%;
+        gap: 14px;
+        padding: 0 0 6px;
+        margin: 0;
+        scroll-padding-inline: 0;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        overscroll-behavior-x: contain;
+    }
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-carousel::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-carousel:not(.is-static) .nzil-media-card {
+        width: 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-carousel-bottom {
+        margin-top: 14px;
+    }
+
+}
+
+@media (max-width:640px),(pointer:coarse) {
+
+    .nzil-home-campaigns .nzil-campaign-scope {
+        --nzil-motion-rise: 20px;
+        --nzil-motion-side: 12px;
+    }
+}
+
+@media (hover:hover) {
+
+    .nzil-home-campaigns .nzil-reveal.is-visible {
+        animation: nzil-content-enter .75s var(--nzil-ease) both;
+    }
+}
+
+@media screen {
+
+    .nzil-home-campaigns :is(.nzil-campaigns,.nzil-information) .nzil-carousel {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior: auto;
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+        touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .nzil-home-campaigns :is(.nzil-campaigns,.nzil-information) .nzil-media-card {
+        scroll-snap-align: none;
+        scroll-snap-stop: normal;
+        min-width: 0;
+    }
+
+    .nzil-home-campaigns :is(.nzil-campaigns,.nzil-information) .nzil-carousel.is-static {
+        overflow: visible;
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        grid-template-columns: repeat(var(--nzil-track-columns,3),minmax(0,1fr));
+    }
+
+    .nzil-home-campaigns :is(.nzil-campaign-art,.nzil-media-image,.nzil-cap-photo,.nzil-brand-spread figure) {
+        overflow: hidden;
+    }
+
+    .nzil-home-campaigns :is(.nzil-campaign-art,.nzil-media-image,.nzil-cap-photo,.nzil-brand-spread figure) img {
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+
+    .nzil-home-campaigns .nzil-reveal, .nzil-home-campaigns .nzil-reveal.is-visible {
+        animation: none;
+        translate: none;
+        opacity: 1;
+    }
+}
+
+@supports (overflow:clip) {
+
+    .nzil-home-campaigns :is(.nzil-campaign-art,.nzil-media-image,.nzil-cap-photo,.nzil-brand-spread figure) {
+        overflow: clip;
+    }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+
+    .nzil-home-campaigns [data-nzil-motion].nzil-motion-pending:not([data-nzil-motion="backdrop"]) {
+        opacity: 0;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion].nzil-motion-entered {
+        animation-duration: var(--nzil-motion-duration,900ms);
+        animation-timing-function: var(--nzil-motion-ease);
+        animation-delay: var(--nzil-motion-delay,0ms);
+        animation-fill-mode: backwards;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="cards"].nzil-motion-entered {
+        animation-name: nzil-motion-fade;
+        animation-timing-function: ease-in-out;
+        --nzil-motion-duration: 1050ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="rise"].nzil-motion-entered {
+        animation-name: nzil-motion-rise;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="masked"].nzil-motion-entered {
+        animation-name: nzil-motion-masked;
+        --nzil-motion-duration: 1150ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="fade"].nzil-motion-entered {
+        animation-name: nzil-motion-fade;
+        --nzil-motion-duration: 700ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="curtain"].nzil-motion-entered {
+        animation-name: nzil-motion-curtain;
+        --nzil-motion-duration: 1250ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="side"].nzil-motion-entered {
+        animation-name: nzil-motion-side;
+        --nzil-motion-duration: 1300ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="wing-left"].nzil-motion-entered {
+        animation-name: nzil-motion-wing-left;
+        --nzil-motion-duration: 1200ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="wing-right"].nzil-motion-entered {
+        animation-name: nzil-motion-wing-right;
+        --nzil-motion-duration: 1200ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="left"].nzil-motion-entered {
+        animation-name: nzil-motion-left;
+        --nzil-motion-duration: 1000ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="logo"].nzil-motion-entered {
+        animation-name: nzil-motion-logo;
+        --nzil-motion-duration: 850ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="count"].nzil-motion-entered {
+        animation-name: nzil-motion-count;
+        --nzil-motion-duration: 950ms;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion="backdrop"].nzil-motion-entered {
+        animation-name: nzil-motion-zoom;
+        --nzil-motion-duration: 2000ms;
+    }
+
+    .nzil-home-campaigns :is([data-nzil-motion="curtain"],[data-nzil-motion="side"],[data-nzil-motion="wing-left"],[data-nzil-motion="wing-right"]).nzil-motion-entered > img {
+        animation: nzil-motion-zoom 1550ms var(--nzil-motion-ease) var(--nzil-motion-delay,0ms) backwards;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion]:is(:focus-visible,:focus-within) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        clip-path: none;
+    }
+
+    .nzil-home-campaigns :is([data-nzil-motion="curtain"],[data-nzil-motion="side"],[data-nzil-motion="wing-left"],[data-nzil-motion="wing-right"]).nzil-motion-entered>img {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion:reduce),print {
+
+    .nzil-home-campaigns .nzil-campaign-scope *, .nzil-home-campaigns .nzil-campaign-scope *::before, .nzil-home-campaigns .nzil-campaign-scope *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .nzil-home-campaigns [data-nzil-motion] {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        animation: none !important;
+    }
+}
+
+/* Tablet campaign layout: show every episode, no sideways scrolling.
+
+   Phones keep native swipe cards; desktop retains its three-column layout. */
+
+@media screen and (min-width:701px) and (max-width:1199px) {
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-carousel,
+
+  .nzil-home-campaigns .nzil-campaigns .nzil-carousel.is-static {
+        display: grid;
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        align-items: stretch;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        overflow: visible;
+        scroll-snap-type: none;
+        touch-action: auto;
+    }
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-carousel-bottom {
+        display: none;
+    }
+}
+
+@media screen and (min-width:1001px) and (max-width:1199px) {
+
+    .nzil-home-campaigns .nzil-campaigns .nzil-carousel,
+
+  .nzil-home-campaigns .nzil-campaigns .nzil-carousel.is-static {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media print {
+
+    .nzil-home-campaigns .nzil-carousel {
+        display: grid;
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        overflow: visible;
+    }
+
+    .nzil-home-campaigns .nzil-carousel-controls {
+        display: none !important;
+    }
+}
+
+.nzil-home-campaigns .nzil-campaign-scope {
+    word-wrap: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* ==========================================================
+   04 — NZIL GLOBAL FOOTER V8.0 | OWN RESPONSIVE CONTAINER
+   GHL section class: nzil-global-footer
+   Custom HTML container: .nzil-footer-container
+   Footer content root: #nzil-global-footer
+   Retains the V6.6 visual sizing and responsive layouts.
+   ========================================================== */
+
+/* GHL host: neutralise only the generated wrappers that contain our footer.
+   The section contains one row, one column and one custom code element.
+   Do not apply this reset to the homepage header, hero or campaign. */
+.nzil-global-footer,
+.nzil-global-footer :is(.inner, .c-row, .c-column, .c-custom-code):has(#nzil-global-footer) {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    container-type: normal !important;
+    will-change: auto !important;
+}
+
+/* Our own HTML wrapper is the sole named footer query container.
+   Its full available width is established before the footer is laid out. */
+.nzil-footer-container {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    container: nzil-footer / inline-size;
+}
+
+/* 01. COMPONENT SETTINGS AND TYPOGRAPHY */
+
+#nzil-global-footer {
+    --nzil-footer-bg: #102b3a;
+    --nzil-footer-text: #edf3f5;
+    --nzil-footer-hover: #65b7d5;
+    --nzil-footer-line: #ffffff3d;
+    --nzil-footer-image: url("https://images.unsplash.com/photo-1595125990010-942f3e5dd3a3?auto=format&fit=crop&w=1600&q=75");
+    --nzil-footer-frame: 32px;
+    --nzil-footer-radius: 28px;
+    --nzil-footer-content: 1480px;
+    --nzil-footer-padding: 48px 58px 22px;
+    --nzil-footer-gap: 64px;
+    --nzil-footer-band: 98px;
+    --nzil-footer-logo: 275px;
+    --nzil-footer-phone-size: 32px;
+    --nzil-footer-phone-line: 37px;
+    --nzil-footer-link-size: 15px;
+    --nzil-footer-link-line: 22px;
+    --nzil-footer-link-gap: 8px;
+    --nzil-footer-icon: 16px;
+    --nzil-footer-circle: 34px;
+    display: block;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--nzil-footer-frame) 16px;
+    border: 0;
+    background: #fff;
+    color: var(--nzil-footer-text);
+    font: 400 17px/27px "Geist", Arial, sans-serif !important;
+    font-synthesis: none;
+    text-align: left;
+    letter-spacing: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+}
+
+#nzil-global-footer,
+#nzil-global-footer *,
+#nzil-global-footer *::before,
+#nzil-global-footer *::after {
+    box-sizing: border-box;
+}
+
+#nzil-global-footer [hidden] {
+    display: none !important;
+}
+
+#nzil-global-footer :is(h3, p, address, button, a, span) {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-style: normal;
+    text-transform: none;
+    color: inherit;
+}
+
+/* 02. FRAME AND AUCKLAND SKYLINE */
+
+#nzil-global-footer #nzil-footer-redesign {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--nzil-footer-radius);
+    overflow: hidden;
+    background: var(--nzil-footer-bg);
+}
+
+#nzil-global-footer .nzil-footer {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: var(--nzil-footer-padding);
+    border: 0;
+    border-radius: inherit;
+    background-color: var(--nzil-footer-bg);
+    background-image: linear-gradient(180deg, rgba(9,29,41,.72), rgba(9,29,41,.80) 60%, rgba(9,29,41,.94)),
+        var(--nzil-footer-image);
+    background-position: center 55%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--nzil-footer-text);
+    text-shadow: 0 1px 5px #000000a6;
+}
+
+#nzil-global-footer .nzil-footer > :is(.nzil-footer-photo, .nzil-footer-shade, .nzil-footer-landscape) {
+    display: none !important;
+}
+
+/* 03. LINKS AND KEYBOARD FOCUS */
+
+#nzil-global-footer a {
+    display: block;
+    max-width: 100%;
+    color: inherit;
+    background: none;
+    text-decoration: none !important;
+    overflow-wrap: anywhere;
+    transition: color 220ms ease;
+}
+
+#nzil-global-footer :is(a, button) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#nzil-global-footer :is(a, button):focus-visible {
+    outline: 3px solid #8ccde3;
+    outline-offset: 4px;
+}
+
+#nzil-global-footer .nzil-footer :is(a, button):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    color: var(--nzil-footer-hover);
+}
+
+/* 04. THREE-COLUMN DESKTOP LAYOUT */
+
+#nzil-global-footer .nzil-footer-grid,
+#nzil-global-footer .nzil-footer-bottom {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    max-width: var(--nzil-footer-content);
+    margin: 0 auto;
+    padding: 0;
+}
+
+#nzil-global-footer .nzil-footer-grid {
+    grid-template-columns: minmax(0, 450px) minmax(0, 452px) minmax(0, 450px);
+    align-items: start;
+    column-gap: var(--nzil-footer-gap);
+}
+
+#nzil-global-footer :is(.nzil-footer-brand, .nzil-footer-nav) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    gap: var(--nzil-footer-link-gap);
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+#nzil-global-footer .nzil-footer-nav:nth-child(2) {
+    justify-self: center;
+}
+
+#nzil-global-footer .nzil-footer-nav:nth-child(3) {
+    justify-self: end;
+}
+
+/* 05. LOGO AND CONTACT DETAILS */
+
+#nzil-global-footer .nzil-footer-brand > .nzil-footer-logo {
+    display: flex;
+    align-items: center;
+    width: var(--nzil-footer-logo);
+    max-width: 100%;
+    height: var(--nzil-footer-band);
+    margin: 0 0 8px -18px;
+    line-height: 0;
+}
+
+#nzil-global-footer .nzil-footer-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+#nzil-global-footer .nzil-footer-brand > .nzil-footer-phone {
+    color: #fff;
+    font-size: var(--nzil-footer-phone-size);
+    font-weight: 450;
+    line-height: var(--nzil-footer-phone-line);
+    letter-spacing: -1px;
+}
+
+#nzil-global-footer .nzil-footer-brand > a:not(.nzil-footer-phone, .nzil-footer-logo),
+#nzil-global-footer .nzil-footer-brand address {
+    font-size: var(--nzil-footer-link-size);
+    font-weight: 400;
+    line-height: var(--nzil-footer-link-line);
+}
+
+#nzil-global-footer .nzil-footer-brand address {
+    margin-top: 3px;
+    color: inherit;
+}
+
+/* 06. EXPLORE NZIL AND IMMIGRATION SERVICES */
+
+#nzil-global-footer .nzil-footer-nav > h3 {
+    display: flex;
+    align-items: center;
+    min-height: var(--nzil-footer-band);
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 22px;
+}
+
+#nzil-global-footer .nzil-footer-nav > a {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--nzil-footer-link-line);
+    font-size: var(--nzil-footer-link-size);
+    font-weight: 400;
+    line-height: var(--nzil-footer-link-line);
+    white-space: normal;
+}
+
+/* 07. SOCIAL LINKS */
+
+#nzil-global-footer .nzil-footer-follow {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#nzil-global-footer .nzil-footer-follow > h3 {
+    margin: 0 0 8px;
+    color: var(--nzil-footer-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+#nzil-global-footer .nzil-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#nzil-global-footer .nzil-footer-social a {
+    display: grid;
+    place-items: center;
+    width: var(--nzil-footer-circle);
+    height: var(--nzil-footer-circle);
+    color: #fff;
+    border: 1px solid var(--nzil-footer-line);
+    border-radius: 999px;
+    background: #ffffff0d;
+    transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+#nzil-global-footer .nzil-footer-social a[aria-disabled="true"] {
+    opacity: .58;
+    cursor: not-allowed;
+}
+
+#nzil-global-footer .nzil-footer-social a:not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    color: #fff;
+    background-color: #226b89;
+    border-color: #8ccde3;
+}
+
+#nzil-global-footer .nzil-footer-social svg {
+    display: block;
+    width: var(--nzil-footer-icon);
+    height: var(--nzil-footer-icon);
+    flex-shrink: 0;
+}
+
+#nzil-global-footer .nzil-footer-social a[aria-label="Facebook"] svg path {
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+#nzil-global-footer .nzil-footer-social a:is([aria-label="LinkedIn"], [aria-label="TikTok"]) svg path {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* 08. COPYRIGHT, LEGAL LINKS AND BACK TO TOP */
+
+#nzil-global-footer .nzil-footer-bottom {
+    grid-template-columns: minmax(0, 740px) max-content minmax(0, 740px);
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 28px;
+    padding-top: 15px;
+    border-top: 1px solid var(--nzil-footer-line);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+#nzil-global-footer .nzil-footer-bottom > p,
+#nzil-global-footer .nzil-footer-legal a {
+    font-size: inherit;
+    font-weight: 400;
+    line-height: inherit;
+}
+
+#nzil-global-footer .nzil-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-self: center;
+    gap: 8px 16px;
+    width: max-content;
+    max-width: 100%;
+}
+
+#nzil-global-footer .nzil-footer-legal a {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+}
+
+#nzil-global-footer .nzil-back-to-top {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    text-shadow: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 220ms ease;
+}
+
+#nzil-global-footer .nzil-back-to-top svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* 09. COMPACT DESKTOP */
+
+@container nzil-footer (max-width: 1599px) {
+    #nzil-global-footer {
+        --nzil-footer-padding: 44px 48px 22px;
+        --nzil-footer-gap: 56px;
+        --nzil-footer-phone-size: 29px;
+        --nzil-footer-phone-line: 34px;
+    }
+}
+
+@container nzil-footer (max-width: 1280px) {
+    #nzil-global-footer {
+        --nzil-footer-content: 1200px;
+        --nzil-footer-padding: 36px 38px 22px;
+        --nzil-footer-gap: 44px;
+        --nzil-footer-phone-size: 24px;
+        --nzil-footer-phone-line: 28px;
+    }
+
+    #nzil-global-footer .nzil-footer-grid > .nzil-footer-nav {
+        justify-self: stretch;
+    }
+}
+
+/* 10. TABLET COPYRIGHT AND TOUCH TARGET */
+
+@container nzil-footer (max-width: 1100px) {
+    #nzil-global-footer {
+        --nzil-footer-gap: 36px;
+        --nzil-footer-padding: 36px 32px 22px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom {
+        column-gap: 8px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom > p {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    #nzil-global-footer .nzil-footer-legal {
+        grid-column: 2;
+    }
+
+    #nzil-global-footer .nzil-back-to-top {
+        grid-column: 3;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid var(--nzil-footer-line);
+        border-radius: 999px;
+        font-size: 13px;
+        line-height: 16px;
+    }
+}
+
+/* 11. TWO-COLUMN TABLET FOOTER */
+
+@container nzil-footer (max-width: 900px) {
+    #nzil-global-footer {
+        --nzil-footer-frame: 24px;
+        --nzil-footer-padding: 30px 26px 20px;
+        --nzil-footer-gap: 28px;
+        --nzil-footer-logo: 258px;
+        --nzil-footer-band: 92px;
+        --nzil-footer-phone-size: 23px;
+        --nzil-footer-phone-line: 27px;
+        --nzil-footer-link-size: 14px;
+        --nzil-footer-link-line: 21px;
+        --nzil-footer-link-gap: 7px;
+        --nzil-footer-circle: 44px;
+        --nzil-footer-icon: 18px;
+    }
+
+    #nzil-global-footer .nzil-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 450px));
+        row-gap: 30px;
+    }
+
+    #nzil-global-footer .nzil-footer-brand {
+        grid-column: 1 / -1;
+        align-items: center;
+        text-align: center;
+    }
+
+    #nzil-global-footer .nzil-footer-brand > .nzil-footer-logo {
+        margin: 0 auto 12px;
+    }
+
+    #nzil-global-footer .nzil-footer-logo img {
+        object-position: center;
+    }
+
+    #nzil-global-footer .nzil-footer-follow {
+        margin-top: 16px;
+    }
+
+    #nzil-global-footer .nzil-footer-social {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav > h3 {
+        min-height: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 21px;
+    }
+}
+
+/* 12. PHONE */
+
+@container nzil-footer (max-width: 640px) {
+    #nzil-global-footer {
+        --nzil-footer-image: url("https://images.unsplash.com/photo-1595125990010-942f3e5dd3a3?auto=format&fit=crop&w=960&q=72");
+        --nzil-footer-frame: 12px;
+        --nzil-footer-radius: 24px;
+        --nzil-footer-padding: 40px 22px 24px;
+        --nzil-footer-gap: 18px;
+        --nzil-footer-phone-size: 26px;
+        --nzil-footer-phone-line: 30px;
+        --nzil-footer-link-gap: 8px;
+        padding-bottom: 12px;
+    }
+
+    #nzil-global-footer .nzil-footer {
+        background-image: linear-gradient(180deg, rgba(9,29,41,.82), rgba(9,29,41,.88) 65%, rgba(9,29,41,.97)),
+            var(--nzil-footer-image);
+        background-position: 60% center;
+    }
+
+    #nzil-global-footer .nzil-footer-brand > .nzil-footer-logo {
+        margin-bottom: 8px;
+    }
+
+    #nzil-global-footer .nzil-footer-follow {
+        margin-top: 12px;
+    }
+
+    #nzil-global-footer .nzil-footer-social {
+        gap: 8px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav {
+        gap: 0;
+        padding-top: 20px;
+        border-top: 1px solid var(--nzil-footer-line);
+    }
+
+    #nzil-global-footer .nzil-footer-nav > h3 {
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 20px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav > a {
+        width: 100%;
+        min-height: 40px;
+        padding: 7px 0;
+        font-size: 13px;
+        line-height: 18px;
+        text-wrap: pretty;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom {
+        /* Wrap the button to a new row before squeezing the legal link. */
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 18px;
+        padding-top: 23px;
+        font-size: 11px;
+        line-height: 17px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom > p {
+        width: 100%;
+    }
+
+    #nzil-global-footer .nzil-footer-legal,
+    #nzil-global-footer .nzil-back-to-top {
+        flex: none;
+    }
+}
+
+/* 13. NARROW PHONE */
+
+@container nzil-footer (max-width: 359px) {
+    #nzil-global-footer {
+        --nzil-footer-logo: 220px;
+        --nzil-footer-band: 78px;
+        --nzil-footer-padding: 40px 19px 24px;
+        --nzil-footer-phone-size: 24px;
+        --nzil-footer-phone-line: 28px;
+    }
+
+    #nzil-global-footer .nzil-footer-nav > a {
+        font-size: 12px;
+    }
+
+    #nzil-global-footer .nzil-footer-bottom {
+        flex-direction: column;
+    }
+
+    #nzil-global-footer .nzil-footer-legal {
+        justify-content: center;
+    }
+}
+
+/* 14. REDUCED MOTION AND PRINT */
+
+@media (prefers-reduced-motion: reduce), print {
+    #nzil-global-footer .nzil-footer a,
+    #nzil-global-footer .nzil-footer button {
+        transition: none !important;
+    }
+}
+
+@media print {
+    #nzil-global-footer .nzil-footer {
+        background: var(--nzil-footer-bg) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* END NZIL GLOBAL FOOTER */
+
+/* Keep the intro's four lines stable when the loader moves to the portal. */
+.nzil-home-header .nzil-loader-stage {
+    font-family: var(--nzil-loader-font, "NZIL Geist Intro"), sans-serif !important;
+    font-weight: 600 !important;
+    font-synthesis: none;
+    font-optical-sizing: none;
+    line-height: 1.08 !important;
+    letter-spacing: -.045em !important;
+    width: max-content;
+    flex-shrink: 0;
+    transition: none !important;
+}
+
+.nzil-home-header .nzil-loader-words,
+.nzil-home-header .nzil-loader-word,
+.nzil-home-header .nzil-loader-initial {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+    white-space: nowrap;
+    transition: none !important;
+}
+
+.nzil-home-header .nzil-brand-loader:not(.is-playing) .nzil-loader-stage {
+    visibility: hidden;
+    opacity: 1;
+}
+
+.nzil-home-header .nzil-brand-loader.is-playing .nzil-loader-stage {
+    visibility: visible;
+}
+/* V5.54 — native hidden gate; applies before and after portal relocation. */
+#nzil-header[data-nzil-header-pending][hidden] {
+    display: none !important;
+}
+
+/* On touch screens and smaller viewports the poster and player share a 16:9 frame. */
+@media screen and (max-width: 1199px),
+       screen and (pointer: coarse),
+       screen and (hover: none) {
+    .nzil-home-hero .nzil-hero-stage .nzil-hero {
+        position: relative !important;
+        inset: auto !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        aspect-ratio: 16 / 9;
+        padding: 0 !important;
+        transform: none !important;
+        overflow: hidden !important;
+        isolation: isolate;
+    }
+
+    .nzil-home-hero .nzil-hero-stage .nzil-hero-media {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        overflow: hidden !important;
+        container-type: normal !important;
+    }
+
+    .nzil-home-hero .nzil-hero-stage .nzil-hero-poster {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        transform: none !important;
+        object-fit: cover;
+        object-position: center;
+        visibility: visible !important;
+        z-index: 0;
+    }
+
+    .nzil-home-hero .nzil-hero-stage iframe.nzil-hero-video {
+        position: absolute !important;
+        inset: auto !important;
+        top: 50% !important;
+        left: 50% !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        display: block;
+        transform: translate(-50%, -50%) !important;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .nzil-home-hero .nzil-hero-stage .nzil-hero-overlay {
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .nzil-home-hero .nzil-hero-stage .nzil-hero-bottom {
+        z-index: 3;
+    }
+}
+
+/* Phone variant. The loader may be moved out of the GHL section at runtime. */
+@media screen and (max-width: 767px) {
+    #nzil-brand-loader {
+        --nzil-brand-loader-duration: 900ms;
+        --nzil-brand-curtain-duration: 450ms;
+    }
+}
+</style></head><body><div class="c-section nzil-home-header"><div class="inner"><div class="c-row"><div class="inner"><div class="c-column"><div class="inner"><div class="c-custom-code"><div class="inner"><!-- GHL Section Custom CSS Class: nzil-home-header -->
+<!-- NZIL HOME HEADER v5.50 -->
+<div class="nzil-header-scope nzil-header-site" id="nzil-home-header">
+  <div aria-hidden="true" class="nzil-brand-loader" hidden id="nzil-brand-loader">
+    <div class="nzil-loader-star"><span></span></div>
+    <div class="nzil-loader-stage">
+      <div class="nzil-loader-words">
+        <div class="nzil-loader-word"><span class="nzil-loader-initial">O</span>NE</div>
+        <div class="nzil-loader-word"><span class="nzil-loader-initial">D</span>ECISION.</div>
+        <div class="nzil-loader-word nzil-loader-focus"><span class="nzil-loader-initial">A</span> LIFETIME</div>
+        <div class="nzil-loader-word"><span class="nzil-loader-initial">A</span>HEAD.</div>
+      </div>
+    </div>
+  </div>
+  <div class="nzil-header-wrap is-overlay">
+    <header class="nzil-header" id="nzil-header" hidden data-nzil-header-pending>
+      <div class="nzil-header-inner">
+        <a aria-label="New Zealand Immigration Law home" class="nzil-brand" href="/">
+          <img alt="" class="nzil-full-logo nzil-logo-dark nzil-header-logo-single" decoding="async" fetchpriority="high" loading="eager" src="https://images.leadconnectorhq.com/image/f_webp/q_90/r_400/u_https://files.leadconnectorhq.com/file/6b1a5a59add0fcd83ca59915/new-zealand-immigration-law-logo-1.png" srcset="https://images.leadconnectorhq.com/image/f_webp/q_90/r_200/u_https://files.leadconnectorhq.com/file/6b1a5a59add0fcd83ca59915/new-zealand-immigration-law-logo-1.png 200w, https://images.leadconnectorhq.com/image/f_webp/q_90/r_400/u_https://files.leadconnectorhq.com/file/6b1a5a59add0fcd83ca59915/new-zealand-immigration-law-logo-1.png 400w, https://images.leadconnectorhq.com/image/f_webp/q_80/r_456/u_https://files.leadconnectorhq.com/file/6b1a5a59add0fcd83ca59915/new-zealand-immigration-law-logo-1.png 456w" sizes="(max-width: 640px) 150px, 190px" width="600" height="200"/>
+        </a>
+        <nav aria-label="Main navigation" class="nzil-nav">
+          <a aria-current="page" href="/">Home</a>
+          <div class="nzil-dropdown nzil-dropdown-mega">
+            <a class="nzil-dropdown-link" href="/visas">Visas</a>
+            <button aria-controls="nzil-visas-menu" aria-expanded="false" aria-label="Toggle Visas submenu" class="nzil-dropdown-toggle" type="button"></button>
+            <div class="nzil-dropdown-menu nzil-mega-menu" hidden id="nzil-visas-menu">
+              <div class="nzil-mega-grid">
+<div class="nzil-mega-column">
+<div class="nzil-mega-card"><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="18" cy="8" r="2.5"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 13a5 5 0 0 1 5 5v2"/></svg><div><span class="nzil-mega-title">Family and Partnership Visas</span>
+<a href="/visas/partner-of-a-worker-visa">Partner of a Worker</a>
+<a href="/visas/partner-of-a-student-visa">Partner of a Student</a>
+<a href="/visas/partner-of-a-new-zealander-visa">Partner of a New Zealander</a>
+<a href="/visas/parent-and-dependent-child-visas">Parent and Dependent Child Visas</a></div></div>
+<div class="nzil-mega-card"><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg><div><span class="nzil-mega-title">Study Visas</span>
+<a href="/visas/international-fee-paying-student-visa">International Fee Paying Student Visa</a>
+<a href="/visas/domestic-student-visas">Domestic Student Visas</a></div></div>
+</div>
+<div class="nzil-mega-column">
+<div class="nzil-mega-card"><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h6v3M3 13h18m-10 0v3h2v-3"/></svg><div><span class="nzil-mega-title">Business and Investment Visas</span>
+<a href="/visas/active-investor-plus-visa">Active Investor Plus Visa</a>
+<a href="/visas/business-investor-visa">Business Investor Visa</a>
+<a href="/visas/entrepreneur-visas">Entrepreneur Visa</a>
+<a href="/visas/global-impact-visa">Global Impact Visa</a></div></div>
+<div class="nzil-mega-card"><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 15h18v3H3zM5 15V12a7 7 0 0 1 5-7m4 0a7 7 0 0 1 5 7v3M10 12V4h4v8"/></svg><div><span class="nzil-mega-title">Work and Residence Visas</span>
+<a href="/visas/accredited-employer-work-visa">Accredited Employer Work Visa</a>
+<a href="/visas/specific-purpose-work-visa">Specific Purpose Work Visa</a>
+<a href="/visas/post-study-work-visa">Post Study Work Visa</a>
+<a href="/visas/straight-to-residence-work-visa">Straight to Residence Work Visa</a>
+<a href="/visas/skilled-migrant-resident-visa">Skilled Migrant Resident Visa</a></div></div>
+</div>
+<div class="nzil-mega-column">
+<div class="nzil-mega-card"><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 6V3h6v3M9 10v7m6-7v7"/></svg><div><span class="nzil-mega-title">Visitor Visas</span>
+<a href="/visas/general-visitor-visa">General Visitor Visa</a>
+<a href="/visas">Special Types of Visitor Visa</a></div></div>
+<div class="nzil-mega-card"><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 11h8m-8 4h8m-8 3h5"/></svg><div><span class="nzil-mega-title">Special Circumstances</span>
+<a href="/visas/reconsideration-requests">Reconsideration Requests</a>
+<a href="/visas/residence-appeals">Residence Appeals</a>
+<a href="/visas/deportation-appeals">Deportation Appeals</a>
+<a href="/visas/section-61-requests">Section 61 Requests</a>
+<a href="/visas/requests-for-ministerial-intervention">Requests for Ministerial Intervention</a></div></div>
+</div>
+</div></div></div>
+          <div class="nzil-dropdown">
+            <a class="nzil-dropdown-link" href="/employer-services">Employer Services</a>
+            <button aria-controls="nzil-employer-menu" aria-expanded="false" aria-label="Toggle Employer Services submenu" class="nzil-dropdown-toggle" type="button"></button>
+            <div class="nzil-dropdown-menu" hidden id="nzil-employer-menu"><a href="/employer-services/work-visa-expertise">Work Visa Expertise</a>
+<a href="/employer-services/job-check-and-labour-market-testing-support">Job Check &amp; Labour Market Testing Support</a>
+<a href="/employer-services/accreditation-guidance">Accreditation Guidance</a></div>
+          </div>
+          <a href="/resources">NZIL resources</a>
+          <a href="/resources">Customer Success Stories</a>
+          <a href="/about">About Us</a>
+          <a href="/contact-us">Contact Us</a>
+        </nav>
+        <div class="nzil-header-actions">
+          <a class="nzil-button nzil-header-payment" href="https://buy.stripe.com/fZe6s45180JsaDm288" rel="noopener noreferrer" target="_blank">Make a Payment</a>
+          <a class="nzil-button nzil-button-primary nzil-header-book" href="/introductory-call">Book a Call</a>
+        </div>
+        <a class="nzil-button nzil-button-primary nzil-mobile-book" href="/introductory-call">Book a Call</a>
+        <button aria-controls="nzil-mobile-menu" aria-expanded="false" aria-label="Open navigation" class="nzil-menu-toggle" type="button"><span></span><span></span></button>
+      </div>
+      <nav aria-label="Mobile navigation" class="nzil-mobile-menu" hidden id="nzil-mobile-menu">
+        <a aria-current="page" href="/">Home</a>
+        <div class="nzil-mobile-group">
+          <div class="nzil-mobile-nav-row">
+            <a href="/visas">Visas</a>
+            <button aria-controls="nzil-mobile-visas-menu" aria-expanded="false" aria-label="Toggle Visas submenu" class="nzil-mobile-sub-toggle" type="button"></button>
+          </div>
+          <div class="nzil-mobile-visa-grid" hidden id="nzil-mobile-visas-menu">
+<details class="nzil-mobile-visa-category"><summary><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="18" cy="8" r="2.5"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 13a5 5 0 0 1 5 5v2"/></svg> Family and Partnership Visas</summary><div><a href="/visas/partner-of-a-worker-visa">Partner of a Worker</a>
+<a href="/visas/partner-of-a-student-visa">Partner of a Student</a>
+<a href="/visas/partner-of-a-new-zealander-visa">Partner of a New Zealander</a>
+<a href="/visas/parent-and-dependent-child-visas">Parent and Dependent Child Visas</a></div></details>
+<details class="nzil-mobile-visa-category"><summary><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg> Study Visas</summary><div><a href="/visas/international-fee-paying-student-visa">International Fee Paying Student Visa</a>
+<a href="/visas/domestic-student-visas">Domestic Student Visas</a></div></details>
+<details class="nzil-mobile-visa-category"><summary><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h6v3M3 13h18m-10 0v3h2v-3"/></svg> Business and Investment Visas</summary><div><a href="/visas/active-investor-plus-visa">Active Investor Plus Visa</a>
+<a href="/visas/business-investor-visa">Business Investor Visa</a>
+<a href="/visas/entrepreneur-visas">Entrepreneur Visa</a>
+<a href="/visas/global-impact-visa">Global Impact Visa</a></div></details>
+<details class="nzil-mobile-visa-category"><summary><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 15h18v3H3zM5 15V12a7 7 0 0 1 5-7m4 0a7 7 0 0 1 5 7v3M10 12V4h4v8"/></svg> Work and Residence Visas</summary><div><a href="/visas/accredited-employer-work-visa">Accredited Employer Work Visa</a>
+<a href="/visas/specific-purpose-work-visa">Specific Purpose Work Visa</a>
+<a href="/visas/post-study-work-visa">Post Study Work Visa</a>
+<a href="/visas/straight-to-residence-work-visa">Straight to Residence Work Visa</a>
+<a href="/visas/skilled-migrant-resident-visa">Skilled Migrant Resident Visa</a></div></details>
+<details class="nzil-mobile-visa-category"><summary><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 6V3h6v3M9 10v7m6-7v7"/></svg> Visitor Visas</summary><div><a href="/visas/general-visitor-visa">General Visitor Visa</a>
+<a href="/visas">Special Types of Visitor Visa</a></div></details>
+<details class="nzil-mobile-visa-category"><summary><svg aria-hidden="true" class="nzil-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 11h8m-8 4h8m-8 3h5"/></svg> Special Circumstances</summary><div><a href="/visas/reconsideration-requests">Reconsideration Requests</a>
+<a href="/visas/residence-appeals">Residence Appeals</a>
+<a href="/visas/deportation-appeals">Deportation Appeals</a>
+<a href="/visas/section-61-requests">Section 61 Requests</a>
+<a href="/visas/requests-for-ministerial-intervention">Requests for Ministerial Intervention</a></div></details>
+</div></div>
+        <div class="nzil-mobile-group">
+          <div class="nzil-mobile-nav-row">
+            <a href="/employer-services">Employer Services</a>
+            <button aria-controls="nzil-mobile-employer-menu" aria-expanded="false" aria-label="Toggle Employer Services submenu" class="nzil-mobile-sub-toggle" type="button"></button>
+          </div>
+          <div class="nzil-mobile-submenu" hidden id="nzil-mobile-employer-menu"><a href="/employer-services/work-visa-expertise">Work Visa Expertise</a>
+<a href="/employer-services/job-check-and-labour-market-testing-support">Job Check &amp; Labour Market Testing Support</a>
+<a href="/employer-services/accreditation-guidance">Accreditation Guidance</a></div>
+        </div>
+        <a href="/resources">NZIL resources</a>
+        <a href="/resources">Customer Success Stories</a>
+        <a href="/about">About Us</a>
+        <a href="/contact-us">Contact Us</a>
+        <div class="nzil-mobile-actions">
+          <a class="nzil-button nzil-button-outline" href="https://buy.stripe.com/fZe6s45180JsaDm288" rel="noopener noreferrer" target="_blank">Make a Payment</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+</div>
+<script>
+/* Header and loader */
+/* NZIL V5.50 — Introductory curtain, floating nav and dropdowns */
+(function(){
+'use strict';
+const root=document.getElementById('nzil-home-header'),loader=document.getElementById('nzil-brand-loader');
+if(!root||!loader||loader.dataset.initialized)return;
+loader.dataset.initialized='true';
+const pendingHeader=root.querySelector('#nzil-header');
+function revealHeader(){
+  if(!pendingHeader)return;
+  pendingHeader.removeAttribute('data-nzil-header-pending');
+  pendingHeader.hidden=false;
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const printMode=matchMedia('print');
+const key='nzil-v49-scroll:'+location.pathname+location.search+location.hash;
+const nav=performance.getEntriesByType('navigation')[0];
+const reload=nav?nav.type==='reload':performance.navigation?.type===1;
+const anchors=['#nzil-intro','#nzil-campaigns'];
+let saved=null,manual=false,restored=false,finished=false,retry=0,safety=0,paintFrame=0;
+let introFont,fontTimer=0;
+const began=performance.now();
+try{if(reload)saved=JSON.parse(sessionStorage.getItem(key)||'null');}catch(_){}
+if(saved&&Number.isFinite(saved.y)&&'scrollRestoration'in history){try{history.scrollRestoration='manual';manual=true;}catch(_){}}
+else saved=null;
+root.dataset.introActive='true';root.dataset.nzilLoaderState='waiting-css';
+const contentRoot=document.getElementById('nzil-home');
+if(contentRoot)contentRoot.dataset.introActive='true';
+
+const scrollLockClass='nzil-intro-scroll-lock';
+let introScrollLocked=!motion.matches&&!printMode.matches;
+const scrollKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End',' ','Spacebar']);
+function blockIntroWheel(e){
+  if(!introScrollLocked||e.ctrlKey)return;
+  if(e.cancelable)e.preventDefault();
+  e.stopImmediatePropagation();
+}
+function blockIntroTouch(e){
+  if(!introScrollLocked||e.touches.length>1)return;
+  if(e.cancelable)e.preventDefault();
+  e.stopImmediatePropagation();
+}
+function blockIntroKeys(e){
+  if(!introScrollLocked||!scrollKeys.has(e.key))return;
+  e.preventDefault();e.stopImmediatePropagation();
+}
+if(introScrollLocked){
+  document.documentElement.classList.add(scrollLockClass);
+  window.addEventListener('wheel',blockIntroWheel,{capture:true,passive:false});
+  window.addEventListener('touchmove',blockIntroTouch,{capture:true,passive:false});
+  window.addEventListener('keydown',blockIntroKeys,true);
+}
+function unlockIntroScroll(){
+  introScrollLocked=false;
+  document.documentElement.classList.remove(scrollLockClass);
+  window.removeEventListener('touchmove',blockIntroTouch,true);
+  window.removeEventListener('keydown',blockIntroKeys,true);
+  window.removeEventListener('wheel',blockIntroWheel,true);
+}
+function save(){
+if(manual&&!restored&&saved)return;
+const y=window.scrollY;let anchor=null,offset=0;
+if(y>0)for(const selector of anchors){const el=document.querySelector(selector);if(!el||el.closest('[hidden]'))continue;const r=el.getBoundingClientRect();if(r.top<=100&&r.bottom>100){anchor=selector;offset=y-(r.top+y);}}
+try{sessionStorage.setItem(key,JSON.stringify({y,anchor,offset}));}catch(_){}
+}
+function restore(){
+if(restored)return;restored=true;
+if(saved){let y=saved.y;
+const el=anchors.includes(saved.anchor)&&document.querySelector(saved.anchor);
+if(el&&!el.closest('[hidden]')&&Number.isFinite(saved.offset))y=el.getBoundingClientRect().top+scrollY+saved.offset;
+window.scrollTo({top:Math.max(0,y),left:0,behavior:'instant'});
+}
+if(manual){try{history.scrollRestoration='auto';}catch(_){}manual=false;}
+}
+window.addEventListener('pagehide',save);
+function releaseBackground(){
+  document.documentElement.setAttribute('data-nzil-home-painted','');
+}
+function stopWaiting(){
+  clearTimeout(retry);
+  window.removeEventListener('nzil:hero-ready',schedule);
+  document.removeEventListener('DOMContentLoaded',schedule);
+}
+function finish(reason){
+if(finished)return;
+finished=true;
+stopWaiting();
+clearTimeout(fontTimer);
+clearTimeout(safety);
+cancelAnimationFrame(paintFrame);
+restore();
+releaseBackground();
+revealHeader();
+loader.hidden=true;loader.classList.remove('is-playing');
+root.dataset.introActive='false';root.dataset.nzilLoaderState=reason;
+const contentRoot=document.getElementById('nzil-home');
+if(contentRoot)contentRoot.dataset.introActive='false';
+unlockIntroScroll();
+loader.removeEventListener('animationend',end);
+document.removeEventListener('keydown',onKey,true);
+if(motion.removeEventListener)motion.removeEventListener('change',change);else motion.removeListener(change);
+printMode.removeEventListener?.('change',change);
+window.removeEventListener('pagehide',leave);
+root.dispatchEvent(new Event('nzil:intro-finished'));
+if(contentRoot)contentRoot.dispatchEvent(new Event('nzil:intro-finished'));
+window.dispatchEvent(new Event('nzil:intro-finished'));
+}
+function end(e){if(e.target===loader&&e.animationName==='nzil-brand-loader-exit')finish('completed');}
+function onKey(e){if(e.key==='Escape'||e.key==='Tab')finish('skipped-key');}
+function change(e){if(e.matches)finish(printMode.matches?'print':'reduced-motion');}
+function leave(){finish('pagehide');}
+// The inline face contains just the four lines. Use the full site face if inline fonts are blocked.
+async function loadIntroFont(){
+  if(!document.fonts?.load)return 'Arial';
+  const text=loader.querySelector('.nzil-loader-words').textContent.trim();
+  for(const family of ['NZIL Geist Intro','Geist']){
+    try{
+      const faces=await document.fonts.load('600 32px "' + family + '"',text);
+      if(faces.length)return family;
+    }catch(_){}
+  }
+  return 'Arial';
+}
+async function schedule(){
+  if(finished||paintFrame)return;
+  stopWaiting();
+  root.dataset.nzilLoaderState='waiting-font';
+  const fontWait=matchMedia('(max-width: 767px)').matches ? 400 : 1000;
+  const family=await Promise.race([
+    introFont,
+    new Promise(resolve=>{fontTimer=setTimeout(()=>resolve('Arial'),fontWait);})
+  ]);
+  clearTimeout(fontTimer);
+  if(finished)return;
+  // Keep this choice for the entire animation, even if a late font request succeeds.
+  loader.style.setProperty('--nzil-loader-font','"'+family+'"');
+  paintFrame=requestAnimationFrame(play);
+}
+function play(){
+  if(finished)return;
+  restore();
+  if(motion.matches||printMode.matches){finish('reduced-motion');return;}
+  const css=getComputedStyle(loader);
+  function ms(name,fallback){
+    const raw=css.getPropertyValue(name).trim();
+    const n=parseFloat(raw)*(raw.endsWith('ms')?1:1000);
+    return Number.isFinite(n)&&n>=0?n:fallback;
+  }
+  const total=ms('--nzil-brand-loader-duration',1500)+ms('--nzil-brand-curtain-duration',1200);
+  revealHeader();
+  loader.classList.add('is-playing');
+  root.dataset.nzilLoaderState='playing';
+  releaseBackground();
+  clearTimeout(safety);
+  safety=setTimeout(()=>finish('safety-complete'),total+700);
+}
+function check(){
+  if(finished)return;
+  if(motion.matches||printMode.matches){finish('reduced-motion');return;}
+  if(getComputedStyle(loader).getPropertyValue('--nzil-brand-loader-ready').trim()!=='1'){
+    if(performance.now()-began>=5000){finish('css-timeout');return;}
+    retry=setTimeout(check,50);
+    return;
+  }
+  loader.hidden=false;
+  root.dataset.nzilLoaderState='restoring';
+  introFont=loadIntroFont();
+  // The hero can start the intro before slow third-party modules settle.
+  // A restored scroll position needs the full document's layout.
+  if(document.readyState!=='loading'||(!saved?.y&&document.getElementById('nzil-home'))){
+    schedule();
+    return;
+  }
+  document.addEventListener('DOMContentLoaded',schedule,{once:true});
+  if(!saved?.y){
+    window.addEventListener('nzil:hero-ready',schedule,{once:true});
+    retry=setTimeout(schedule,800);
+  }
+}
+loader.addEventListener('animationend',end);
+document.addEventListener('keydown',onKey,true);
+if(motion.addEventListener)motion.addEventListener('change',change);else motion.addListener(change);
+printMode.addEventListener?.('change',change);
+window.addEventListener('pagehide',leave);
+safety=setTimeout(()=>finish('layout-timeout'),8000);
+check();
+})();
+
+(function(){
+'use strict';
+function init(){
+const root=document.getElementById('nzil-home-header');
+if(!root||root.dataset.nzilHeaderReady)return;
+root.dataset.nzilHeaderReady='true';
+const $=(s,el=root)=>el.querySelector(s);
+const $$=(s,el=root)=>Array.from(el.querySelectorAll(s));
+const desktop=matchMedia('(min-width: 1281px)');
+const watch=(mq,fn)=>mq.addEventListener?mq.addEventListener('change',fn):mq.addListener(fn);
+const header=$('#nzil-header'), menu=$('#nzil-mobile-menu'), menuButton=$('.nzil-menu-toggle');
+const dropdowns=$$('.nzil-dropdown'),groups=$$('.nzil-mobile-group');let active=null,closeTimer=0;
+const headerComponent=header.closest('.nzil-header-wrap');
+if(headerComponent&&document.body){
+  const portal=document.createElement('div');
+  portal.className='nzil-home-header nzil-home-portal';
+  const scope=document.createElement('div');
+  scope.className='nzil-header-scope nzil-portal-scope';
+  portal.appendChild(scope);
+  const loader=document.getElementById('nzil-brand-loader');
+  document.body.prepend(portal);
+  scope.appendChild(headerComponent);
+  if(loader)scope.prepend(loader);
+  if(root.dataset.introActive==='true'){
+    header.inert=true;
+    root.addEventListener('nzil:intro-finished',()=>{header.inert=false;},{once:true});
+  }
+}
+// The v5.46 header moves up and widens together over the first 140px.
+function setupDock(){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let headerFrame=0,lastProgress=-1;
+  function updateHeader(){
+    headerFrame=0;
+    const t=reduced.matches?0:Math.min(1,Math.max(0,window.scrollY/140));
+    if(lastProgress===t)return;
+    lastProgress=t;
+    header.style.setProperty('--nzil-header-progress',String(t*t*(3-2*t)));
+  }
+  function scheduleHeader(){
+    if(!headerFrame)headerFrame=requestAnimationFrame(updateHeader);
+  }
+  window.addEventListener('scroll',scheduleHeader,{passive:true});
+  window.addEventListener('pageshow',scheduleHeader);
+  root.addEventListener('nzil:intro-finished',scheduleHeader,{once:true});
+  watch(reduced,scheduleHeader);
+  updateHeader();
+}
+function closeDropdowns(except=null){clearTimeout(closeTimer);dropdowns.forEach(d=>{if(d===except)return;$('.nzil-dropdown-toggle',d).setAttribute('aria-expanded','false');$('.nzil-dropdown-menu',d).hidden=true;d.classList.remove('is-open');});active=except;}
+function openDropdown(d){if(!desktop.matches)return;closeDropdowns(d);$('.nzil-dropdown-toggle',d).setAttribute('aria-expanded','true');$('.nzil-dropdown-menu',d).hidden=false;d.classList.add('is-open');}
+dropdowns.forEach(d=>{const button=$('.nzil-dropdown-toggle',d),link=$('.nzil-dropdown-link',d),panel=$('.nzil-dropdown-menu',d);
+d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openDropdown(d);});
+d.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(active===d&&!d.contains(document.activeElement))closeDropdowns();},300);});
+panel.addEventListener('pointerenter',()=>clearTimeout(closeTimer));
+button.addEventListener('click',()=>button.getAttribute('aria-expanded')==='true'?closeDropdowns():openDropdown(d));
+[link,button].forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();openDropdown(d);const first=$('a',panel);if(first){first.setAttribute('tabindex','-1');first.focus();}}}));
+d.addEventListener('focusout',e=>{if(e.relatedTarget&&!d.contains(e.relatedTarget)&&active===d)closeDropdowns();});
+$$('a',d).forEach(a=>a.addEventListener('click',()=>closeDropdowns()));});
+$$('.nzil-nav > a,.nzil-header-actions a,.nzil-brand',header).forEach(a=>a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')closeDropdowns();}));
+function setGroup(g,expanded){const b=$('.nzil-mobile-sub-toggle',g),p=document.getElementById(b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',String(expanded));p.hidden=!expanded;}
+function closeMobile(){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');header.classList.remove('is-menu-open');}
+menuButton.addEventListener('click',()=>{if(!menu.hidden){closeMobile();return;}closeDropdowns();menu.hidden=false;menuButton.setAttribute('aria-expanded','true');menuButton.setAttribute('aria-label','Close navigation');header.classList.add('is-menu-open');});
+groups.forEach(g=>{const b=$('.nzil-mobile-sub-toggle',g);b.addEventListener('click',()=>{const expanded=b.getAttribute('aria-expanded')==='true';groups.forEach(other=>setGroup(other,false));if(!expanded)setGroup(g,true);});});
+$$('a',menu).forEach(a=>a.addEventListener('click',closeMobile));
+$('.nzil-mobile-book',header)?.addEventListener('click',closeMobile);
+watch(desktop,()=>{closeDropdowns();closeMobile();});
+document.addEventListener('click',e=>{if(!header.contains(e.target)||!e.target.closest('.nzil-dropdown'))closeDropdowns();if(!header.contains(e.target)&&!menu.hidden)closeMobile();});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const b=active&&$('.nzil-dropdown-toggle',active);const inHeader=header.contains(document.activeElement);closeDropdowns();if(b&&inHeader)b.focus();if(!menu.hidden){closeMobile();menuButton.focus();}});
+setupDock();
+}
+// Move the curtain once, before its first animated frame.
+if(document.getElementById('nzil-header'))init();
+else document.addEventListener('DOMContentLoaded',init,{once:true});
+})();
+</script>
+</div></div></div></div></div></div></div></div><div class="c-section nzil-home-hero"><div class="inner"><div class="c-row"><div class="inner"><div class="c-column"><div class="inner"><div class="c-custom-code"><div class="inner"><!-- GHL Section Custom CSS Class: nzil-home-hero -->
+<div class="nzil-hero-scope nzil-content-site" id="nzil-home">
+<main class="nzil-hero-wrap" id="nzil-main">
+<!-- 02 / CINEMATIC HERO + 03 / INTRODUCTION — single live Vimeo iframe -->
+<div class="nzil-hero-stage" data-nzil-hero-stage="">
+<div class="nzil-hero-rail">
+<div class="nzil-hero-pin">
+<section aria-label="New Zealand Immigration Law brand film" class="nzil-hero">
+<div class="nzil-hero-media">
+  <picture>
+    <source media="(max-width: 767px)" type="image/webp" srcset="https://files.leadconnectorhq.com/file/6b339343666e53425768ba96/auckland-mobile.webp"/>
+    <source type="image/webp" srcset="https://files.leadconnectorhq.com/file/6b339343e7483253a7a744c9/auckland-desktop.webp"/>
+    <img alt="New Zealand Immigration Law above the Auckland skyline" class="nzil-hero-poster" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high"
+    sizes="(max-width: 1199px) 100vw, max(100vw, 177.78vh)"
+    srcset="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-500.png 500w,
+            https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-800.png 800w,
+            https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-1080.png 1080w,
+            https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-1600.png 1600w"
+    src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/6b04b8535a4c6f7c177cfc5c_Auckland%20Immigration%20Law%20Sunset%20Poster-p-1600.png"/>
+  </picture>
+  <iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" aria-hidden="true" class="nzil-hero-video" data-src="https://player.vimeo.com/video/1247480569?background=1&amp;dnt=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;playsinline=1&amp;autopause=0" tabindex="-1" title="New Zealand Immigration Law brand film"></iframe>
+</div>
+<div class="nzil-hero-overlay"></div>
+<div class="nzil-hero-bottom">
+<div class="nzil-hero-controls"><button aria-label="Play background video" class="nzil-pause-button" data-playing="false" hidden="" type="button"><svg aria-hidden="true" class="nzil-icon-play" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5l11 7-11 7z" fill="currentColor" stroke="none"></path></svg><svg aria-hidden="true" class="nzil-icon-pause" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="2.6"></path></svg></button><button aria-label="Unmute background video" class="nzil-sound-button" data-muted="true" hidden="" title="Unmute background video" type="button"><svg aria-hidden="true" class="nzil-sound-muted" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 6 6m0-6-6 6"></path></svg><svg aria-hidden="true" class="nzil-sound-on" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"></path></svg></button></div></div></section>
+</div></div>
+<section class="nzil-intro" id="nzil-intro">
+<div class="nzil-container">
+<div class="nzil-intro-heading"><h1 class="nzil-display">New Zealand<br/> Immigration Law.</h1></div>
+<div class="nzil-intro-layout">
+<div aria-hidden="true" class="nzil-intro-film-slot" data-nzil-film-slot=""></div>
+<div class="nzil-intro-copy"><p class="nzil-brand-statement">One decision. <span>A lifetime ahead.</span></p><h2 class="nzil-intro-subtitle">Experienced New Zealand Immigration Lawyers and Advisers.</h2><p class="nzil-lead">Based in Auckland, New Zealand Immigration Law helps individuals, families and businesses navigate visas, residence, employer immigration, appeals and complex immigration matters.</p>
+</div></div></div></section></div>
+</main>
+</div>
+
+<script>
+/* Hero and introduction */
+/* NZIL V5.48 — Hero and centered introduction with native scrolling and hero-only easing */
+(function(){
+'use strict';
+function init(){
+const root=document.getElementById('nzil-home');
+if(!root||root.dataset.initialized)return;
+root.dataset.initialized='true';
+const headerRoot=document.getElementById('nzil-home-header');
+root.dataset.introActive=headerRoot?.dataset.introActive==='true'?'true':'false';
+const $=(s,el=root)=>el.querySelector(s), $$=(s,el=root)=>Array.from(el.querySelectorAll(s));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const watch=(mq,fn)=>mq.addEventListener?mq.addEventListener('change',fn):mq.addListener(fn);
+// The same live hero player is retained during the scroll-linked morph.
+const stage=$('[data-nzil-hero-stage]'),pin=$('.nzil-hero-pin'),hero=$('.nzil-hero'),media=$('.nzil-hero-media'),controls=$('.nzil-hero-controls');
+const intro=$('#nzil-intro'),panel=$('.nzil-container',intro),slot=$('[data-nzil-film-slot]',panel);
+const cinematic=matchMedia('(min-width:1200px) and (min-height:600px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)');
+const introText=$$('.nzil-intro-heading, .nzil-intro-copy'),overlay=$('.nzil-hero-overlay');
+const observeVideo='IntersectionObserver' in window;
+const clamp=n=>Math.max(0,Math.min(1,n)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t),px=n=>n.toFixed(3)+'px';
+let scene=null,frame=0,dirty=false,lastProgress=-1;
+let listening=false,lastTick=0;
+window.NZILHome=window.NZILHome||{};
+window.NZILHome.scrollToTop=()=>{
+  window.scrollTo({top:0,left:0,behavior:motion.matches?'instant':'smooth'});
+};
+
+function syncListener(){
+  const needed=!observeVideo||Boolean(scene);
+  if(needed===listening)return;
+  listening=needed;
+  if(needed)window.addEventListener('scroll',requestScroll,{passive:true});
+  else window.removeEventListener('scroll',requestScroll);
+}
+
+function clearEffects(){
+  lastTick=0;
+  lastProgress=-1;
+  for(const el of [hero,media,controls,...introText])el.style.removeProperty('transform');
+  hero.style.removeProperty('border-radius');
+  for(const el of introText)el.style.removeProperty('opacity');
+  overlay.style.removeProperty('opacity');
+}
+
+function resetScene(){
+  clearEffects();
+  scene=null;
+  stage.classList.remove('is-scroll-enhanced');
+  media.style.removeProperty('--nzil-source-width');
+  media.style.removeProperty('--nzil-source-height');
+  syncListener();
+}
+
+// Match the original film path and compensate for scaling so the corners stay round.
+function pose(s,p){
+  // Soften the initial shrink while keeping the film clear of the text reveal.
+  const t=1-(1-p)**2*(1+.4*p),sx=mix(1,s.scaleX,t),sy=mix(1,s.scaleY,t);
+  const radius=mix(s.radius,24,smooth(Math.min(1,p*1.6)));
+  const cover=Math.max(s.width*sx/s.sw,s.height*sy/s.sh);
+  const side=mix(s.side,14,t),bottom=mix(40,14,t);
+  // CSS pins the introduction. Only animate the small reveal offset here.
+  const reveal=smooth(clamp((p-.65)/.35));
+  return {
+    film:{transform:'translate3d('+px(s.x*t)+','+px(s.y*t)+',0) scale('+sx+','+sy+')',
+          borderRadius:px(radius/sx)+' / '+px(radius/sy)},
+    picture:{transform:'scale('+cover/sx+','+cover/sy+')'},
+    buttons:{transform:'translate3d('+px(-side/sx)+','+px(-bottom/sy)+',0) scale('+1/sx+','+1/sy+')'},
+    text:{opacity:String(reveal),transform:'translate3d(0,'+px((1-reveal)*8)+',0)'},
+    shade:{opacity:String(1-.42*smooth(clamp((p-.60)/.40)))}
+  };
+}
+
+function measure(){
+  const enabled=cinematic.matches&&!motion.matches&&window.CSS&&CSS.supports('position','sticky')&&
+    CSS.supports('height','100svh')&&getComputedStyle(stage).getPropertyValue('--nzil-morph-ready').trim()==='1';
+  if(!enabled){
+    if(scene)resetScene();
+    return;
+  }
+  stage.classList.add('is-scroll-enhanced');
+  const bounds=stage.getBoundingClientRect(),box=slot.getBoundingClientRect(),padding=getComputedStyle(pin);
+  const left=parseFloat(padding.paddingLeft)||0,top=parseFloat(padding.paddingTop)||0;
+  const width=pin.clientWidth-left-(parseFloat(padding.paddingRight)||0);
+  const height=pin.clientHeight-top-(parseFloat(padding.paddingBottom)||0);
+  // End the morph when the intro reaches the top. The remaining rail is for reading.
+  const travel=intro.getBoundingClientRect().top-bounds.top;
+  if(!(travel>0&&width>0&&height>0&&box.width>0&&box.height>0)){resetScene();return;}
+  const sw=Math.max(width,height*16/9),sh=sw*9/16;
+  const next={start:Math.max(0,bounds.top+window.scrollY),travel,width,height,sw,sh,
+    radius:parseFloat(padding.getPropertyValue('--nzil-hero-frame-radius'))||36,
+    x:box.left-bounds.left-left,y:box.top-panel.getBoundingClientRect().top-top,
+    scaleX:box.width/width,scaleY:box.height/height,side:Math.max(48,(width-1600)/2)};
+  if(scene&&Object.keys(next).every(key=>Math.abs(next[key]-scene[key])<.0001))return;
+  clearEffects();
+  if(!scene||sw!==scene.sw){
+    media.style.setProperty('--nzil-source-width',px(sw));
+    media.style.setProperty('--nzil-source-height',px(sh));
+  }
+  scene=next;
+  syncListener();
+}
+
+// Ease the film and introduction together, without intercepting wheel or touch input.
+function renderHero(now){
+  if(!scene)return;
+  const target=clamp((window.scrollY-scene.start)/scene.travel);
+  if(target===lastProgress){lastTick=0;return;}
+  let p=target;
+  if(lastProgress>=0){
+    // Use elapsed time so high-refresh screens follow the same curve.
+    const dt=lastTick ? Math.max(0,now-lastTick) : 1000/60;
+    const next=mix(lastProgress,target,1-Math.exp(-dt/75));
+    if(Math.abs(next-target)*scene.travel>0.5){
+      p=next;
+      lastTick=now;
+      frame=requestAnimationFrame(tick);
+    }else lastTick=0;
+  }
+  const state=pose(scene,p);
+  Object.assign(hero.style,state.film);
+  media.style.transform=state.picture.transform;
+  controls.style.transform=state.buttons.transform;
+  for(const el of introText)Object.assign(el.style,state.text);
+  overlay.style.opacity=state.shade.opacity;
+  lastProgress=p;
+}
+
+function tick(now){
+  frame=0;
+  if(dirty){dirty=false;measure();}
+  renderHero(now);
+  if(!observeVideo){
+    const next=isVisible();
+    if(next!==visible){visible=next;reconcile();}
+  }
+}
+function queueMeasure(){
+  if(!scene&&!cinematic.matches&&observeVideo)return;
+  dirty=true;
+  if(!frame)frame=requestAnimationFrame(tick);
+}
+function requestScroll(){
+  if(frame)return;
+  if(observeVideo){
+    if(!scene)return;
+    const y=window.scrollY;
+    if((lastProgress===0&&y<=scene.start)||(lastProgress===1&&y>=scene.start+scene.travel))return;
+  }
+  frame=requestAnimationFrame(tick);
+}
+window.addEventListener('resize',queueMeasure,{passive:true});
+window.addEventListener('pageshow',queueMeasure);
+window.addEventListener('load',queueMeasure,{once:true});
+[cinematic,motion].forEach(m=>watch(m,queueMeasure));
+document.fonts?.ready?.then(queueMeasure);
+if('ResizeObserver' in window){
+  const observer=new ResizeObserver(queueMeasure);
+  observer.observe(stage);
+  observer.observe(slot);
+}
+measure();
+syncListener();
+renderHero(performance.now());
+
+function load(url,ready,integrity){
+  if(ready())return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    function finish(ok){
+      clearTimeout(timer);
+      script.onload=script.onerror=null;
+      if(ok&&ready())resolve();
+      else reject(new Error(url));
+    }
+    const timer=setTimeout(()=>finish(false),6000);
+    if(integrity){
+      script.integrity=integrity;
+      script.crossOrigin='anonymous';
+    }
+    script.src=url;
+    script.async=true;
+    script.onload=()=>finish(true);
+    script.onerror=()=>finish(false);
+    document.head.appendChild(script);
+  });
+}
+// Give the phone poster the first request. Do not delay desktop, tablet or explicit play.
+const poster=$('.nzil-hero-poster');
+let waitingForPoster=matchMedia('(max-width: 767px)').matches && !!poster;
+function preparePhonePoster(){
+  if(!waitingForPoster)return;
+  const timeout=setTimeout(release,1800);
+  function release(){
+    if(!waitingForPoster)return;
+    waitingForPoster=false;
+    clearTimeout(timeout);
+    poster.removeEventListener('load',decoded);
+    poster.removeEventListener('error',release);
+    reconcile();
+  }
+  async function decoded(){
+    try{await poster.decode?.();}catch(_){}
+    requestAnimationFrame(()=>requestAnimationFrame(release));
+  }
+  if(poster.complete)decoded();
+  else{
+    poster.addEventListener('load',decoded,{once:true});
+    poster.addEventListener('error',release,{once:true});
+  }
+}
+const iframe=$('.nzil-hero-video'),play=$('.nzil-pause-button'),sound=$('.nzil-sound-button');
+const TRY_AUDIO_AUTOPLAY=false; // Set false for a silent-first production site.
+let player=null,playing=false,muted=true,userPaused=false,manualMotion=false,busy=false,audioBusy=false,videoFailed=false,apiPromise=null,firstPlay=true;
+function isVisible(){const r=hero.getBoundingClientRect();return r.height>0&&Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height>=.15;}
+let visible=isVisible();
+function shouldPlay(){return visible&&!document.hidden&&!userPaused&&(!motion.matches||manualMotion);}
+function paintPlaying(v){playing=Boolean(v);play.dataset.playing=String(playing);play.setAttribute('aria-label',playing?'Pause background video':'Play background video');}
+function paintSound(v){muted=Boolean(v);sound.dataset.muted=String(muted);sound.title=muted?'Unmute background video':'Mute background video';sound.setAttribute('aria-label',sound.title);sound.setAttribute('aria-pressed',String(!muted));}
+async function syncSound(){
+if(!player)return;
+// getVolume may be unsupported on mobile; do not let it prevent the mute icon updating.
+try{const m=await player.getMuted();let zero=false;try{zero=(await player.getVolume())===0;}catch(_){}paintSound(m||zero);}catch(_){}
+}
+async function ensureAPI(){if(window.Vimeo?.Player)return;if(!apiPromise)apiPromise=load('https://player.vimeo.com/api/player.js',()=>!!window.Vimeo?.Player).catch(error=>{apiPromise=null;throw error;});await apiPromise;}
+async function setSound(on){
+await player.setMuted(!on);paintSound(!on);
+if(on){try{if(await player.getVolume()===0)await player.setVolume(1);}catch(_){} }
+await syncSound();
+}
+async function startVideo(){
+// Do not reattempt audible autoplay after a visitor deliberately mutes the film.
+const tryAudio=firstPlay&&TRY_AUDIO_AUTOPLAY&&root.dataset.introActive!=='true';firstPlay=false;
+if(tryAudio){
+audioBusy=true;
+try{await setSound(true);if(!shouldPlay())return;await player.play();if(await player.getPaused())throw new Error('Audible autoplay blocked');paintPlaying(true);await syncSound();return;}
+catch(_){await setSound(false);}
+finally{audioBusy=false;}
+}
+if(!shouldPlay())return;
+await player.play();paintPlaying(!(await player.getPaused()));await syncSound();
+}
+async function reconcile(){
+if(!player&&waitingForPoster&&!manualMotion)return;
+if(busy||audioBusy||videoFailed||(!player&&!shouldPlay()))return;
+const wanted=shouldPlay();busy=true;play.disabled=true;sound.disabled=true;
+try{
+if(!player){
+  // Start both downloads together and attach to this iframe only once.
+  if(!iframe.getAttribute('src'))iframe.src=iframe.dataset.src;
+  await ensureAPI();
+  player = new window.Vimeo.Player(iframe);
+
+  // Keep the poster until playback actually starts. The first playing
+  // event can precede the SDK connection when Vimeo autoplays.
+  function showFilm(){
+    if(!shouldPlay()||videoFailed)return;
+    iframe.classList.add('is-ready');
+    player.off('timeupdate',firstFrame);
+  }
+  function firstFrame(event){
+    if(event.seconds>0)showFilm();
+  }
+  player.on('playing',showFilm);
+  player.on('timeupdate',firstFrame);
+  player.on('play',()=>{paintPlaying(true);if(!shouldPlay())reconcile();});
+  player.on('pause',()=>paintPlaying(false));
+  player.on('ended',()=>paintPlaying(false));
+  player.on('volumechange',e=>{if(!audioBusy&&e&&typeof e.muted==='boolean')paintSound(e.muted||e.volume===0);else if(!audioBusy)syncSound();});
+  await player.ready();
+  paintPlaying(!(await player.getPaused()));
+  sound.hidden=false;
+  syncSound();
+}
+if(shouldPlay()&&!playing){await startVideo();}
+else if(!shouldPlay()&&playing){await player.pause();paintPlaying(false);}
+}catch(error){videoFailed=true;iframe.classList.remove('is-ready');paintPlaying(false);console.warn('NZIL hero playback unavailable:',error);}
+finally{busy=false;play.disabled=false;sound.disabled=false;if(!videoFailed&&wanted!==shouldPlay())reconcile();}
+}
+paintPlaying(false);paintSound(true);play.hidden=false;
+play.addEventListener('click',()=>{if(busy||audioBusy)return;videoFailed=false;userPaused=playing;if(!playing){manualMotion=true;visible=isVisible();}reconcile();});
+sound.addEventListener('click',async()=>{
+if(!player||busy||audioBusy)return;
+const on=muted;audioBusy=true;sound.disabled=true;play.disabled=true;firstPlay=false;
+try{
+// Invoke SDK commands directly within the user's click, not after a timer.
+const command=player.setMuted(!on);
+const resume=on&&shouldPlay()&&!playing?player.play().catch(()=>{}):Promise.resolve();
+await command;paintSound(!on);
+if(on){try{if(await player.getVolume()===0)await player.setVolume(1);}catch(_){} }
+await resume;await syncSound();
+if(on&&shouldPlay()&&await player.getPaused()){await player.play();paintPlaying(!(await player.getPaused()));}
+}catch(error){await syncSound();console.warn('NZIL sound change unavailable:',error);}
+finally{audioBusy=false;sound.disabled=false;play.disabled=false;videoFailed=false;if(!shouldPlay()&&playing)reconcile();}
+});
+root.addEventListener('nzil:intro-finished',()=>{
+  root.dataset.introActive='false';
+  queueMeasure();
+});
+if(observeVideo)new IntersectionObserver(entries=>{const e=entries[0];visible=e.isIntersecting&&e.intersectionRatio>=(visible?.08:.15);reconcile();},{threshold:[0,.08,.15]}).observe(hero);
+document.addEventListener('visibilitychange',()=>{visible=isVisible();reconcile();});
+watch(motion,()=>{manualMotion=false;if(motion.matches)iframe.classList.remove('is-ready');reconcile();});
+preparePhonePoster();
+reconcile();
+// Signal after layout and media setup, without waiting for Vimeo or the network.
+window.dispatchEvent(new Event('nzil:hero-ready'));
+}
+if(document.getElementById('nzil-home'))init();
+else document.addEventListener('DOMContentLoaded',init,{once:true});
+})();
+</script>
+</div></div></div></div></div></div></div></div><div class="c-section nzil-home-campaigns"><div class="inner"><div class="c-row"><div class="inner"><div class="c-column"><div class="inner"><div class="c-custom-code"><div class="inner"><!-- GHL Section Custom CSS Class: nzil-home-campaigns -->
+<div class="nzil-campaign-scope nzil-campaign-site" id="nzil-home-campaigns">
+<section aria-labelledby="nzil-campaigns-title" class="nzil-section nzil-campaigns" data-campaign-preview="true" id="nzil-campaigns">
+<div class="nzil-container">
+<div class="nzil-section-heading nzil-editorial-heading"><div><span class="nzil-eyebrow">THE NZIL CAMPAIGN SERIES</span><h2 class="nzil-heading" id="nzil-campaigns-title">Every journey. A story worth telling.</h2><p>Discover the people, possibilities and decisions behind a new life in New Zealand.</p></div></div>
+<div aria-label="Campaign episodes" class="nzil-carousel nzil-campaign-track" id="nzil-campaign-track" tabindex="0">
+<article class="nzil-media-card nzil-campaign-placeholder" data-preview-card=""><figure aria-label="Campaign 01 video placeholder" class="nzil-campaign-art nzil-placeholder-art"><picture>
+    <source media="(max-width: 767px)" type="image/webp" srcset="https://images.unsplash.com/photo-1742505709377-dac5dc650d3e?fm=webp&amp;w=640&amp;q=75"/>
+    <img class="nzil-preview-photo" loading="lazy" decoding="async" alt="" src="https://images.unsplash.com/photo-1742505709377-dac5dc650d3e?auto=format&amp;w=960&amp;q=82">
+  </picture><div class="nzil-placeholder-inner"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 48 48"><rect height="28" rx="5" width="38" x="5" y="10"></rect><path d="m20 17 11 7-11 7z"></path></svg><span>VIDEO PLACEHOLDER</span></div></figure><div class="nzil-media-content"><span class="nzil-category">EPISODE CONCEPT 01</span><h3>A new beginning.</h3><p>Every move starts with a decision. A proposed film about the hopes, questions and possibilities that come with building a life in New Zealand.</p><span class="nzil-campaign-status">Film to be supplied</span></div></article>
+<article class="nzil-media-card nzil-campaign-placeholder" data-preview-card=""><figure aria-label="Campaign 02 video placeholder" class="nzil-campaign-art nzil-placeholder-art"><picture>
+    <source media="(max-width: 767px)" type="image/webp" srcset="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/671852ce4ba0d270012bf249_Family%20and%20Partnership%20Visas-p-500.webp"/>
+    <img class="nzil-preview-photo" loading="lazy" decoding="async" alt="" src="https://cdn.prod.website-files.com/6711939655e2f69834966cb5/671852ce4ba0d270012bf249_Family%20and%20Partnership%20Visas.webp">
+  </picture><div class="nzil-placeholder-inner"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 48 48"><rect height="28" rx="5" width="38" x="5" y="10"></rect><path d="m20 17 11 7-11 7z"></path></svg><span>VIDEO PLACEHOLDER</span></div></figure><div class="nzil-media-content"><span class="nzil-category">EPISODE CONCEPT 02</span><h3>Closer to home.</h3><p>A proposed story about family, connection and the importance of being together when starting a new chapter overseas.</p><span class="nzil-campaign-status">Film to be supplied</span></div></article>
+<article class="nzil-media-card nzil-campaign-placeholder" data-preview-card=""><figure aria-label="Campaign 03 video placeholder" class="nzil-campaign-art nzil-placeholder-art"><picture>
+    <source media="(max-width: 767px)" type="image/avif" srcset="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67215548615638350f1dd44b_work%20visa%20expertise%20banner-p-500.avif"/>
+    <img class="nzil-preview-photo" loading="lazy" decoding="async" alt="" src="https://cdn.prod.website-files.com/6711939755e2f69834966d31/67215548615638350f1dd44b_work%20visa%20expertise%20banner.avif">
+  </picture><div class="nzil-placeholder-inner"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 48 48"><rect height="28" rx="5" width="38" x="5" y="10"></rect><path d="m20 17 11 7-11 7z"></path></svg><span>VIDEO PLACEHOLDER</span></div></figure><div class="nzil-media-content"><span class="nzil-category">EPISODE CONCEPT 03</span><h3>Building what comes next.</h3><p>A proposed film about the people and businesses shaping their future in New Zealand through work, enterprise and opportunity.</p><span class="nzil-campaign-status">Film to be supplied</span></div></article></div>
+<div class="nzil-carousel-bottom">
+<div aria-label="Carousel controls" class="nzil-carousel-controls"><button aria-label="Previous card" data-direction="-1" data-track="nzil-campaign-track" type="button"><svg aria-hidden="true" class="" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"></path></svg></button><button aria-label="Next card" data-direction="1" data-track="nzil-campaign-track" type="button"><svg aria-hidden="true" class="" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg></button></div></div></div></section>
+</div>
+
+<script>
+/* Campaign series */
+/* NZIL V5.39 — Campaign Series: tablet grid, mobile carousel, preview status */
+(function(){
+'use strict';
+function init(){
+const root=document.getElementById('nzil-home-campaigns');
+if(!root||root.dataset.nzilCampaignsReady)return;
+root.dataset.nzilCampaignsReady='true';
+const $=(s,el=root)=>el.querySelector(s), $$=(s,el=root)=>Array.from(el.querySelectorAll(s));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+// CAMPAIGN PREVIEW: never show placeholder cards in production mode.
+const campaign=$('#nzil-campaigns');if(campaign&&campaign.dataset.campaignPreview!=='true'){$$('[data-preview-card]',campaign).forEach(c=>c.remove());if(!$('.nzil-media-card',campaign))campaign.hidden=true;}
+// Lower-section carousels: native gestures, static grid whenever all cards fit.
+$$('.nzil-carousel').forEach(track=>{
+const buttons=$$('[data-track="'+track.id+'"]'),controls=buttons[0]?.parentElement;
+const wide=matchMedia('(min-width:1001px)'),medium=matchMedia('(min-width:641px)'),tablet=matchMedia('(min-width:701px) and (max-width:1199px)');
+let pending=0,staticMode=null,columns=null;
+function sync(){
+pending=0;
+const cards=$$('.nzil-media-card:not([hidden])',track);
+const n=wide.matches?3:medium.matches?2:1;
+// Keep the single-card mobile preview width unless it is the only card.
+const nextStatic=tablet.matches||cards.length<=n;
+if(columns!==n){columns=n;track.style.setProperty('--nzil-track-columns',String(n));}
+if(staticMode!==nextStatic){staticMode=nextStatic;track.classList.toggle('is-static',nextStatic);if(nextStatic)track.scrollLeft=0;}
+track.tabIndex=nextStatic?-1:0;
+const max=nextStatic?0:Math.max(0,track.scrollWidth-track.clientWidth),x=track.scrollLeft;
+buttons.forEach(b=>{const disabled=Number(b.dataset.direction)<0?x<=3:x>=max-3;if(b.disabled!==disabled)b.disabled=disabled;});
+if(controls&&controls.hidden!==(tablet.matches||max<=3))controls.hidden=tablet.matches||max<=3;
+}
+function schedule(){if(!pending)pending=requestAnimationFrame(sync);}
+buttons.forEach(b=>b.addEventListener('click',()=>{
+if(tablet.matches)return;
+const card=$('.nzil-media-card',track),gap=parseFloat(getComputedStyle(track).columnGap)||16;
+const step=card?card.getBoundingClientRect().width+gap:track.clientWidth;
+if(!medium.matches){const index=Math.round(track.scrollLeft/step)+Number(b.dataset.direction);track.scrollTo({left:Math.max(0,index*step),behavior:motion.matches?'auto':'smooth'});}
+else track.scrollBy({left:Number(b.dataset.direction)*step,behavior:motion.matches?'auto':'smooth'});
+}));
+track.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule,{passive:true});
+if('ResizeObserver'in window)new ResizeObserver(schedule).observe(track);
+sync();
+});
+ }
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+/* NZIL V4.3 — Editorial scroll-reveal, scoped exclusively to Campaign Series */
+(function(){
+'use strict';
+function init(){
+const root=document.getElementById('nzil-home-campaigns');if(!root||root.dataset.nzilV43Init)return;
+root.dataset.nzilV43Init='true';
+root.dataset.introActive=String(document.getElementById('nzil-home-header')?.dataset.introActive==='true');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const targets=new Map();let observer=null,armed=false,prepared=false,retry=0,waiting=0;
+const qa=(s,scope=root)=>Array.from(scope.querySelectorAll(s));
+function add(scope,selector,kind='rise',delay=0,step=0){
+if(!scope)return;
+qa(selector,scope).forEach((el,i)=>{
+if(targets.has(el))return;
+const d=delay+Math.min(i*step,240);targets.set(el,{kind,delay:d});
+el.dataset.nzilMotion=kind;el.style.setProperty('--nzil-motion-delay',d+'ms');
+});
+}
+function reveal(el,animate=true){
+observer?.unobserve(el);el.classList.remove('nzil-motion-pending','nzil-motion-entered');
+if(animate&&!reduced.matches)el.classList.add('nzil-motion-entered');
+}
+function arm(el){
+if(el.closest('[hidden]'))return;
+el.classList.remove('nzil-motion-entered');el.classList.add('nzil-motion-pending');observer.observe(el);
+}
+function prepare(){
+if(prepared||reduced.matches)return;
+if(!('IntersectionObserver'in window)){root.dataset.nzilMotionState='unsupported';return;}
+prepared=true;root.dataset.nzilMotionState='prepared';
+observer=new IntersectionObserver(entries=>{
+for(const e of entries){if(!e.isIntersecting)continue;const r=e.boundingClientRect,i=e.intersectionRect;
+if(i.height<Math.min(r.height*.12,45)||i.width<r.width*(e.target.closest('.nzil-carousel') ? .55 : .15))continue;
+reveal(e.target);
+}
+},{rootMargin:'0px 0px -12px 0px',threshold:[0,.05,.1,.15,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+// Reveal the row once so swiping never brings a hidden card into view.
+add(root,'.nzil-campaign-track','cards');
+targets.forEach((_,el)=>{if(!el.closest('[hidden]')&&targets.get(el).kind!=='backdrop')el.classList.add('nzil-motion-pending');});
+}
+function setup(){
+if(armed||reduced.matches)return;prepare();if(!prepared)return;armed=true;root.dataset.nzilMotionState='armed';
+targets.forEach((_,el)=>arm(el));
+}
+function start(){
+clearTimeout(retry);if(armed||reduced.matches)return;
+if(getComputedStyle(root).getPropertyValue('--nzil-motion-ready').trim()!=='1'){
+if(!waiting)waiting=performance.now();if(performance.now()-waiting<6000)retry=setTimeout(start,80);else root.dataset.nzilMotionState='css-timeout';return;
+}
+prepare();if(root.dataset.introActive==='true'){root.dataset.nzilMotionState='waiting-intro';return;}setup();
+}
+// Prepare pending states under the opaque curtain, but observe only after it exits.
+// This avoids both a flash of final content and animations playing behind the loader.
+window.addEventListener('nzil:intro-finished',()=>{root.dataset.introActive='false';start();},{once:true});
+root.addEventListener('focusin',e=>targets.forEach((_,el)=>{if(el===e.target||el.contains(e.target))reveal(el,false);}));
+function motionChange(e){if(e.matches){clearTimeout(retry);observer?.disconnect();targets.forEach((_,el)=>reveal(el,false));targets.clear();armed=false;prepared=false;root.dataset.nzilMotionState='reduced-motion';}else{waiting=0;start();}}
+if(reduced.addEventListener)reduced.addEventListener('change',motionChange);else reduced.addListener(motionChange);
+start();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</div></div></div></div></div></div></div></div><div class="c-section nzil-global-footer"><div class="inner"><div class="c-row"><div class="inner"><div class="c-column"><div class="inner"><div class="c-custom-code"><div class="inner"><!-- GHL Section Custom CSS Class: nzil-global-footer -->
+<!-- =====================================================
+     NZIL GLOBAL FOOTER V8.0
+     GHL Section Class: nzil-global-footer
+     Independent reusable footer
+===================================================== -->
+
+<style>
+#nzil-global-footer .nzil-footer-follow > .nzil-footer-label {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--nzil-footer-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+#nzil-global-footer .nzil-footer-nav > .nzil-footer-label {
+    display: flex;
+    align-items: center;
+    min-height: var(--nzil-footer-band);
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 22px;
+}
+@container nzil-footer (max-width: 900px) {
+    #nzil-global-footer .nzil-footer-nav > .nzil-footer-label {
+        min-height: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 21px;
+    }
+}
+@container nzil-footer (max-width: 640px) {
+    #nzil-global-footer .nzil-footer-nav > .nzil-footer-label {
+        margin-bottom: 10px;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 20px;
+    }
+}
+</style>
+
+<div class="nzil-footer-container">
+<div class="nzil-footer-site nzil-global-footer-site"
+     id="nzil-global-footer">
+
+    <div class="nzil-footer-wrap" id="nzil-footer-redesign">
+
+        <footer class="nzil-footer nzil-footer-v515"
+                aria-label="Site footer">
+
+            <div class="nzil-footer-grid">
+
+                <!-- BRAND AND CONTACT -->
+
+                <div class="nzil-footer-brand">
+
+                    <a class="nzil-footer-logo"
+                       href="/"
+                       aria-label="New Zealand Immigration Law home">
+
+                        <img
+                            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_456/u_https://files.leadconnectorhq.com/file/6b0bcff33abd658855251120/homeheaderlogo.png" srcset="https://images.leadconnectorhq.com/image/f_webp/q_90/r_300/u_https://files.leadconnectorhq.com/file/6b0bcff33abd658855251120/homeheaderlogo.png 300w, https://images.leadconnectorhq.com/image/f_webp/q_80/r_456/u_https://files.leadconnectorhq.com/file/6b0bcff33abd658855251120/homeheaderlogo.png 456w, https://images.leadconnectorhq.com/image/f_webp/q_80/r_600/u_https://files.leadconnectorhq.com/file/6b0bcff33abd658855251120/homeheaderlogo.png 600w" sizes="(max-width: 767px) 226px, 275px"
+                            alt="New Zealand Immigration Law"
+                            width="2172"
+                            height="724"
+                            loading="lazy"
+                            decoding="async">
+
+                    </a>
+
+                    <a class="nzil-footer-phone"
+                       href="tel:+6498692952">
+                        +64 9 869 2952
+                    </a>
+
+                    <a class="nzil-footer-address-link"
+                       href="https://maps.app.goo.gl/bDhmKAyKzTHME1YR7"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <address>
+                            12B Piermark Drive, Rosedale,<br>
+                            Auckland 0632, New Zealand
+                        </address>
+
+                    </a>
+
+                    <a href="mailto:questions@nzil.co.nz">
+                        questions@nzil.co.nz
+                    </a>
+
+                    <!-- SOCIAL MEDIA -->
+
+                    <div class="nzil-footer-follow">
+
+                        <span class="nzil-footer-label">Follow NZIL</span>
+
+                        <div class="nzil-footer-social"
+                             role="group"
+                             aria-label="NZIL social media">
+
+                            <!-- FACEBOOK -->
+
+                            <a href="#"
+                               aria-disabled="true"
+                               aria-label="Facebook"
+                               data-nzil-pending-social="facebook"
+                               tabindex="-1">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="currentColor"
+                                     aria-hidden="true">
+
+                                    <path d="M14 21v-8h3l.5-3H14V8c0-1 .3-2 2-2h2V3.3A19 19 0 0 0 15 3c-3 0-5 1.8-5 5v2H7v3h3v8z"></path>
+
+                                </svg>
+
+                            </a>
+
+                            <!-- INSTAGRAM -->
+
+                            <a href="#"
+                               aria-disabled="true"
+                               aria-label="Instagram"
+                               data-nzil-pending-social="instagram"
+                               tabindex="-1">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.7"
+                                     aria-hidden="true">
+
+                                    <rect x="3"
+                                          y="3"
+                                          width="18"
+                                          height="18"
+                                          rx="5"></rect>
+
+                                    <circle cx="12"
+                                            cy="12"
+                                            r="4"></circle>
+
+                                    <circle cx="17.5"
+                                            cy="6.5"
+                                            r="1"
+                                            fill="currentColor"
+                                            stroke="none"></circle>
+
+                                </svg>
+
+                            </a>
+
+                            <!-- LINKEDIN -->
+
+                            <a href="https://nz.linkedin.com/company/new-zealand-immigration-law"
+                               aria-label="LinkedIn"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="currentColor"
+                                     aria-hidden="true">
+
+                                    <path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.3 9H6.7V21H3.3ZM10 9h3.3v1.6A4 4 0 0 1 17 8.7c3.1 0 4 2.1 4 5.1V21h-3.4v-6.3c0-1.7-.3-3-1.9-3-1.4 0-2.3 1-2.3 3V21H10Z"></path>
+
+                                </svg>
+
+                            </a>
+
+                            <!-- TIKTOK -->
+
+                            <a href="#"
+                               aria-disabled="true"
+                               aria-label="TikTok"
+                               data-nzil-pending-social="tiktok"
+                               tabindex="-1">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="currentColor"
+                                     aria-hidden="true">
+
+                                    <path d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.4V16a6 6 0 1 1-6-6h1v3h-1a3 3 0 1 0 3 3z"></path>
+
+                                </svg>
+
+                            </a>
+
+                            <!-- YOUTUBE -->
+
+                            <a href="#"
+                               aria-disabled="true"
+                               aria-label="YouTube"
+                               data-nzil-pending-social="youtube"
+                               tabindex="-1">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.7"
+                                     aria-hidden="true">
+
+                                    <rect x="3"
+                                          y="6"
+                                          width="18"
+                                          height="12"
+                                          rx="4"></rect>
+
+                                    <path d="m10 9 5 3-5 3Z"
+                                          fill="currentColor"
+                                          stroke="none"></path>
+
+                                </svg>
+
+                            </a>
+
+                            <!-- EMAIL -->
+
+                            <a href="mailto:questions@nzil.co.nz"
+                               aria-label="Email">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.7"
+                                     aria-hidden="true">
+
+                                    <rect x="3"
+                                          y="5"
+                                          width="18"
+                                          height="14"
+                                          rx="2"></rect>
+
+                                    <path d="m3 7 9 6 9-6"></path>
+
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- EXPLORE NZIL -->
+
+                <nav class="nzil-footer-nav"
+                     aria-label="Explore NZIL">
+
+                    <span class="nzil-footer-label">Explore NZIL</span>
+
+                    <a href="/">
+                        Home
+                    </a>
+
+                    <a href="/visas">
+                        Visas
+                    </a>
+
+                    <a href="/employer-services">
+                        Employer Services
+                    </a>
+
+                    <a href="/resources">
+                        NZIL resources
+                    </a>
+
+                    <a href="/customer-success-stories">
+                        Customer Success Stories
+                    </a>
+
+                    <a href="/about">
+                        About Us
+                    </a>
+
+                    <a href="/contact-us">
+                        Contact Us
+                    </a>
+
+                </nav>
+
+                <!-- IMMIGRATION SERVICES -->
+
+                <nav class="nzil-footer-nav"
+                     aria-label="Immigration services">
+
+                    <span class="nzil-footer-label">Immigration services</span>
+
+                    <a href="/visas">
+                        Explore all visas
+                    </a>
+
+                    <a href="/visas/accredited-employer-work-visa">
+                        Accredited Employer Work Visa
+                    </a>
+
+                    <a href="/visas/partner-of-a-new-zealander-visa">
+                        Partner of a New Zealander
+                    </a>
+
+                    <a href="/visas/active-investor-plus-visa">
+                        Active Investor Plus Visa
+                    </a>
+
+                    <a href="/employer-services/work-visa-expertise">
+                        Work Visa Expertise
+                    </a>
+
+                    <a href="/employer-services/job-check-and-labour-market-testing-support">
+                        Job Check &amp; Labour Market Testing Support
+                    </a>
+
+                    <a href="/employer-services/accreditation-guidance">
+                        Accreditation Guidance
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- COPYRIGHT AND LEGAL -->
+
+            <div class="nzil-footer-bottom">
+
+                <p>
+                    © <span class="nzil-year">2026</span>
+                    New Zealand Immigration Law.
+                    All rights reserved.
+                </p>
+
+                <nav class="nzil-footer-legal"
+                     aria-label="Legal information">
+
+                    <a href="/book-a-consultation/terms-of-engagement">
+                        Terms of Engagement
+                    </a>
+
+                </nav>
+
+                <!-- BACK TO TOP -->
+
+                <button class="nzil-back-to-top"
+                        type="button">
+
+                    Back to top
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M12 19V5m-7 7 7-7 7 7"></path>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+</div><!-- .nzil-footer-container -->
+
+<script>
+/* Footer */
+/* =====================================================
+   NZIL GLOBAL FOOTER V8.0 — STANDALONE JAVASCRIPT
+
+   - Independent footer initialization
+   - Automatic copyright year
+   - Prevent unnecessary DOM updates on tab switching
+   - Disable pending social links
+   - Smooth back-to-top functionality
+   - Reduced motion support
+===================================================== */
+
+(function () {
+
+    'use strict';
+
+    function initFooter() {
+
+        const root = document.getElementById(
+            'nzil-global-footer'
+        );
+
+        /* Prevent duplicate initialization */
+
+        if (!root || root.dataset.nzilFooterReady) {
+            return;
+        }
+
+        root.dataset.nzilFooterReady = 'true';
+
+        /* =============================================
+           AUTOMATIC COPYRIGHT YEAR
+        ============================================= */
+
+        function updateYear() {
+
+            const year = String(
+                new Date().getFullYear()
+            );
+
+            root.querySelectorAll('.nzil-year')
+                .forEach(function (element) {
+
+                    /* Only update when the year changes */
+
+                    if (element.textContent !== year) {
+                        element.textContent = year;
+                    }
+
+                });
+
+        }
+
+        updateYear();
+
+        window.addEventListener(
+            'pageshow',
+            updateYear
+        );
+
+        document.addEventListener(
+            'visibilitychange',
+            function () {
+
+                if (!document.hidden) {
+                    updateYear();
+                }
+
+            }
+        );
+
+        /* =============================================
+           DISABLE UNAPPROVED SOCIAL LINKS
+        ============================================= */
+
+        root.querySelectorAll(
+            '[data-nzil-pending-social]'
+        ).forEach(function (link) {
+
+            link.addEventListener(
+                'click',
+                function (event) {
+
+                    event.preventDefault();
+
+                }
+            );
+
+        });
+
+        /* =============================================
+           INDEPENDENT BACK TO TOP
+        ============================================= */
+
+        const backToTop = root.querySelector(
+            '.nzil-back-to-top'
+        );
+
+        if (backToTop) {
+
+            backToTop.addEventListener(
+                'click',
+                function () {
+
+                    const reducedMotion =
+                        window.matchMedia(
+                            '(prefers-reduced-motion: reduce)'
+                        ).matches;
+
+                    if (typeof window.NZILHome?.scrollToTop === "function") {
+                        window.NZILHome.scrollToTop();
+                        return;
+                    }
+
+                    window.scrollTo({
+
+                        top: 0,
+                        left: 0,
+
+                        behavior: reducedMotion
+                            ? 'auto'
+                            : 'smooth'
+
+                    });
+
+                }
+            );
+
+        }
+
+    }
+
+    /* =============================================
+       INITIALIZATION
+    ============================================= */
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initFooter,
+            { once: true }
+        );
+
+    } else {
+
+        initFooter();
+
+    }
+
+})();
+</script>
+</div></div></div></div></div></div></div></div></body></html>

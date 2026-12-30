@@ -7,9 +7,20 @@ param(
 $ErrorActionPreference = 'Stop'
 $address = "http://localhost:$Port/"
 $fontPath = '/fonts/Geist-Variable.woff2'
+$visaPages = @{}
+foreach ($visa in (Import-Csv -LiteralPath (Join-Path $PSScriptRoot 'Nonhome/Pages/visa-seo.csv'))) {
+    $visaPages[$visa.Path] = $visa
+}
 $visaPath = '/visas/accredited-employer-work-visa'
 $infoPath = '/resources'
-$ppiPath = '/resources/how-to-respond-to-a-ppi-letter'
+$storyPath = '/customer-success-stories/mothers-new-zealand-visa-immigration-help'
+$storyPages = @{}
+foreach ($entry in (Import-Csv -LiteralPath (Join-Path $PSScriptRoot 'Previews/information-slugs.csv'))) {
+    if ($entry.'GHL page path' -like '/customer-success-stories/*') {
+        $storyPages[$entry.'GHL page path'] = $entry
+    }
+}
+$ppiPath = '/resources-case-studies/how-to-respond-to-a-ppi-letter'
 $webinarSeo = Import-Csv -LiteralPath (Join-Path $PSScriptRoot 'Nonhome/Pages/webinar-seo.csv')
 $webinarPaths = @($webinarSeo.Path) + '/webinar-pages/employer-accreditation'
 $teamPaths = @(
@@ -72,6 +83,15 @@ function New-PreviewPage([bool]$ColdLoad, [string]$PagePath) {
             $title = 'About NZIL'
             $css = Read-PreviewSnippet 'Nonhome/Pages/about.css'
             $content = New-PreviewSection 'Nonhome/Pages/about.html' 'nzil-about-page'
+        } elseif ($route -eq $storyPath) {
+            $title = "A New Zealand Visa for Sharon's Mother | NZIL"
+            $css = Read-PreviewSnippet 'Nonhome/Pages/customer-success-stories.css'
+            $content = New-PreviewSection 'Nonhome/Pages/mothers-new-zealand-visa-immigration-help.html' 'nzil-stories-page'
+        } elseif ($storyPages.ContainsKey($route)) {
+            $story = $storyPages[$route]
+            $title = $story.'Page name'
+            $css = Read-PreviewSnippet 'Nonhome/Pages/information-pages.css'
+            $content = New-PreviewSection "Nonhome/Pages/$($story.'Slug only').html" 'nzil-resource-page'
         } elseif ($route -eq '/customer-success-stories') {
             $title = 'NZIL Customer Success Stories'
             $css = Read-PreviewSnippet 'Nonhome/Pages/customer-success-stories.css'
@@ -83,7 +103,13 @@ function New-PreviewPage([bool]$ColdLoad, [string]$PagePath) {
             $content = New-PreviewSection "Nonhome/Pages/$slug.html" 'nzil-profile-page'
         } elseif ($partnerFiles.ContainsKey($route)) {
             $slug = $partnerFiles[$route]
-            $title = "NZIL | $slug"
+            $title = 'Our Partners | NZIL'
+            $seo = Import-Csv -LiteralPath (Join-Path $PSScriptRoot 'Nonhome/Pages/partner-seo.csv') |
+                Where-Object { $_.Path -eq $route }
+            if ($seo) {
+                $title = [Net.WebUtility]::HtmlEncode($seo.Title)
+                $pageMeta = '<meta name="description" content="' + [Net.WebUtility]::HtmlEncode($seo.Description) + '">'
+            }
             $css = Read-PreviewSnippet 'Nonhome/Pages/partner.css'
             $content = New-PreviewSection "Nonhome/Pages/$slug.html" 'nzil-partner-page'
         } elseif ($PagePath.TrimEnd('/') -eq '/contact-us') {
@@ -125,6 +151,12 @@ function New-PreviewPage([bool]$ColdLoad, [string]$PagePath) {
             $title = 'NZIL Visa Directory'
             $css = Read-PreviewSnippet 'Nonhome/Pages/visa-directory.css'
             $content = New-PreviewSection 'Nonhome/Pages/visa-directory.html' 'nzil-visa-page'
+        } elseif ($visaPages.ContainsKey($route)) {
+            $visa = $visaPages[$route]
+            $title = [Net.WebUtility]::HtmlEncode($visa.Title)
+            $pageMeta = '<meta name="description" content="' + [Net.WebUtility]::HtmlEncode($visa.Description) + '">'
+            $css = Read-PreviewSnippet 'Nonhome/1.css'
+            $content = New-PreviewSection "Nonhome/Pages/$($visa.HTML)" 'nzil-visa-detail-page'
         } elseif ($PagePath.TrimEnd('/') -eq $ppiPath) {
             $title = 'How to respond to a PPI letter'
             $css = Read-PreviewSnippet 'Nonhome/Pages/information-pages.css'
@@ -221,10 +253,16 @@ try {
             $cold = $false
             $slow = $false
             $path = $context.Request.Url.AbsolutePath
-            if ($path.TrimEnd('/') -in $teamPaths -or $path.TrimEnd('/') -in @('/about','/customer-success-stories') -or $partnerFiles.ContainsKey($path.TrimEnd('/')) -or $path.TrimEnd('/') -in $webinarPaths -or $path.TrimEnd('/') -in $servicePaths -or $path -in @('/', '/visas', '/visas/', '/employer-services', '/employer-services/', '/contact-us', '/contact-us/', '/introductory-call', '/introductory-call/', $visaPath, "$visaPath/", $infoPath, "$infoPath/", $ppiPath, "$ppiPath/")) {
+            if ($visaPages.ContainsKey($path.TrimEnd('/')) -or $path.TrimEnd('/') -in $teamPaths -or $path.TrimEnd('/') -in @('/about','/customer-success-stories') -or $storyPages.ContainsKey($path.TrimEnd('/')) -or $partnerFiles.ContainsKey($path.TrimEnd('/')) -or $path.TrimEnd('/') -in $webinarPaths -or $path.TrimEnd('/') -in $servicePaths -or $path -in @('/', '/visas', '/visas/', '/employer-services', '/employer-services/', '/contact-us', '/contact-us/', '/introductory-call', '/introductory-call/', $visaPath, "$visaPath/", $infoPath, "$infoPath/", $ppiPath, "$ppiPath/")) {
                 $cold = $context.Request.QueryString['cold'] -eq '1'
                 $slow = $context.Request.QueryString['slow'] -eq '1' -and -not $cold
                 $page = New-PreviewPage $cold $path
+            } elseif ($path -in @('/auckland-mobile.webp', '/campaign-mobile.webp')) {
+                $bytes = [IO.File]::ReadAllBytes((Join-Path $PSScriptRoot ('Home' + $path)))
+                $response.ContentType = 'image/webp'
+                $response.ContentLength64 = $bytes.Length
+                $response.OutputStream.Write($bytes, 0, $bytes.Length)
+                continue
             } elseif ($path -eq '/media/ppi-guide.mp4') {
                 $bytes = [IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'Nonhome/Pages/ppi-guide.mp4'))
                 $response.ContentType = 'video/mp4'

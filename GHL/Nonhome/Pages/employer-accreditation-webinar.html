@@ -2,26 +2,6 @@
 Set data-video-url on the figure below when the recording is approved.
 Keep this field empty until then. -->
 
-<!-- Limit media widths while hosted webinar.css loads. -->
-<style>
-#nzil-webinar {
-  min-width: 0;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-#nzil-webinar :is(img,video,iframe) {
-  display: block;
-  max-width: 100%;
-}
-#nzil-webinar svg {
-  width: 22px;
-  height: 22px;
-}
-#nzil-webinar [hidden] {
-  display: none !important;
-}
-</style>
-
 <!-- 02.1  Introduction and inline player -->
 <div class="nzil-site nzil-webinar-site" id="nzil-webinar" tabindex="-1">
     <main class="wb-main nzil-detail-main" id="nzil-main" tabindex="-1">

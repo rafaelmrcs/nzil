@@ -13,7 +13,7 @@ Place [NZIL Global Head v3.2](Shared/head%20tracking.html) once at the top of **
 Use the site head above with the following page updates. The head lets each page show its own navy background while GHL loads the first section.
 
 - **Home** with header v5.50 needs only the opening block of [Home/1.css](Home/1.css). Replace everything in the NZIL stylesheet before the `NZIL HOMEPAGE` comment. Keep the Home HTML as it is.
-- **Every other page** needs [the v2.5 entrance HTML](Nonhome/0-animation.html) in section 00. Update the shared section once if it is linked across pages. In each page's Custom CSS, replace only section `00 — GLOBAL ANIMATION / EXTERNAL WRAPPER` from [Nonhome/1.css](Nonhome/1.css). Stop before `01 — GLOBAL STICKY HEADER`. Keep the page's own section 02 HTML and CSS, header and footer.
+- **Every other page** uses [the v2.9 entrance HTML](Nonhome/0-animation.html) in section 00. Update the shared section once if it is linked across pages. For pages still using inline Custom CSS, replace only section `00 — GLOBAL ANIMATION / EXTERNAL WRAPPER` from [Nonhome/1.css](Nonhome/1.css). Stop before `01 — GLOBAL STICKY HEADER`. Keep the page's own section 02 HTML and CSS, header and footer.
 
 Try [Home with delayed sections](http://localhost:8766/?slow=1) and [the visa page with delayed sections](http://localhost:8766/visas/accredited-employer-work-visa?slow=1). The navy background should continue into the animation. If the script never starts, the background clears after four seconds on Home or three seconds elsewhere. A browser can still show a blank tab before it receives the page styles.
 
@@ -22,6 +22,8 @@ Try [Home with delayed sections](http://localhost:8766/?slow=1) and [the visa pa
 ### Employer Services
 
 Use [employer-services.html](Nonhome/Pages/employer-services.html) in section 02 with class `nzil-employer-page`. Paste [employer-services.css](Nonhome/Pages/employer-services.css) for the complete NZIL CSS or replace just section 02 if the shared styles are installed. The [Employer Services preview](http://localhost:8766/employer-services) uses the temporary brand film. Preparation and FAQ remain disabled in the HTML.
+
+The three employer service detail pages use [employer-services-pages.css](Nonhome/Pages/employer-services-pages.css). Upload it once and add `<link rel="stylesheet" href="YOUR_PUBLIC_CSS_URL">` to each detail page's Header Tracking. Use section 00 v2.9 and the section 02 class `nzil-employer-detail-page`. The Job Check service uses [job-check-and-labour-market-testing-support.html](Nonhome/Pages/job-check-and-labour-market-testing-support.html). The separate Job Check webinar uses webinar.css.
 
 ### Visa Directory
 
@@ -35,7 +37,7 @@ The hero recording is temporary. The supplied guide and webinar links remain ava
 
 ### Accredited Employer Work Visa
 
-For the Accredited Employer Work Visa page, use [Nonhome/1.css](Nonhome/1.css) as the NZIL portion of **Custom CSS**, without style tags. For other pages, use sections 00, 01 and 03 from this file with that page's own section 02 styles. Keep unrelated page styles.
+For the Accredited Employer Work Visa detail page, upload [Nonhome/1.css](Nonhome/1.css) to Media Storage. In that page's **Header Tracking**, add `<link rel="stylesheet" href="YOUR_PUBLIC_CSS_URL">` using the uploaded file's public URL. Use [section 00 v2.9](Nonhome/0-animation.html) and keep the existing visa HTML. Remove the duplicate NZIL rules from page Custom CSS and keep unrelated styles. Verify the published page before applying the same setup to other visa details.
 
 Use one Custom HTML/Javascript element per section. Copy the complete file, including its script. Set each class on the GHL **section** without a leading dot.
 

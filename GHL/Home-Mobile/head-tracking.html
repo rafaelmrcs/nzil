@@ -1,0 +1,29 @@
+<!-- NZIL GLOBAL HEAD V3.2 | Place first in site Head Tracking. Keep analytics separate. -->
+<style>
+/* Only pages with an NZIL entrance stylesheet supply a curtain.
+   The builder can render those stylesheets without this visitor head. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    html {
+        --nzil-visitor-curtain: "";
+    }
+}
+</style>
+<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous"
+      href="https://files.leadconnectorhq.com/file/6b260d560fa10ffa2cb8b290/geist-variable.woff2">
+<style>
+@font-face {
+    font-family: "Geist";
+    src: url("https://files.leadconnectorhq.com/file/6b260d560fa10ffa2cb8b290/geist-variable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:is(#nzil-header, #nzil-global-nav, #nzil-global-footer, #nzil-contact, .nzil-contact),
+:is(#nzil-header, #nzil-global-nav, #nzil-global-footer, #nzil-contact, .nzil-contact)
+    :is(a, button, summary, address, h1, h2, h3, p, span, label, input, select, textarea) {
+    font-family: "Geist", Arial, sans-serif !important;
+    font-synthesis: none;
+}
+</style>
+<!-- END NZIL GLOBAL HEAD V3.2 -->
